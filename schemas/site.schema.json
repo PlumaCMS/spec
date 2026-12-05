@@ -58,9 +58,17 @@
     },
     "styles": {
       "type": "array",
-      "description": "Style sheets for every page, in order, such as the theme.",
+      "description": "Style sheets for every page, in order: the theme, and any external ones such as web fonts.",
       "items": {
-        "$ref": "#/$defs/path"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/path"
+          },
+          {
+            "type": "string",
+            "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]+)?/[^\\s\"'<>]*$"
+          }
+        ]
       },
       "uniqueItems": true
     },

@@ -25,7 +25,8 @@ Heroes differ from site to site, so a hero is content:
 </div>
 ```
 
-The engine places it in `<header class="hero">`, directly in `main`. A banner is
+The engine places it in `<header class="page-hero">`, directly in `main`. The wrapper is not called
+`hero`, so a hero may use that class for its own styles without applying them twice. A banner is
 `<header class="banner">` holding the `h1`, with optional `banner.label` and `banner.subtitle`.
 `banner.title` is given only when it differs from the page title.
 

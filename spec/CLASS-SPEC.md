@@ -28,7 +28,7 @@ Emitted by the engine. Every theme styles these.
 | `site-brand` | Site name link |
 | `site-nav` | Main navigation |
 | `section` | Page content; variant `alternate` for a contrasting band |
-| `hero`, `banner` | Page headers |
+| `page-hero`, `banner` | Page headers |
 | `widgets`, `widget` | A widget area and each block in it |
 | `article`, `article-header`, `article-body` | One page or article |
 | `subtitle`, `lead`, `meta` | Supporting text |

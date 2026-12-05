@@ -32,7 +32,7 @@ Last updated: 2026-12-05. Specification version: 0.1 (draft).
 | Layouts | `blog` and `docs` |
 | Validate | Data, parts of the one-source rule, body rules, assets, redirects, path safety |
 | Generate | `sitemap.xml`, `robots.txt` |
-| Migrate | Blogger blogs, including media |
+| Migrate | Whole sites into a new directory: pages, heroes, footer, assets; Blogger blogs |
 | Engines | Registration and `--lang`; `serve`, `link`, `build` |
 | PHP engine | Pages, blog listing and pagination, articles, 404, metadata, article JSON-LD, redirects, live sitemap and robots, time zone, security headers |
 | Theme | Starter theme with tokens |
@@ -59,7 +59,9 @@ Everything else:
   - [ ] Agree the component spec, then add its schemas and validation, with `lw-form` first
   - [ ] Port SecureContact into the PHP engine as its `lw-form` implementation: POST handling,
         sessions and CSRF, rate limit store, typed input, server mail and Resend first
-- [ ] Page migration for non-blog pages
+- [x] Whole-site migration into a new directory (`lw migrate <old> -o <new>`), including PHP pages
+- [ ] Migration follow-ups: tried on one site only; forms need `lw-form`; old header markup and inline
+      styles need hand work
 - [ ] Home pages for the migrated test copies
 - [ ] Content fixes in test copies: image `alt` text, headings starting at `h3`, one unlisted article, one date that disagrees with its folder
 - [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
