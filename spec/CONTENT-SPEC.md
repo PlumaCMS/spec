@@ -13,6 +13,10 @@ the content owns its body.
 
 ```
 site.json                     site values and page metadata
+public/                       the only web-accessible directory
+└── assets/
+    ├── theme-independent files, such as favicon.svg
+    └── blog/2026/12/         article media, by collection, year and month
 content/
 ├── pages/
 │   └── home.html
@@ -43,6 +47,16 @@ content/
 - Bodies MUST NOT contain server code, `script` or `style` elements, or event handler attributes.
   CSS and JavaScript files are listed in `styles` and `scripts`.
 - Images MUST have an `alt` attribute.
+
+## Assets
+
+| ID | Rule |
+| -- | ---- |
+| AST-1 | Site files served as they are MUST be under `public/assets/`. A URL beginning `/assets/` names the file at that path under `public/`. |
+| AST-2 | Every `/assets/` reference in metadata and bodies MUST resolve to a file. |
+| AST-3 | Embedded media (`src` and `poster`) from the site itself MUST use `/assets/` URLs. |
+| AST-4 | Article media SHOULD be under `public/assets/<collection>/YYYY/MM/`. |
+| AST-5 | A file SHOULD exist once and be referenced wherever it is used. |
 
 ## Generated elements
 

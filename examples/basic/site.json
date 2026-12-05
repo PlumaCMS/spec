@@ -16,7 +16,7 @@
   "themeColor": "#2563eb",
   "icons": [
     {
-      "src": "/assets/favicon.ico"
+      "src": "/assets/favicon.svg"
     }
   ],
   "navigation": [
