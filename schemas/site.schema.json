@@ -186,6 +186,14 @@
             ],
             "default": "BlogPosting",
             "description": "Type inherited by the collection's entries."
+          },
+          "redirectQuery": {
+            "type": "string",
+            "pattern": "^[a-z_]+$",
+            "not": {
+              "const": "page"
+            },
+            "description": "Query parameter of old article links, such as article for /blog/?article=slug."
           }
         }
       }
@@ -202,6 +210,17 @@
       },
       "additionalProperties": {
         "$ref": "page.schema.json"
+      }
+    },
+    "redirects": {
+      "type": "object",
+      "description": "Permanent redirects, keyed by the old URL path.",
+      "propertyNames": {
+        "$ref": "#/$defs/path"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(/($|[^/\\\\\\s][^\\s]*$)|https://[^\\s]+$)"
       }
     }
   },

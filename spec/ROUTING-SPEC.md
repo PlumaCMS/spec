@@ -1,0 +1,27 @@
+# LW CMS Routing Specification
+
+Status: Draft 0.1
+
+## URLs
+
+- A trailing slash makes no difference when matching. The canonical URL says which form is preferred.
+- A URL that is not defined, or not public, returns 404.
+
+## Redirects
+
+| ID | Rule |
+| -- | ---- |
+| RED-1 | `site.redirects` maps old URL paths to new targets. Each is a 301 response. |
+| RED-2 | An old path MUST NOT be a defined URL. A site-relative target MUST resolve to a public URL or an asset. |
+| RED-3 | A redirect MUST NOT point to another redirect. |
+| RED-4 | If a collection sets `redirectQuery`, a request for the collection path with that parameter naming a public article MUST redirect to the article. An unknown or private article returns 404. |
+| RED-5 | A path ending `/index.php` that otherwise names a defined URL or redirect MUST redirect, so old links keep working. |
+| RED-6 | Targets come only from site configuration and content slugs, never from request data. |
+
+## Discovery files
+
+| ID | Rule |
+| -- | ---- |
+| DIS-1 | An engine MUST serve `/sitemap.xml` (see SEO-SPEC.md) and `/robots.txt`. |
+| DIS-2 | A file of that name in `public/` takes precedence over the engine's version. |
+| DIS-3 | The default `robots.txt` allows all crawlers and names the sitemap with its absolute URL. |
