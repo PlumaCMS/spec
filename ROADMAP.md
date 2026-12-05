@@ -45,6 +45,9 @@ Taxonomies and collection layouts:
 - [x] Taxonomies and custom taxonomies, every term declared; term pages; old category and tag links redirect; migrator support
 - [x] `docs` layout beside `blog`: hand-set order, grouped sidebar, previous and next, `data-collection` and `data-layout`
 - [ ] `lw create collection` and `lw create term`
+- [ ] `lw theme update`: replace `tokens.css` and `theme.css` with the current base theme when asked;
+      never touch `custom.css`. A backup before overwriting can be added if needed
+- [ ] Collapsible docs sidebar on narrow screens
 - [ ] Nested paths in docs (later; group with a taxonomy until then)
 
 Everything else:

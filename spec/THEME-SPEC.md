@@ -9,10 +9,14 @@ A theme is CSS. It MUST NOT require changes to markup.
 ```
 public/assets/theme/
 ├── tokens.css    design values
-└── theme.css     rules that use them
+├── theme.css     rules that use them
+└── custom.css    the site's own overrides
 ```
 
-A site lists them, in order, in `site.json` `styles`.
+A site lists them, in order, in `site.json` `styles`, with `custom.css` last.
+
+`tokens.css` and `theme.css` are the base theme. A site's own changes, including new token values,
+belong in `custom.css`, so the base theme can be replaced without losing them.
 
 ## Tokens
 
@@ -35,3 +39,5 @@ The `--` that begins a CSS custom property is CSS syntax, not a class naming sty
 | THM-5 | Nonessential motion MUST respect `prefers-reduced-motion`. |
 | THM-6 | Pages MUST reflow on small screens without horizontal page scrolling. |
 | THM-7 | A theme SHOULD NOT load files from other origins. |
+| THM-8 | A site's own styles SHOULD be in `custom.css` or other files listed after the base theme. |
+| THM-9 | Tools MUST NOT change the base theme except when explicitly asked to, and MUST NOT change `custom.css` or other files of the site's own. |

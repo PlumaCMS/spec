@@ -76,6 +76,7 @@
   },
   "styles": [
     "/assets/theme/tokens.css",
-    "/assets/theme/theme.css"
+    "/assets/theme/theme.css",
+    "/assets/theme/custom.css"
   ]
 }
