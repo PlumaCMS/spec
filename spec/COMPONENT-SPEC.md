@@ -11,7 +11,7 @@ area or a cart. The standard defines what it does. Each engine implements it in 
 | ---- | ----- |
 | Contract | This specification and its schemas |
 | Settings | `site.json` `components`, by component and instance name |
-| Placement | An `lw-` element in a body |
+| Placement | An `lw-` element in a body, or a widget area (LAYOUT-SPEC.md) |
 | Server settings and secrets | The server configuration file, outside the site |
 | Code | The engine |
 
@@ -139,6 +139,5 @@ Not part of version 1, listed so version 1 does not block them.
 
 | Question | Proposal |
 | -------- | -------- |
-| Components in layouts, such as a signup in every footer | Bodies only at first |
-| Components outside the standard | Not in version 1 |
+| Components outside the standard | Not in version 1; the `html` widget covers static site-specific blocks |
 | `recipient` in `site.json` or the server file | `site.json`; it is not a secret and is never served |

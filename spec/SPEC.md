@@ -24,6 +24,7 @@ Every fact has exactly one authoritative place. Everything else refers to it or 
 - [CLASS-SPEC.md](CLASS-SPEC.md): class names.
 - [THEME-SPEC.md](THEME-SPEC.md): themes and tokens.
 - [COLLECTION-SPEC.md](COLLECTION-SPEC.md): collections and the blog and docs layouts.
+- [LAYOUT-SPEC.md](LAYOUT-SPEC.md): sections, page headers and widgets (proposed).
 - [COMPONENT-SPEC.md](COMPONENT-SPEC.md): forms and other components (proposed).
 - [TAXONOMY-SPEC.md](TAXONOMY-SPEC.md): categories, tags and custom taxonomies.
 - [SEO-SPEC.md](SEO-SPEC.md): sitemap.

@@ -48,6 +48,7 @@ Taxonomies and collection layouts:
 - [ ] `lw theme update`: replace `tokens.css` and `theme.css` with the current base theme when asked;
       never touch `custom.css`. A backup before overwriting can be added if needed
 - [ ] Collapsible docs sidebar on narrow screens
+- [ ] Agree LAYOUT-SPEC, then build: page sections, hero and banner headers, footer and sidebar widgets
 - [ ] Nested paths in docs (later; group with a taxonomy until then)
 
 Everything else:
@@ -75,7 +76,7 @@ membership and a cart come after v1.
 
 Specifications not yet written:
 
-- [ ] HTML and layout: required structure, landmarks, responsive behavior
+- [ ] HTML and layout: agree the proposed LAYOUT-SPEC; add landmarks and responsive behavior
 - [ ] Components: agree the proposed spec; contracts for later components
 - [ ] Metadata and structured data beyond articles, breadcrumbs, hreflang
 - [ ] Accessibility (WCAG 2.2 AA target)
@@ -90,7 +91,7 @@ Specifications not yet written:
 Rules that are written but not fully checked.
 
 - [ ] SOT-6: edited or re-read generated files are not detected
-- [ ] SEC-1: secrets under `extensions` are not detected
+- [ ] SEC-1: only likely secrets in `site.json` are detected, not those in content or themes
 - [ ] IN-1, OUT-2: no static check of engine or template code
 - [ ] `specVersion` compatibility is not checked by `lw validate`
 - [ ] Page links inside bodies, `srcset` and CSS references are not checked
@@ -136,8 +137,9 @@ Rules that are written but not fully checked.
 
 ## Suggested order
 
-1. `lw create collection` and `lw create term`
-2. A first real deployment of a site without a contact form
-3. Component contract format and the contact form
-4. Newsletter signup (Mailchimp), then the feed
-5. Conformance fixtures, before the specification grows much further
+1. Page sections, hero and banner, and widgets (every site uses them)
+2. `lw create collection` and `lw create term`
+3. Components and the contact form (every site has one, so none can move without it)
+4. A first real deployment
+5. Newsletter signup (Mailchimp), then the feed
+6. Conformance fixtures, before the specification grows much further

@@ -27,6 +27,8 @@ Safety is the engine's job, not each site's.
 | FS-2 | Only the public directory MUST be web accessible. | Conformance test |
 | SEC-1 | Secrets MUST NOT appear in site.json, content, themes or the public directory. | Static check |
 | SEC-2 | Secrets MUST NOT be passed in URLs. | Static check, review |
+| SEC-3 | `site.json`, the server configuration and `.env` files MUST NOT be in the public directory. | Static check |
+| SEC-4 | The server configuration and `.env` files MUST NOT be in version control. New sites MUST ignore them. A secret that was ever committed MUST be changed. | Static check, new sites |
 | ERR-1 | Production responses MUST NOT include exception messages, paths or stack traces. | Engine default, HTTP test |
 | HDR-1 | The engine MUST send X-Content-Type-Options, Referrer-Policy, frame protection and a Content-Security-Policy by default. | HTTP test |
 | PW-1 | Passwords, where used, MUST be stored with the platform's adaptive password hash and MUST NOT be trimmed or filtered. | Engine test, review |
