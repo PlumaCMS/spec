@@ -23,6 +23,8 @@ Patterns MUST NOT use lookaround or backreferences, so that any language can app
 | Active navigation item | Matched from the page's URL path |
 
 A page is public only when `draft` is false and `published` is absent or not in the future.
+The current date is the date in `site.timezone`, or UTC if it is absent. Tools and engines
+MUST NOT use the time zone of the machine they run on.
 Pages that are not public MUST return 404 and MUST NOT appear in listings, sitemaps or feeds.
 
 Paths beginning with `/` are relative to `site.url`, including any subdirectory in it.

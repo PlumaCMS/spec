@@ -4,6 +4,7 @@
   "description": "An example LW CMS website.",
   "url": "https://example.com/",
   "language": "en-US",
+  "timezone": "America/Chicago",
   "author": {
     "name": "Example Author"
   },

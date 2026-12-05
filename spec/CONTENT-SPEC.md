@@ -52,7 +52,7 @@ content/
 
 | ID | Rule |
 | -- | ---- |
-| AST-1 | Site files served as they are MUST be under `public/assets/`. A URL beginning `/assets/` names the file at that path under `public/`. |
+| AST-1 | Site files served as they are MUST be under `public/assets/`, apart from generated files such as `public/sitemap.xml`. A URL beginning `/assets/` names the file at that path under `public/`. |
 | AST-2 | Every `/assets/` reference in metadata and bodies MUST resolve to a file. |
 | AST-3 | Embedded media (`src` and `poster`) from the site itself MUST use `/assets/` URLs. |
 | AST-4 | Article media SHOULD be under `public/assets/<collection>/YYYY/MM/`. |

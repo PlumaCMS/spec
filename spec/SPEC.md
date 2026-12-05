@@ -23,5 +23,6 @@ Every fact has exactly one authoritative place. Everything else refers to it or 
 - [CONTENT-SPEC.md](CONTENT-SPEC.md): content layout and bodies.
 - [CLASS-SPEC.md](CLASS-SPEC.md): class names.
 - [THEME-SPEC.md](THEME-SPEC.md): themes and tokens.
+- [SEO-SPEC.md](SEO-SPEC.md): sitemap.
 - [SECURITY-SPEC.md](SECURITY-SPEC.md): safety rules.
 - [../schemas/](../schemas/README.md): data definitions and how values resolve.

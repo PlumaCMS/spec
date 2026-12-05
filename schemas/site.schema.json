@@ -39,6 +39,12 @@
     "language": {
       "$ref": "#/$defs/language"
     },
+    "timezone": {
+      "type": "string",
+      "pattern": "^(UTC|[A-Za-z_]+(/[A-Za-z0-9_+-]+)+)$",
+      "default": "UTC",
+      "description": "IANA time zone that decides the current date for publishing."
+    },
     "author": {
       "$ref": "#/$defs/person"
     },
