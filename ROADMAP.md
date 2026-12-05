@@ -111,7 +111,8 @@ Rules that are written but not fully checked.
 - [x] Git remotes for all three repositories
 - [ ] Make the Go module path (`github.com/DevShedLabs/lwcli`) match the repository (`lwcms-cli`)
 - [ ] Automated tests on push
-- [ ] Choose licenses
+- [ ] Decide whether to open source. Before publishing: choose licenses, review each repository and
+      its Git history for private details, and remove references to private projects
 - [ ] `lw` releases for other platforms, with version numbers
 - [ ] Test the nginx example
 - [ ] Write a full getting-started guide (the README has a quick start)

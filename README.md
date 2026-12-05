@@ -92,4 +92,4 @@ documents are conformance requirements. Not every rule is checked automatically 
 
 ## License
 
-Not yet chosen.
+Private. All rights reserved. Open sourcing has not been decided.
