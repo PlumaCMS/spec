@@ -1,0 +1,26 @@
+# Schemas
+
+Status: Draft 0.1
+
+- `site.schema.json`: site-wide values (`site.json`).
+- `page.schema.json`: one page or article entry.
+- `index.schema.json`: a collection's `index.json`, keyed by slug.
+
+## Resolution rules
+
+| Output | Source |
+| ------ | ------ |
+| Document title | `page.title`, then ` — `, then `site.name`. The site name alone on `/`. |
+| Description | `page.description`, else `page.summary`, else `site.description` |
+| Canonical URL | `page.canonical`, else `site.url` joined with the page's URL path (see CONTENT-SPEC.md) |
+| Social image | `page.image`, else `site.image` |
+| Author, language | Page value, else site value |
+| Type | Entry value, else the collection's type for articles, else `WebPage` |
+| Link label | `label`, else the title of the linked page or collection |
+| Banner title | `page.banner.title`, else `page.title` |
+| Active navigation item | Matched from the page's URL path |
+
+A page is public only when `draft` is false and `published` is absent or not in the future.
+Pages that are not public MUST return 404 and MUST NOT appear in listings, sitemaps or feeds.
+
+Paths beginning with `/` are relative to `site.url`, including any subdirectory in it.

@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LW CMS site.json",
+  "description": "Site-wide values. MUST NOT contain secrets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "name",
+    "url",
+    "language",
+    "description"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "specVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Default page description."
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://[^?#]+/$",
+      "description": "Public base URL with trailing slash. Engines MUST allow it to be overridden per environment."
+    },
+    "language": {
+      "$ref": "#/$defs/language"
+    },
+    "author": {
+      "$ref": "#/$defs/person"
+    },
+    "image": {
+      "$ref": "#/$defs/image",
+      "description": "Default social image."
+    },
+    "themeColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "icons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "src"
+        ],
+        "properties": {
+          "src": {
+            "$ref": "#/$defs/href"
+          },
+          "rel": {
+            "enum": [
+              "icon",
+              "apple-touch-icon",
+              "manifest"
+            ],
+            "default": "icon"
+          },
+          "sizes": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "social": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "platform",
+          "url"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "handle": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      }
+    },
+    "footer": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "links"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/link"
+            }
+          }
+        }
+      }
+    },
+    "collections": {
+      "type": "object",
+      "description": "Content collections such as a blog, keyed by id.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "title",
+          "index"
+        ],
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 10
+          },
+          "index": {
+            "type": "string",
+            "pattern": "^content/[a-z0-9/-]+/index\\.json$",
+            "description": "Location of the collection's index.json."
+          },
+          "type": {
+            "enum": [
+              "WebPage",
+              "Article",
+              "BlogPosting",
+              "CollectionPage",
+              "AboutPage",
+              "ContactPage"
+            ],
+            "default": "BlogPosting",
+            "description": "Type inherited by the collection's entries."
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Site-specific values outside the standard."
+    },
+    "pages": {
+      "type": "object",
+      "description": "Page metadata, keyed by URL path.",
+      "propertyNames": {
+        "$ref": "#/$defs/path"
+      },
+      "additionalProperties": {
+        "$ref": "page.schema.json"
+      }
+    }
+  },
+  "$defs": {
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^/(?!/)",
+      "description": "Relative to site url."
+    },
+    "href": {
+      "type": "string",
+      "pattern": "^(/(?!/)|https?://|mailto:|tel:|#)"
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "#/$defs/href"
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "alt"
+      ],
+      "properties": {
+        "src": {
+          "$ref": "#/$defs/href"
+        },
+        "alt": {
+          "type": "string",
+          "description": "Empty only for decorative images."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "href"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "href": {
+          "$ref": "#/$defs/href"
+        }
+      },
+      "description": "Omit label for an internal link to use the target's title.",
+      "if": {
+        "properties": {
+          "href": {
+            "pattern": "^(https?://|mailto:|tel:|#)"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "label"
+        ]
+      }
+    }
+  }
+}

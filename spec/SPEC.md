@@ -1,0 +1,25 @@
+# LW CMS Specification
+
+Status: Draft 0.1
+
+## Rule 1: One source of truth
+
+Every fact has exactly one authoritative place. Everything else refers to it or is derived from it.
+
+| ID | Rule |
+| -- | ---- |
+| SOT-1 | A value MUST be written in one place only. |
+| SOT-2 | Values that can be derived (canonical URL, social tags, sitemap, feeds, listings, active navigation) MUST NOT be stored by hand. |
+| SOT-3 | An optional value MUST NOT repeat the value it would inherit, such as an author equal to the site author. |
+| SOT-4 | A URL MUST be defined once. A collection path MUST NOT also be a key in `pages`. |
+| SOT-5 | References, such as navigation links and `related`, MUST resolve to a defined URL or file. |
+| SOT-6 | Generated files are output. They MUST NOT be edited or read back as a source. |
+| SOT-7 | In this specification, fields are defined by the schemas. Documents MUST NOT redefine them. |
+
+`lw validate` MUST fail a site that breaks SOT-1 to SOT-6 wherever the break can be detected.
+
+## Parts
+
+- [CONTENT-SPEC.md](CONTENT-SPEC.md): content layout and bodies.
+- [SECURITY-SPEC.md](SECURITY-SPEC.md): safety rules.
+- [../schemas/](../schemas/README.md): data definitions and how values resolve.

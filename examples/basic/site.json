@@ -1,0 +1,58 @@
+{
+  "specVersion": "0.1",
+  "name": "Example Studio",
+  "description": "An example LW CMS website.",
+  "url": "https://example.com/",
+  "language": "en-US",
+  "author": {
+    "name": "Example Author"
+  },
+  "image": {
+    "src": "/assets/social.png",
+    "alt": "Example Studio",
+    "width": 1200,
+    "height": 630
+  },
+  "themeColor": "#2563eb",
+  "icons": [
+    {
+      "src": "/assets/favicon.ico"
+    }
+  ],
+  "navigation": [
+    {
+      "href": "/"
+    },
+    {
+      "href": "/blog/"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Project",
+      "links": [
+        {
+          "href": "/privacy/"
+        }
+      ]
+    }
+  ],
+  "collections": {
+    "blog": {
+      "path": "/blog/",
+      "title": "Blog",
+      "pageSize": 5,
+      "index": "content/blog/index.json"
+    }
+  },
+  "pages": {
+    "/": {
+      "title": "Home",
+      "source": "content/pages/home.html"
+    },
+    "/privacy/": {
+      "title": "Privacy",
+      "source": "content/pages/privacy.html"
+    }
+  }
+}

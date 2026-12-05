@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LW CMS page and article metadata",
+  "description": "One entry in site.json pages or a collection index.json. The URL comes from the entry key. Omitted values fall back to site.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "source"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Page title without the site name."
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\:?#]+\\.(html|md)$",
+      "description": "Body file, relative to the listing JSON file's directory."
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "canonical": {
+      "type": "string",
+      "pattern": "^https?://",
+      "description": "Only when it differs from site url + path."
+    },
+    "type": {
+      "enum": [
+        "WebPage",
+        "Article",
+        "BlogPosting",
+        "CollectionPage",
+        "AboutPage",
+        "ContactPage"
+      ],
+      "description": "Defaults to WebPage for pages and to the collection's type for articles."
+    },
+    "language": {
+      "$ref": "site.schema.json#/$defs/language"
+    },
+    "author": {
+      "$ref": "site.schema.json#/$defs/person"
+    },
+    "published": {
+      "type": "string",
+      "format": "date",
+      "description": "A future date means the page is not yet public."
+    },
+    "modified": {
+      "type": "string",
+      "format": "date"
+    },
+    "draft": {
+      "type": "boolean",
+      "default": false
+    },
+    "index": {
+      "type": "boolean",
+      "default": true,
+      "description": "False asks search engines not to index."
+    },
+    "image": {
+      "$ref": "site.schema.json#/$defs/image"
+    },
+    "category": {
+      "type": "string"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "$ref": "site.schema.json#/$defs/path"
+      }
+    },
+    "banner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "styles": {
+      "type": "array",
+      "items": {
+        "$ref": "site.schema.json#/$defs/path"
+      },
+      "uniqueItems": true
+    },
+    "scripts": {
+      "type": "array",
+      "items": {
+        "$ref": "site.schema.json#/$defs/path"
+      },
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "first-post": {
+    "title": "First Post",
+    "source": "2026/12/first-post.html",
+    "summary": "A short example article.",
+    "published": "2026-12-04",
+    "category": "Notes",
+    "topics": [
+      "example"
+    ]
+  }
+}
