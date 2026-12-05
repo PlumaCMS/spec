@@ -53,6 +53,7 @@ Taxonomies and collection layouts:
 Everything else:
 
 - [ ] RSS or Atom feed
+- [ ] Newsletter signup and other service widgets, Mailchimp first (see Components)
 - [ ] Contact form
   - [ ] Element contract format, and `lw-contact-form` as the first contract
   - [ ] CSRF and session handling (REQ-1, REQ-2)
@@ -66,6 +67,27 @@ Everything else:
 - [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
 - [ ] Build that does not leave a running site empty while rebuilding
 - [ ] Error logging and a custom 404 page
+
+## Components
+
+Proposed design, not yet agreed or specified. Contact forms and service widgets are needed soon;
+the rest is recorded so that early choices do not force a rewrite.
+
+A component has four parts, each in one place:
+
+| Part | Where |
+| ---- | ----- |
+| Placement | An `lw-` element in a body, naming what to show |
+| Settings | `site.json`, written once |
+| Contract | A schema in the spec: attributes, settings, classes, request behavior |
+| Code and secrets | The engine and the server's configuration, never the site |
+
+| Component | When | What it needs |
+| --------- | ---- | ------------- |
+| Forms (contact) | Soon | Fields declared with types (IN-3), accepting POST, CSRF, spam limits, mail delivery |
+| Service widgets (Mailchimp) | Soon | Declared providers; the engine derives the Content-Security-Policy from them. Today's policy blocks outside scripts, frames and form targets |
+| Memberships, private content | After v1 | One access rule honored by pages, listings, terms, sitemap, feed and search; private files outside `public/`; accounts stored outside the site |
+| Shopping cart | After v1 | Prefer a provider's hosted checkout, so no card data touches the site; verified webhooks |
 
 ## 2. Complete the standard
 
@@ -132,7 +154,8 @@ Rules that are written but not fully checked.
 
 ## Suggested order
 
-1. `lw create collection` and `lw create term`, then the feed
+1. `lw create collection` and `lw create term`
 2. A first real deployment of a site without a contact form
-3. Contact form
-4. Conformance fixtures, before the specification grows much further
+3. Component contract format and the contact form
+4. Newsletter signup (Mailchimp), then the feed
+5. Conformance fixtures, before the specification grows much further
