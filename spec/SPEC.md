@@ -28,3 +28,5 @@ Every fact has exactly one authoritative place. Everything else refers to it or 
 - [ENGINE-SPEC.md](ENGINE-SPEC.md): engines and how `lw` runs them.
 - [SECURITY-SPEC.md](SECURITY-SPEC.md): safety rules.
 - [../schemas/](../schemas/README.md): data definitions and how values resolve.
+
+Progress and remaining work: [../ROADMAP.md](../ROADMAP.md).

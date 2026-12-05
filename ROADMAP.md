@@ -1,0 +1,125 @@
+# LW CMS Roadmap
+
+Where the project stands and what is left. This is the only task list; other documents link here.
+
+Last updated: 2026-12-05. Specification version: 0.1 (draft).
+
+## Projects
+
+| Project | Holds | Language |
+| ------- | ----- | -------- |
+| `LWCMS` | Specification, schemas, example site, this roadmap | None |
+| `LWCLI` | `lw` tool | Go |
+| `LWCMS-PHP` | Reference engine | PHP, no dependencies |
+
+## Ground rules
+
+- One source of truth (`spec/SPEC.md`, Rule 1).
+- Sites are portable: JSON metadata, HTML bodies, CSS themes, no engine code.
+- Plain class names (`spec/CLASS-SPEC.md`).
+- Safety is enforced by the standard and the engine.
+- The VelocityPHP Meta and LockDown components are not used.
+- Test on copies. Live sites migrate when ready, the most important last.
+
+## Done
+
+| Area | What works |
+| ---- | ---------- |
+| Spec (draft) | Core rule, content, class, theme, security, SEO (sitemap), routing and engine documents |
+| Schemas | `site.json`, page and article entries, `index.json`, engine manifest |
+| Create | `lw create site`, `page`, `post` |
+| Validate | Data, parts of the one-source rule, body rules, assets, redirects, path safety |
+| Generate | `sitemap.xml`, `robots.txt` |
+| Migrate | Blogger blogs, including media |
+| Engines | Registration and `--lang`; `serve`, `link`, `build` |
+| PHP engine | Pages, blog listing and pagination, articles, 404, metadata, article JSON-LD, redirects, live sitemap and robots, time zone, security headers |
+| Theme | Starter theme with tokens |
+| Tested | Unit tests in `LWCLI` and `LWCMS-PHP`; local Apache; a generated site and two migrated blog copies |
+
+## 1. Needed to replace a first live site
+
+- [ ] Category and tag pages, with redirects from old `/blog/category/…`, `/blog/tag/…`, `?category=` and `?tag=` links
+- [ ] RSS or Atom feed
+- [ ] Contact form
+  - [ ] Element contract format, and `lw-contact-form` as the first contract
+  - [ ] CSRF and session handling (REQ-1, REQ-2)
+  - [ ] Spam protection, rate limiting, trusted proxy setting (REQ-3)
+  - [ ] Typed request input (IN-3)
+  - [ ] Mail sending, with secrets kept outside the site (SEC-1)
+  - [ ] Decide: adapt SecureContact or write new
+- [ ] Page migration for non-blog pages
+- [ ] Home pages for the migrated test copies
+- [ ] Content fixes in test copies: image `alt` text, headings starting at `h3`, one unlisted article, one date that disagrees with its folder
+- [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
+- [ ] Build that does not leave a running site empty while rebuilding
+- [ ] Error logging and a custom 404 page
+
+## 2. Complete the standard
+
+Specifications not yet written:
+
+- [ ] HTML and layout: required structure, landmarks, responsive behavior
+- [ ] Components and element contracts (`lw-contact-form`, `lw-recent-posts`)
+- [ ] Metadata and structured data beyond articles, breadcrumbs, hreflang
+- [ ] Accessibility (WCAG 2.2 AA target)
+- [ ] AI discoverability: `llms.txt`, optional `.md` and `.json` page versions
+- [ ] Performance targets
+- [ ] Conformance
+- [ ] Spec versioning: what changes between versions and how sites upgrade
+- [ ] Production configuration: per-environment URL and secrets
+
+## 3. Enforcement gaps
+
+Rules that are written but not fully checked.
+
+- [ ] SOT-6: edited or re-read generated files are not detected
+- [ ] SEC-1: secrets under `extensions` are not detected
+- [ ] IN-1, OUT-2: no static check of engine or template code
+- [ ] `specVersion` compatibility is not checked by `lw validate`
+- [ ] Page links inside bodies, `srcset` and CSS references are not checked
+- [ ] Markdown bodies are neither checked nor rendered (optional in the spec)
+- [ ] Theme requirements: contrast, focus, reduced motion, reflow
+- [ ] Heading order beyond the first heading
+
+## 4. Conformance
+
+- [ ] Shared fixtures in `LWCMS`, including hostile input
+- [ ] Suite that tests any engine by its HTML and HTTP responses
+- [ ] Compare normalized HTML, not raw strings
+- [ ] `lw audit` commands: HTML, SEO, accessibility, theme, performance
+
+## 5. Later
+
+- [ ] AI skills (create site, page, theme, migrate, audit) with shared rules
+- [ ] More themes, and `lw create theme`
+- [ ] Image dimensions and responsive images
+- [ ] Search
+- [ ] Static export
+- [ ] Second engine, to prove the spec is language-agnostic
+
+## Project housekeeping
+
+- [ ] Add Git remotes; none of the three repositories has one
+- [ ] Automated tests on push
+- [ ] Choose licenses
+- [ ] `lw` releases for other platforms, with version numbers
+- [ ] Test the nginx example
+- [ ] Write a getting-started guide
+
+## Open decisions
+
+| Decision | Notes |
+| -------- | ----- |
+| Contact form | Adapt SecureContact, or a new engine feature |
+| First live site | Pick a low-risk one; sites with contact forms wait for section 1 |
+| Category and tag URLs | Needed before building section 1 |
+| Which generated elements exist | Keep the set small |
+| Visitor-submitted content | Out of scope today; bodies are trusted |
+
+## Suggested order
+
+1. Git remotes
+2. Category and tag pages, then the feed
+3. A first real deployment of a site without a contact form
+4. Contact form
+5. Conformance fixtures, before the specification grows much further
