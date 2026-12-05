@@ -19,6 +19,11 @@
       "pattern": "^([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.(html|md)$",
       "description": "Body file, relative to the listing JSON file's directory."
     },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Position in a docs collection, lowest first."
+    },
     "subtitle": {
       "type": "string"
     },

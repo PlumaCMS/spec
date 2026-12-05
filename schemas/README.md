@@ -17,7 +17,7 @@ Patterns MUST NOT use lookaround or backreferences, so that any language can app
 | Canonical URL | `page.canonical`, else `site.url` joined with the page's URL path (see CONTENT-SPEC.md) |
 | Social image | `page.image`, else `site.image` |
 | Author, language | Page value, else site value |
-| Type | Entry value, else the collection's type for articles, else `WebPage` |
+| Type | Entry value, else the collection's type, else its layout's default (see COLLECTION-SPEC.md), else `WebPage` |
 | Link label | `label`, else the title of the linked page or collection |
 | Term label | `site.taxonomies`, never repeated in an entry |
 | Banner title | `page.banner.title`, else `page.title` |

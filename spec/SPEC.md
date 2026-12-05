@@ -23,6 +23,7 @@ Every fact has exactly one authoritative place. Everything else refers to it or 
 - [CONTENT-SPEC.md](CONTENT-SPEC.md): content layout and bodies.
 - [CLASS-SPEC.md](CLASS-SPEC.md): class names.
 - [THEME-SPEC.md](THEME-SPEC.md): themes and tokens.
+- [COLLECTION-SPEC.md](COLLECTION-SPEC.md): collections and the blog and docs layouts.
 - [TAXONOMY-SPEC.md](TAXONOMY-SPEC.md): categories, tags and custom taxonomies.
 - [SEO-SPEC.md](SEO-SPEC.md): sitemap.
 - [ROUTING-SPEC.md](ROUTING-SPEC.md): URLs, redirects and discovery files.

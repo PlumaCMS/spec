@@ -33,6 +33,8 @@ Emitted by the engine. Every theme styles these.
 | `collection`, `collection-item` | Article listing |
 | `pagination` | Listing pages |
 | `terms` | An article's categories, tags and other terms |
+| `with-sidebar`, `sidebar` | Docs wrapper and its navigation |
+| `pager` | Previous and next links |
 
 ## Content classes
 

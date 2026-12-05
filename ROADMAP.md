@@ -29,6 +29,7 @@ Last updated: 2026-12-05. Specification version: 0.1 (draft).
 | Schemas | `site.json`, page and article entries, `index.json`, engine manifest |
 | Create | `lw create site`, `page`, `post` |
 | Taxonomies | Declared terms, term pages, old-link redirects |
+| Layouts | `blog` and `docs` |
 | Validate | Data, parts of the one-source rule, body rules, assets, redirects, path safety |
 | Generate | `sitemap.xml`, `robots.txt` |
 | Migrate | Blogger blogs, including media |
@@ -42,7 +43,7 @@ Last updated: 2026-12-05. Specification version: 0.1 (draft).
 Taxonomies and collection layouts:
 
 - [x] Taxonomies and custom taxonomies, every term declared; term pages; old category and tag links redirect; migrator support
-- [ ] `docs` layout beside `blog`: hand-set order, sidebar, previous and next; mark pages with `data-collection` and `data-layout`
+- [x] `docs` layout beside `blog`: hand-set order, grouped sidebar, previous and next, `data-collection` and `data-layout`
 - [ ] `lw create collection` and `lw create term`
 - [ ] Nested paths in docs (later; group with a taxonomy until then)
 
@@ -109,7 +110,7 @@ Rules that are written but not fully checked.
 ## Project housekeeping
 
 - [x] Git remotes for all three repositories
-- [ ] Make the Go module path (`github.com/DevShedLabs/lwcli`) match the repository (`lwcms-cli`)
+- [x] Go module path matches the repository
 - [ ] Automated tests on push
 - [ ] Decide whether to open source. Before publishing: choose licenses, review each repository and
       its Git history for private details, and remove references to private projects
@@ -128,7 +129,7 @@ Rules that are written but not fully checked.
 
 ## Suggested order
 
-1. The `docs` layout, then the feed
+1. `lw create collection` and `lw create term`, then the feed
 2. A first real deployment of a site without a contact form
 3. Contact form
 4. Conformance fixtures, before the specification grows much further

@@ -184,8 +184,7 @@
               "AboutPage",
               "ContactPage"
             ],
-            "default": "BlogPosting",
-            "description": "Type inherited by the collection's entries."
+            "description": "Type inherited by the collection's entries. Defaults to BlogPosting for the blog layout and Article for docs."
           },
           "redirectQuery": {
             "type": "string",
@@ -202,6 +201,17 @@
             },
             "uniqueItems": true,
             "description": "Taxonomies the collection's entries may use."
+          },
+          "layout": {
+            "enum": [
+              "blog",
+              "docs"
+            ],
+            "default": "blog"
+          },
+          "groupBy": {
+            "type": "string",
+            "description": "Docs only: the taxonomy that groups the sidebar."
           }
         }
       }

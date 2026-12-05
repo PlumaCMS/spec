@@ -79,6 +79,7 @@ Start with [spec/SPEC.md](spec/SPEC.md).
 | -------- | ------ |
 | [SPEC](spec/SPEC.md) | The core rule: one source of truth |
 | [CONTENT](spec/CONTENT-SPEC.md) | Layout of a site, bodies and assets |
+| [COLLECTION](spec/COLLECTION-SPEC.md) | Blog and docs layouts |
 | [TAXONOMY](spec/TAXONOMY-SPEC.md) | Categories, tags and custom taxonomies |
 | [CLASS](spec/CLASS-SPEC.md) | Class names |
 | [THEME](spec/THEME-SPEC.md) | Themes and tokens |
