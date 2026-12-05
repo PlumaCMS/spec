@@ -50,6 +50,14 @@
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"
     },
+    "styles": {
+      "type": "array",
+      "description": "Style sheets for every page, in order, such as the theme.",
+      "items": {
+        "$ref": "#/$defs/path"
+      },
+      "uniqueItems": true
+    },
     "icons": {
       "type": "array",
       "items": {

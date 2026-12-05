@@ -1,0 +1,35 @@
+*, *::before, *::after { box-sizing: border-box; }
+.site { margin: 0; background: var(--color-background); color: var(--color-text); font: var(--font-size)/var(--line-height) var(--font-body); }
+h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.25; }
+a { color: var(--color-primary); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+img, video { max-width: 100%; height: auto; border-radius: var(--radius); }
+pre { overflow-x: auto; padding: var(--space); background: var(--color-surface); border-radius: var(--radius); }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { border: 1px solid var(--color-border); padding: 0.5rem; }
+
+.container { width: min(100% - 2 * var(--space), var(--container-width)); margin-inline: auto; }
+.skip-link { position: absolute; left: -999rem; }
+.skip-link:focus { left: var(--space); top: var(--space); background: var(--color-background); padding: 0.5rem; }
+
+.site-header { border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+.site-header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); padding-block: var(--space); }
+.site-brand { font-weight: 700; text-decoration: none; color: var(--color-text); }
+.site-nav ul, .site-footer ul, .pagination ul { display: flex; flex-wrap: wrap; gap: var(--space); margin: 0; padding: 0; list-style: none; }
+[aria-current="page"] { font-weight: 700; }
+.site-main { padding-block: var(--space); min-height: 60vh; }
+.site-footer { border-top: 1px solid var(--color-border); padding-block: var(--space); }
+
+.article-header { margin-bottom: calc(2 * var(--space)); }
+.subtitle, .lead { font-size: 1.2em; color: var(--color-muted); }
+.meta { color: var(--color-muted); font-size: 0.9em; }
+.collection-item { padding-block: var(--space); border-bottom: 1px solid var(--color-border); }
+.pagination { margin-top: var(--space); }
+
+.button { display: inline-block; padding: 0.6rem 1.1rem; border: 1px solid var(--color-primary); border-radius: var(--radius); text-decoration: none; }
+.button.primary { background: var(--color-primary); color: var(--color-background); }
+.card, .notice { padding: var(--space); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.notice { border-left: 4px solid var(--color-primary); }
+.notice.warning { border-left-color: var(--color-focus); }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space); }
+.center { text-align: center; }

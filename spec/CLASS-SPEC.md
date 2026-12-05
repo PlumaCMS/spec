@@ -1,0 +1,48 @@
+# LW CMS Class Specification
+
+Status: Draft 0.1
+
+## Naming
+
+| ID | Rule |
+| -- | ---- |
+| CLS-1 | Standard class names are plain lower-case words, joined by a single hyphen where needed. |
+| CLS-2 | Names MUST NOT use `--`, `__` or similar notations. |
+| CLS-3 | A variant is a second class: `class="button primary"`. |
+| CLS-4 | State is expressed with HTML and ARIA attributes, such as `aria-current="page"`, not classes. |
+| CLS-5 | Prefer a native element and a descendant selector over a new class. |
+| CLS-6 | The standard depends on no CSS framework. |
+
+Themes style a variant together with its component (`.button.primary`), never the variant alone.
+
+## Layout classes
+
+Emitted by the engine. Every theme styles these.
+
+| Class | Element |
+| ----- | ------- |
+| `site` | `body` |
+| `skip-link` | Link to the main content |
+| `site-header`, `site-main`, `site-footer` | Page regions |
+| `container` | Width-limited wrapper |
+| `site-brand` | Site name link |
+| `site-nav` | Main navigation |
+| `section` | Non-article page content |
+| `article`, `article-header`, `article-body` | One page or article |
+| `subtitle`, `lead`, `meta` | Supporting text |
+| `collection`, `collection-item` | Article listing |
+| `pagination` | Listing pages |
+
+## Content classes
+
+For use inside bodies. Every theme styles these, so content keeps working when the theme changes.
+
+| Class | Variants | Use |
+| ----- | -------- | --- |
+| `button` | `primary` | A link that stands out |
+| `card` | | A boxed group |
+| `notice` | `warning` | A callout |
+| `columns` | | Children side by side, stacking on small screens |
+| `center` | | Centered content |
+
+Content MAY use other classes. A theme is not required to style them. The `lw-` prefix is reserved.

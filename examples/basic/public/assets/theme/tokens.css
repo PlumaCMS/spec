@@ -1,0 +1,16 @@
+:root {
+	--color-primary: #1d4ed8;
+	--color-background: #ffffff;
+	--color-surface: #f8fafc;
+	--color-text: #0f172a;
+	--color-muted: #475569;
+	--color-border: #e2e8f0;
+	--color-focus: #b45309;
+	--font-body: system-ui, sans-serif;
+	--font-heading: system-ui, sans-serif;
+	--font-size: 1.0625rem;
+	--line-height: 1.65;
+	--container-width: 46rem;
+	--space: 1.5rem;
+	--radius: 6px;
+}
