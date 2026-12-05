@@ -108,12 +108,13 @@ Rules that are written but not fully checked.
 
 ## Project housekeeping
 
-- [ ] Add Git remotes; none of the three repositories has one
+- [x] Git remotes for all three repositories
+- [ ] Make the Go module path (`github.com/DevShedLabs/lwcli`) match the repository (`lwcms-cli`)
 - [ ] Automated tests on push
 - [ ] Choose licenses
 - [ ] `lw` releases for other platforms, with version numbers
 - [ ] Test the nginx example
-- [ ] Write a getting-started guide
+- [ ] Write a full getting-started guide (the README has a quick start)
 
 ## Open decisions
 
@@ -126,8 +127,7 @@ Rules that are written but not fully checked.
 
 ## Suggested order
 
-1. Git remotes
-2. The `docs` layout, then the feed
-3. A first real deployment of a site without a contact form
-4. Contact form
-5. Conformance fixtures, before the specification grows much further
+1. The `docs` layout, then the feed
+2. A first real deployment of a site without a contact form
+3. Contact form
+4. Conformance fixtures, before the specification grows much further
