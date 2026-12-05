@@ -72,6 +72,22 @@
       },
       "uniqueItems": true
     },
+    "scripts": {
+      "type": "array",
+      "description": "Scripts for every page, in order.",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/path"
+          },
+          {
+            "type": "string",
+            "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]+)?/[^\\s\"'<>]*$"
+          }
+        ]
+      },
+      "uniqueItems": true
+    },
     "icons": {
       "type": "array",
       "items": {
@@ -128,6 +144,28 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/link"
+      }
+    },
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Additions to the site header.",
+      "properties": {
+        "fixed": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep the header at the top of the window while scrolling."
+        },
+        "brand": {
+          "type": "string",
+          "pattern": "^content/([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.html$",
+          "description": "HTML fragment shown in the home link in place of the site name, such as a logo."
+        },
+        "extra": {
+          "type": "string",
+          "pattern": "^content/([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.html$",
+          "description": "HTML fragment shown after the navigation, such as an action link."
+        }
       }
     },
     "footer": {

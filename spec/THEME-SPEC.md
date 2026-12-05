@@ -13,7 +13,8 @@ public/assets/theme/
 └── custom.css    the site's own overrides
 ```
 
-A site lists them, in order, in `site.json` `styles`, with `custom.css` last.
+A site lists them, in order, in `site.json` `styles`, with `custom.css` last. The site's own script is
+`public/assets/js/custom.js`, listed in `site.json` `scripts`.
 
 `tokens.css` and `theme.css` are the base theme. A site's own changes, including new token values,
 belong in `custom.css`, so the base theme can be replaced without losing them.
@@ -41,3 +42,4 @@ The `--` that begins a CSS custom property is CSS syntax, not a class naming sty
 | THM-7 | A theme SHOULD NOT load files from other origins. |
 | THM-8 | A site's own styles SHOULD be in `custom.css` or other files listed after the base theme. |
 | THM-9 | Tools MUST NOT change the base theme except when explicitly asked to, and MUST NOT change `custom.css` or other files of the site's own. |
+| THM-10 | Replacing the base theme MUST NOT add a base file to `styles` that the site does not list. A site may use its own layout file instead. |

@@ -46,7 +46,11 @@ Taxonomies and collection layouts:
 - [x] `docs` layout beside `blog`: hand-set order, grouped sidebar, previous and next, `data-collection` and `data-layout`
 - [ ] `lw create collection` and `lw create term`
 - [ ] `lw theme update`: replace `tokens.css` and `theme.css` with the current base theme when asked;
-      never touch `custom.css`. A backup before overwriting can be added if needed
+      never touch `custom.css` or add a file the site does not list (THM-10). A backup before overwriting can be added if needed
+- [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
+- [ ] Mobile menu for the site header
+- [ ] Current year available in footers
+- [ ] Analytics component
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)
 - [ ] Nested paths in docs (later; group with a taxonomy until then)

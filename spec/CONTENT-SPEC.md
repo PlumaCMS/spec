@@ -45,7 +45,8 @@ content/
 - Markdown (`.md`) MAY be supported as an optional body format.
 - Links and sources beginning with `/` are relative to `site.url`. The engine MUST resolve them.
 - Bodies MUST NOT contain server code, `script` or `style` elements, or event handler attributes.
-  CSS and JavaScript files are listed in `styles` and `scripts`.
+  CSS and JavaScript files are listed in `styles` and `scripts`, in `site.json` for every page or on
+  one page.
 - Images MUST have an `alt` attribute.
 - `style` attributes SHOULD NOT be used; the default security policy blocks them. Use the theme.
 
@@ -59,6 +60,8 @@ content/
 | AST-4 | Article media SHOULD be under `public/assets/<collection>/YYYY/MM/`. |
 | AST-5 | A file SHOULD exist once and be referenced wherever it is used. |
 | AST-6 | `site.styles` MAY list `https` style sheets, such as web fonts. The engine MUST add exactly their origins to the style sources of its security policy, and `https://fonts.gstatic.com` to its font sources for `fonts.googleapis.com`. Visitors' browsers contact those sites; hosting the files under `public/assets/` avoids that. |
+| AST-7 | `site.scripts` MAY list `https` scripts. The engine MUST add exactly their origins to the script sources of its policy. Such a script can do anything on the site, so list only trusted ones. |
+| AST-8 | Scripts load in the head, deferred: `site.scripts` first, then the page's. A page MUST NOT repeat a style sheet or script that the site already lists. |
 
 ## Generated elements
 

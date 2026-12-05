@@ -81,6 +81,9 @@
     "/assets/theme/theme.css",
     "/assets/theme/custom.css"
   ],
+  "scripts": [
+    "/assets/js/custom.js"
+  ],
   "widgets": {
     "footer": [
       {

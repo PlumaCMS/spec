@@ -4,6 +4,26 @@ Status: Draft 0.1
 
 How a page is put together: its header, its sections and the widget areas around it.
 
+## Site header
+
+The engine renders the home link and navigation. A site adds to them in `site.json`:
+
+```json
+"header": { "fixed": true, "brand": "content/header/brand.html", "extra": "content/header/extra.html" }
+```
+
+| Setting | Effect |
+| ------- | ------ |
+| `fixed` | The header is marked `site-header fixed` and stays at the top while scrolling |
+| `brand` | The fragment replaces the site name inside the home link, such as a logo |
+| `extra` | The fragment follows the navigation, in `div.header-extra`, such as an action link |
+
+| ID | Rule |
+| -- | ---- |
+| LAY-6 | A theme MUST keep a fixed header visible without hiding content, including the targets of in-page links. |
+| LAY-7 | Header fragments follow the body rules and MUST NOT contain headings. |
+| LAY-8 | A brand fragment MUST NOT contain links or controls, because it is inside one. It SHOULD give the link a name, such as image `alt` text. |
+
 ## Page header: hero or banner
 
 | Header | Written by | Used |

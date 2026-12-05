@@ -23,9 +23,10 @@ Emitted by the engine. Every theme styles these.
 | ----- | ------- |
 | `site` | `body` |
 | `skip-link` | Link to the main content |
-| `site-header`, `site-main`, `site-footer` | Page regions |
+| `site-header`, `site-main`, `site-footer` | Page regions; header variant `fixed` |
 | `container` | Width-limited wrapper |
-| `site-brand` | Site name link |
+| `site-brand` | Home link: the site name or brand fragment |
+| `header-extra` | A site's addition after the navigation |
 | `site-nav` | Main navigation |
 | `section` | Page content; variant `alternate` for a contrasting band |
 | `page-hero`, `banner` | Page headers |
