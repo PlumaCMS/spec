@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LW CMS engine manifest, lw-engine.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lang", "specVersion", "commands"],
+  "properties": {
+    "lang": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Name used with --lang." },
+    "specVersion": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "serve": { "$ref": "#/$defs/command" },
+        "link": { "$ref": "#/$defs/command" },
+        "build": { "$ref": "#/$defs/command" }
+      }
+    }
+  },
+  "$defs": {
+    "command": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Program and leading arguments. {engine} stands for the manifest's directory."
+    }
+  }
+}
