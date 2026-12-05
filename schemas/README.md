@@ -19,6 +19,7 @@ Patterns MUST NOT use lookaround or backreferences, so that any language can app
 | Author, language | Page value, else site value |
 | Type | Entry value, else the collection's type for articles, else `WebPage` |
 | Link label | `label`, else the title of the linked page or collection |
+| Term label | `site.taxonomies`, never repeated in an entry |
 | Banner title | `page.banner.title`, else `page.title` |
 | Active navigation item | Matched from the page's URL path |
 

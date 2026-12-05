@@ -28,6 +28,7 @@ Last updated: 2026-12-05. Specification version: 0.1 (draft).
 | Spec (draft) | Core rule, content, class, theme, security, SEO (sitemap), routing and engine documents |
 | Schemas | `site.json`, page and article entries, `index.json`, engine manifest |
 | Create | `lw create site`, `page`, `post` |
+| Taxonomies | Declared terms, term pages, old-link redirects |
 | Validate | Data, parts of the one-source rule, body rules, assets, redirects, path safety |
 | Generate | `sitemap.xml`, `robots.txt` |
 | Migrate | Blogger blogs, including media |
@@ -38,7 +39,15 @@ Last updated: 2026-12-05. Specification version: 0.1 (draft).
 
 ## 1. Needed to replace a first live site
 
-- [ ] Category and tag pages, with redirects from old `/blog/category/…`, `/blog/tag/…`, `?category=` and `?tag=` links
+Taxonomies and collection layouts:
+
+- [x] Taxonomies and custom taxonomies, every term declared; term pages; old category and tag links redirect; migrator support
+- [ ] `docs` layout beside `blog`: hand-set order, sidebar, previous and next; mark pages with `data-collection` and `data-layout`
+- [ ] `lw create collection` and `lw create term`
+- [ ] Nested paths in docs (later; group with a taxonomy until then)
+
+Everything else:
+
 - [ ] RSS or Atom feed
 - [ ] Contact form
   - [ ] Element contract format, and `lw-contact-form` as the first contract
@@ -112,14 +121,13 @@ Rules that are written but not fully checked.
 | -------- | ----- |
 | Contact form | Adapt SecureContact, or a new engine feature |
 | First live site | Pick a low-risk one; sites with contact forms wait for section 1 |
-| Category and tag URLs | Needed before building section 1 |
 | Which generated elements exist | Keep the set small |
 | Visitor-submitted content | Out of scope today; bodies are trusted |
 
 ## Suggested order
 
 1. Git remotes
-2. Category and tag pages, then the feed
+2. The `docs` layout, then the feed
 3. A first real deployment of a site without a contact form
 4. Contact form
 5. Conformance fixtures, before the specification grows much further

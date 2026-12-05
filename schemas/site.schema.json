@@ -194,6 +194,14 @@
               "const": "page"
             },
             "description": "Query parameter of old article links, such as article for /blog/?article=slug."
+          },
+          "taxonomies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "description": "Taxonomies the collection's entries may use."
           }
         }
       }
@@ -210,6 +218,41 @@
       },
       "additionalProperties": {
         "$ref": "page.schema.json"
+      }
+    },
+    "taxonomies": {
+      "type": "object",
+      "description": "Ways of grouping entries, keyed by the id used in URLs.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "not": {
+          "const": "page"
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "terms"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "terms": {
+            "type": "object",
+            "description": "Term labels, keyed by slug.",
+            "propertyNames": {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
       }
     },
     "redirects": {

@@ -32,6 +32,7 @@ Emitted by the engine. Every theme styles these.
 | `subtitle`, `lead`, `meta` | Supporting text |
 | `collection`, `collection-item` | Article listing |
 | `pagination` | Listing pages |
+| `terms` | An article's categories, tags and other terms |
 
 ## Content classes
 

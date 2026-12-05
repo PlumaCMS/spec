@@ -38,12 +38,30 @@
       ]
     }
   ],
+  "taxonomies": {
+    "category": {
+      "title": "Categories",
+      "terms": {
+        "notes": "Notes"
+      }
+    },
+    "tag": {
+      "title": "Tags",
+      "terms": {
+        "example": "Example"
+      }
+    }
+  },
   "collections": {
     "blog": {
       "path": "/blog/",
       "title": "Blog",
       "pageSize": 5,
-      "index": "content/blog/index.json"
+      "index": "content/blog/index.json",
+      "taxonomies": [
+        "category",
+        "tag"
+      ]
     }
   },
   "pages": {
