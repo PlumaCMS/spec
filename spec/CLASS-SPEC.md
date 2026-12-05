@@ -27,13 +27,16 @@ Emitted by the engine. Every theme styles these.
 | `container` | Width-limited wrapper |
 | `site-brand` | Site name link |
 | `site-nav` | Main navigation |
-| `section` | Non-article page content |
+| `section` | Page content; variant `alternate` for a contrasting band |
+| `hero`, `banner` | Page headers |
+| `widgets`, `widget` | A widget area and each block in it |
 | `article`, `article-header`, `article-body` | One page or article |
 | `subtitle`, `lead`, `meta` | Supporting text |
 | `collection`, `collection-item` | Article listing |
 | `pagination` | Listing pages |
 | `terms` | An article's categories, tags and other terms |
-| `with-sidebar`, `sidebar` | Docs wrapper and its navigation |
+| `with-sidebar`, `sidebar` | Wrapper and side column; variant `trailing` puts the column after the content |
+| `side` | Docs column holding navigation and widgets |
 | `pager` | Previous and next links |
 
 ## Content classes

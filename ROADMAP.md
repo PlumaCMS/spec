@@ -48,7 +48,7 @@ Taxonomies and collection layouts:
 - [ ] `lw theme update`: replace `tokens.css` and `theme.css` with the current base theme when asked;
       never touch `custom.css`. A backup before overwriting can be added if needed
 - [ ] Collapsible docs sidebar on narrow screens
-- [ ] Agree LAYOUT-SPEC, then build: page sections, hero and banner headers, footer and sidebar widgets
+- [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)
 - [ ] Nested paths in docs (later; group with a taxonomy until then)
 
 Everything else:
@@ -76,7 +76,7 @@ membership and a cart come after v1.
 
 Specifications not yet written:
 
-- [ ] HTML and layout: agree the proposed LAYOUT-SPEC; add landmarks and responsive behavior
+- [ ] HTML and layout: add landmarks and responsive behavior to LAYOUT-SPEC
 - [ ] Components: agree the proposed spec; contracts for later components
 - [ ] Metadata and structured data beyond articles, breadcrumbs, hreflang
 - [ ] Accessibility (WCAG 2.2 AA target)
@@ -137,9 +137,8 @@ Rules that are written but not fully checked.
 
 ## Suggested order
 
-1. Page sections, hero and banner, and widgets (every site uses them)
-2. `lw create collection` and `lw create term`
-3. Components and the contact form (every site has one, so none can move without it)
-4. A first real deployment
-5. Newsletter signup (Mailchimp), then the feed
-6. Conformance fixtures, before the specification grows much further
+1. `lw create collection` and `lw create term`
+2. Components and the contact form (every site has one, so none can move without it)
+3. A first real deployment
+4. Newsletter signup (Mailchimp), then the feed
+5. Conformance fixtures, before the specification grows much further

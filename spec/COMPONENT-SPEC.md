@@ -11,7 +11,7 @@ area or a cart. The standard defines what it does. Each engine implements it in 
 | ---- | ----- |
 | Contract | This specification and its schemas |
 | Settings | `site.json` `components`, by component and instance name |
-| Placement | An `lw-` element in a body, or a widget area (LAYOUT-SPEC.md) |
+| Placement | An `lw-` element in a body or hero, or a widget area (LAYOUT-SPEC.md) |
 | Secrets and per-machine values | `.env` (ENV-SPEC.md) |
 | Code | The engine |
 

@@ -145,6 +145,15 @@
         "$ref": "site.schema.json#/$defs/path"
       },
       "uniqueItems": true
+    },
+    "hero": {
+      "type": "string",
+      "pattern": "^content/([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.html$",
+      "description": "Pages only. An HTML fragment shown as the page header, in place of the banner."
+    },
+    "sidebar": {
+      "type": "string",
+      "description": "Pages only. Widget area shown beside the page."
     }
   }
 }

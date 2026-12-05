@@ -61,13 +61,15 @@
       "taxonomies": [
         "category",
         "tag"
-      ]
+      ],
+      "sidebar": "main"
     }
   },
   "pages": {
     "/": {
       "title": "Home",
-      "source": "content/pages/home.html"
+      "source": "content/pages/home.html",
+      "hero": "content/heroes/home.html"
     },
     "/privacy/": {
       "title": "Privacy",
@@ -78,5 +80,27 @@
     "/assets/theme/tokens.css",
     "/assets/theme/theme.css",
     "/assets/theme/custom.css"
-  ]
+  ],
+  "widgets": {
+    "footer": [
+      {
+        "type": "html",
+        "title": "About",
+        "source": "content/widgets/about.html"
+      }
+    ],
+    "main": [
+      {
+        "type": "recent",
+        "title": "Recent posts",
+        "collection": "blog"
+      },
+      {
+        "type": "terms",
+        "title": "Topics",
+        "collection": "blog",
+        "taxonomy": "tag"
+      }
+    ]
+  }
 }

@@ -212,6 +212,10 @@
           "groupBy": {
             "type": "string",
             "description": "Docs only: the taxonomy that groups the sidebar."
+          },
+          "sidebar": {
+            "type": "string",
+            "description": "Widget area shown beside the collection."
           }
         }
       }
@@ -274,6 +278,52 @@
       "additionalProperties": {
         "type": "string",
         "pattern": "^(/($|[^/\\\\\\s][^\\s]*$)|https://[^\\s]+$)"
+      }
+    },
+    "widgets": {
+      "type": "object",
+      "description": "Widget areas by name. \"footer\" is shown on every page; others are sidebars.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "html",
+                "recent",
+                "terms"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^content/([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.html$"
+            },
+            "collection": {
+              "type": "string"
+            },
+            "taxonomy": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "description": "For recent. Default 5."
+            }
+          }
+        }
       }
     }
   },

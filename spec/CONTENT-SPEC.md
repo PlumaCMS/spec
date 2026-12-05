@@ -40,13 +40,14 @@ content/
 ## Bodies
 
 - A body is a UTF-8 HTML fragment: no doctype, `html`, `head`, `body`, `header.site-header` or `main`.
-- The layout renders the page `h1` from `title`. Bodies MUST start headings at `h2`.
+- The layout renders the page `h1` from `title`, unless the page has a hero (LAYOUT-SPEC.md). Bodies MUST start headings at `h2`.
 - Bodies MAY use any semantic HTML and their own classes. The `lw-` prefix is reserved.
 - Markdown (`.md`) MAY be supported as an optional body format.
 - Links and sources beginning with `/` are relative to `site.url`. The engine MUST resolve them.
 - Bodies MUST NOT contain server code, `script` or `style` elements, or event handler attributes.
   CSS and JavaScript files are listed in `styles` and `scripts`.
 - Images MUST have an `alt` attribute.
+- `style` attributes SHOULD NOT be used; the default security policy blocks them. Use the theme.
 
 ## Assets
 
