@@ -87,6 +87,7 @@ Start with [spec/SPEC.md](spec/SPEC.md).
 | [THEME](spec/THEME-SPEC.md) | Themes and tokens |
 | [ROUTING](spec/ROUTING-SPEC.md) | URLs, redirects and discovery files |
 | [SEO](spec/SEO-SPEC.md) | Sitemap |
+| [ENV](spec/ENV-SPEC.md) | Secrets and `.env` |
 | [SECURITY](spec/SECURITY-SPEC.md) | Safety rules |
 | [ENGINE](spec/ENGINE-SPEC.md) | Engines and how `lw` runs them |
 

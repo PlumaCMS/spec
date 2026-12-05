@@ -12,7 +12,7 @@ area or a cart. The standard defines what it does. Each engine implements it in 
 | Contract | This specification and its schemas |
 | Settings | `site.json` `components`, by component and instance name |
 | Placement | An `lw-` element in a body, or a widget area (LAYOUT-SPEC.md) |
-| Server settings and secrets | The server configuration file, outside the site |
+| Secrets and per-machine values | `.env` (ENV-SPEC.md) |
 | Code | The engine |
 
 ```json
@@ -37,24 +37,13 @@ area or a cart. The standard defines what it does. Each engine implements it in 
 | CMP-4 | An engine MUST list the components it implements in `lw-engine.json`. `lw` MUST refuse to serve, link or build a site that uses one the engine lacks. |
 | CMP-5 | The engine MUST build the Content-Security-Policy from the components a page uses, allowing only the origins their contracts name. Sites do not write the policy. |
 | CMP-6 | Output MUST use standard class names, be usable without JavaScript unless the contract says otherwise, and meet the accessibility target. |
-| CMP-7 | A component missing server settings MUST NOT appear to work. The engine shows an unavailable notice and logs the cause. |
+| CMP-7 | A component missing environment settings MUST NOT appear to work. The engine shows an unavailable notice and logs the cause. |
 
-## Server configuration
+## Secrets
 
-One JSON file per deployment, outside the site and public directories, named by the
-`LW_SERVER_CONFIG` environment variable. An engine MAY define a default location for hosts that
-cannot set variables.
-
-```json
-{
-  "mail": { "provider": "resend", "key": "…", "from": "website@example.com" },
-  "turnstile": { "secret": "…" },
-  "trustedProxy": "cloudflare"
-}
-```
-
-`provider` is `server` (the platform's own mail function), or a service. `resend`, `sendgrid`, `ses`
-and `mailgun` are recommended over `server` for delivery. An engine states which it supports.
+Mail and Turnstile credentials are the `LW_` names in [ENV-SPEC.md](ENV-SPEC.md). `resend`,
+`sendgrid`, `ses` and `mailgun` are recommended over the server's own mail function for delivery.
+An engine states which providers it supports.
 
 ## `lw-form`
 
@@ -118,7 +107,7 @@ Mailchimp's embedded signup form, without its scripts. The browser posts directl
 | MC-2 | The engine renders an email field, a first-name field if `name` is true, and Mailchimp's honeypot field derived from `action`. |
 | MC-3 | The only addition to the page's policy is the `action` origin as a form target. |
 
-Mailchimp handles validation, confirmation and spam, so no server settings are needed.
+Mailchimp handles validation, confirmation and spam, so no secrets are needed.
 
 ## Classes
 
@@ -140,4 +129,3 @@ Not part of version 1, listed so version 1 does not block them.
 | Question | Proposal |
 | -------- | -------- |
 | Components outside the standard | Not in version 1; the `html` widget covers static site-specific blocks |
-| `recipient` in `site.json` or the server file | `site.json`; it is not a secret and is never served |

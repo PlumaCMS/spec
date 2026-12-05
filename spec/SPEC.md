@@ -30,6 +30,7 @@ Every fact has exactly one authoritative place. Everything else refers to it or 
 - [SEO-SPEC.md](SEO-SPEC.md): sitemap.
 - [ROUTING-SPEC.md](ROUTING-SPEC.md): URLs, redirects and discovery files.
 - [ENGINE-SPEC.md](ENGINE-SPEC.md): engines and how `lw` runs them.
+- [ENV-SPEC.md](ENV-SPEC.md): secrets and per-machine values in `.env`.
 - [SECURITY-SPEC.md](SECURITY-SPEC.md): safety rules.
 - [../schemas/](../schemas/README.md): data definitions and how values resolve.
 

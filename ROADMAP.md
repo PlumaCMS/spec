@@ -84,7 +84,7 @@ Specifications not yet written:
 - [ ] Performance targets
 - [ ] Conformance
 - [ ] Spec versioning: what changes between versions and how sites upgrade
-- [ ] Production configuration: per-environment URL and secrets
+- [x] Per-environment URL and secrets: `.env` (ENV-SPEC), loaders and shared test cases
 
 ## 3. Enforcement gaps
 
@@ -101,7 +101,7 @@ Rules that are written but not fully checked.
 
 ## 4. Conformance
 
-- [ ] Shared fixtures in `LWCMS`, including hostile input
+- [ ] Shared fixtures in `LWCMS`, including hostile input (started: `.env` loading)
 - [ ] Suite that tests any engine by its HTML and HTTP responses
 - [ ] Compare normalized HTML, not raw strings
 - [ ] `lw audit` commands: HTML, SEO, accessibility, theme, performance
