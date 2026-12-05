@@ -16,7 +16,7 @@
     },
     "source": {
       "type": "string",
-      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\:?#]+\\.(html|md)$",
+      "pattern": "^([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.(html|md)$",
       "description": "Body file, relative to the listing JSON file's directory."
     },
     "subtitle": {

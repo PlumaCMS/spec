@@ -198,12 +198,12 @@
     },
     "path": {
       "type": "string",
-      "pattern": "^/(?!/)",
+      "pattern": "^/($|[^/\\\\])",
       "description": "Relative to site url."
     },
     "href": {
       "type": "string",
-      "pattern": "^(/(?!/)|https?://|mailto:|tel:|#)"
+      "pattern": "^(/($|[^/\\\\])|https?://|mailto:|tel:|#)"
     },
     "person": {
       "type": "object",

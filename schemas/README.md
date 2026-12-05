@@ -6,6 +6,8 @@ Status: Draft 0.1
 - `page.schema.json`: one page or article entry.
 - `index.schema.json`: a collection's `index.json`, keyed by slug.
 
+Patterns MUST NOT use lookaround or backreferences, so that any language can apply them.
+
 ## Resolution rules
 
 | Output | Source |
