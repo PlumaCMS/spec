@@ -63,9 +63,8 @@ content/
 A custom element is used only for output the engine must generate. Anything that can be
 written as HTML MUST NOT have one.
 
-- Each element MUST have a JSON contract naming its attributes.
+- Elements and their contracts are defined in [COMPONENT-SPEC.md](COMPONENT-SPEC.md).
 - Unknown `lw-` elements or attributes MUST fail validation.
-- Proposed first elements, contracts not yet written: `lw-contact-form`, `lw-recent-posts`.
 
 ## Trust
 

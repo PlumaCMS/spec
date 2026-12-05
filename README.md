@@ -81,6 +81,7 @@ Start with [spec/SPEC.md](spec/SPEC.md).
 | [CONTENT](spec/CONTENT-SPEC.md) | Layout of a site, bodies and assets |
 | [COLLECTION](spec/COLLECTION-SPEC.md) | Blog and docs layouts |
 | [TAXONOMY](spec/TAXONOMY-SPEC.md) | Categories, tags and custom taxonomies |
+| [COMPONENT](spec/COMPONENT-SPEC.md) | Forms and other components (proposed) |
 | [CLASS](spec/CLASS-SPEC.md) | Class names |
 | [THEME](spec/THEME-SPEC.md) | Themes and tokens |
 | [ROUTING](spec/ROUTING-SPEC.md) | URLs, redirects and discovery files |

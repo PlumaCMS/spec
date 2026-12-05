@@ -53,14 +53,11 @@ Taxonomies and collection layouts:
 Everything else:
 
 - [ ] RSS or Atom feed
-- [ ] Newsletter signup and other service widgets, Mailchimp first (see Components)
-- [ ] Contact form
-  - [ ] Element contract format, and `lw-contact-form` as the first contract
-  - [ ] CSRF and session handling (REQ-1, REQ-2)
-  - [ ] Spam protection, rate limiting, trusted proxy setting (REQ-3)
-  - [ ] Typed request input (IN-3)
-  - [ ] Mail sending, with secrets kept outside the site (SEC-1)
-  - [ ] Decide: adapt SecureContact or write new
+- [ ] Newsletter signup from Mailchimp's embedded form, then other service widgets (see Components)
+- [ ] Contact form (rules in COMPONENT-SPEC)
+  - [ ] Agree the component spec, then add its schemas and validation, with `lw-form` first
+  - [ ] Port SecureContact into the PHP engine as its `lw-form` implementation: POST handling,
+        sessions and CSRF, rate limit store, typed input, server mail and Resend first
 - [ ] Page migration for non-blog pages
 - [ ] Home pages for the migrated test copies
 - [ ] Content fixes in test copies: image `alt` text, headings starting at `h3`, one unlisted article, one date that disagrees with its folder
@@ -70,31 +67,16 @@ Everything else:
 
 ## Components
 
-Proposed design, not yet agreed or specified. Contact forms and service widgets are needed soon;
-the rest is recorded so that early choices do not force a rewrite.
-
-A component has four parts, each in one place:
-
-| Part | Where |
-| ---- | ----- |
-| Placement | An `lw-` element in a body, naming what to show |
-| Settings | `site.json`, written once |
-| Contract | A schema in the spec: attributes, settings, classes, request behavior |
-| Code and secrets | The engine and the server's configuration, never the site |
-
-| Component | When | What it needs |
-| --------- | ---- | ------------- |
-| Forms (contact) | Soon | Fields declared with types (IN-3), accepting POST, CSRF, spam limits, mail delivery |
-| Service widgets (Mailchimp) | Soon | Declared providers; the engine derives the Content-Security-Policy from them. Today's policy blocks outside scripts, frames and form targets |
-| Memberships, private content | After v1 | One access rule honored by pages, listings, terms, sitemap, feed and search; private files outside `public/`; accounts stored outside the site |
-| Shopping cart | After v1 | Prefer a provider's hosted checkout, so no card data touches the site; verified webhooks |
+[COMPONENT-SPEC](spec/COMPONENT-SPEC.md) is a proposal awaiting review. The standard defines each
+component; engines implement it. Contact form and Mailchimp signup are needed soon. Private content,
+membership and a cart come after v1.
 
 ## 2. Complete the standard
 
 Specifications not yet written:
 
 - [ ] HTML and layout: required structure, landmarks, responsive behavior
-- [ ] Components and element contracts (`lw-contact-form`, `lw-recent-posts`)
+- [ ] Components: agree the proposed spec; contracts for later components
 - [ ] Metadata and structured data beyond articles, breadcrumbs, hreflang
 - [ ] Accessibility (WCAG 2.2 AA target)
 - [ ] AI discoverability: `llms.txt`, optional `.md` and `.json` page versions
@@ -147,7 +129,7 @@ Rules that are written but not fully checked.
 
 | Decision | Notes |
 | -------- | ----- |
-| Contact form | Adapt SecureContact, or a new engine feature |
+| Component spec | Its open questions are listed at the end of the spec |
 | First live site | Pick a low-risk one; sites with contact forms wait for section 1 |
 | Which generated elements exist | Keep the set small |
 | Visitor-submitted content | Out of scope today; bodies are trusted |
