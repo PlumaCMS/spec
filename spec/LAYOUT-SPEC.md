@@ -113,8 +113,16 @@ A widget is a block in an area around the content.
     { "type": "terms", "title": "Topics", "collection": "blog", "taxonomy": "tag" }
   ]
 },
-"collections": { "blog": { "sidebar": "main" } }
+"collections": { "blog": { "sidebar": "main", "after": "after-post" } }
 ```
+
+A collection names areas for its three places:
+
+| Setting | Where |
+| ------- | ----- |
+| `sidebar` | Beside the listing and term pages. In a docs collection also beside its articles |
+| `articleSidebar` | Beside each article of a blog collection |
+| `after` | Below each article of a blog collection, in `aside.after` |
 
 | Type | Needs | Shows |
 | ---- | ----- | ----- |
@@ -126,8 +134,9 @@ Components (COMPONENT-SPEC.md) will add widget types.
 
 | ID | Rule |
 | -- | ---- |
-| WID-1 | Widgets are defined once, in their area. Pages and collections only name a sidebar. |
-| WID-2 | `footer` is reserved and MUST NOT be named as a sidebar. There is one footer for the whole site. Footer link groups stay in `site.footer`. |
-| WID-3 | A docs collection shows a sidebar's widgets below its navigation. Elsewhere the sidebar follows the content, and a theme may place it beside it. |
+| WID-1 | Widgets are defined once, in their area. Pages and collections only name an area. |
+| WID-2 | `footer` is reserved and MUST NOT be named by a page or collection. There is one footer for the whole site. Footer link groups stay in `site.footer`. |
+| WID-3 | A docs collection shows a sidebar's widgets below its navigation. Elsewhere a sidebar follows the content, and a theme may place it beside it. Widgets in `after` follow the article. |
 | WID-4 | A widget MUST have exactly the settings of its type, apart from the optional `title`. |
 | WID-5 | A widget with nothing to show is left out. |
+| WID-6 | A docs collection MUST NOT set `articleSidebar` or `after`. |

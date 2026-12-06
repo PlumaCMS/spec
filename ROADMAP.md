@@ -51,6 +51,8 @@ Taxonomies and collection layouts:
 - [x] Mobile menu for the site header (`menu.js`, LAY-10)
 - [x] Current year (`<lw-year>`), back-to-top link, menu links to page sections, own classes on header,
       menu and footer
+- [x] Pagination (PAG-1 to PAG-8): `/blog/page/2/`, redirects, rel prev/next, page window; tested with 25 posts in e2e
+- [x] Read more and back links, `site.labels`, `collections.*.articleSidebar` and `after` widget areas
 - [ ] Analytics component
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)

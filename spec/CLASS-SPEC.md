@@ -36,7 +36,10 @@ Emitted by the engine. Every theme styles these.
 | `article`, `article-header`, `article-body` | One page or article |
 | `subtitle`, `lead`, `meta` | Supporting text |
 | `collection`, `collection-item` | Article listing |
-| `pagination` | Listing pages |
+| `pagination` | Page numbers of a listing; items may have `span.gap` |
+| `more` | The link to an article in a listing |
+| `back` | The link from an article to its listing |
+| `after` | Widgets below an article |
 | `terms` | An article's categories, tags and other terms |
 | `with-sidebar`, `sidebar` | Wrapper and side column; variant `trailing` puts the column after the content |
 | `side` | Docs column holding navigation and widgets |

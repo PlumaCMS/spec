@@ -210,6 +210,38 @@
         }
       }
     },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Words the engine writes, for the site's language.",
+      "properties": {
+        "readMore": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Link to an article in a listing. Default: Read more."
+        },
+        "back": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Link from an article to its listing; {collection} is the collection's title. Default: Back to {collection}."
+        },
+        "previous": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Previous page and article. Default: Previous."
+        },
+        "next": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Next page and article. Default: Next."
+        },
+        "menu": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The menu button. Default: Menu."
+        }
+      }
+    },
     "footer": {
       "type": "array",
       "items": {
@@ -303,7 +335,15 @@
           },
           "sidebar": {
             "type": "string",
-            "description": "Widget area shown beside the collection."
+            "description": "Widget area shown beside the collection's listing and term pages (and beside docs articles)."
+          },
+          "articleSidebar": {
+            "type": "string",
+            "description": "Widget area shown beside each article of a blog collection."
+          },
+          "after": {
+            "type": "string",
+            "description": "Widget area shown below each article of a blog collection."
           }
         }
       }

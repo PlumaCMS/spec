@@ -30,6 +30,14 @@ html:has(.site-header.fixed) { scroll-padding-top: 6rem; }
 .has-menu .site-nav.open { display: block; }
 .has-menu .site-nav ul { flex-direction: column; gap: 0.5rem; }
 }
+.pagination ul { justify-content: center; align-items: center; }
+.pagination a { padding: 0.25rem 0.6rem; border: 1px solid var(--color-border); border-radius: var(--radius); text-decoration: none; }
+.pagination a[aria-current] { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.pagination .gap { color: var(--color-muted); }
+.more, .back { margin-block: var(--space); }
+.after { border-top: 1px solid var(--color-border); padding-block: var(--space); margin-top: var(--space); }
+.after .widgets, .site-footer .widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space); }
+.after .widget ul { display: block; margin: 0; padding-left: 1.2rem; }
 .site-brand { font-weight: 700; text-decoration: none; color: var(--color-text); }
 .site-nav ul, .site-footer ul, .pagination ul { display: flex; flex-wrap: wrap; gap: var(--space); margin: 0; padding: 0; list-style: none; }
 [aria-current="page"] { font-weight: 700; }
