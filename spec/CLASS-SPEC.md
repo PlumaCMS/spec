@@ -49,7 +49,8 @@ Emitted by the engine. Every theme styles these.
 | `site-nav` | Main navigation |
 | `section` | Page content; variant `alternate` for a contrasting band |
 | `page-hero`, `banner` | Page headers |
-| `widgets`, `widget` | A widget area and each block in it. A widget also has its type as a class: `html`, `recent` or `terms` |
+| `widgets`, `widget` | A widget area and each block in it. A widget also has a class for its type: `html`, `recent` or, for a `terms` widget, `term-list` (not `terms`, which is an article's terms). A `term-list` has `data-taxonomy` with the taxonomy id |
+| `count` | The number after a term in a `terms` widget with `showCounts` |
 | `article`, `article-header`, `article-body` | One page or article |
 | `subtitle`, `lead`, `meta` | Supporting text |
 | `collection`, `collection-item` | Article listing |

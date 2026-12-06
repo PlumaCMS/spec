@@ -125,12 +125,13 @@ A collection names areas for its three places:
 | `sidebar` | Beside the listing and term pages. In a docs collection also beside its articles |
 | `articleSidebar` | Beside each article of a blog collection |
 | `after` | Below each article of a blog collection, in `aside.after` |
+| `indexAfter` | Below the listing and term pages of a blog collection, in `aside.after` |
 
 | Type | Needs | Shows |
 | ---- | ----- | ----- |
 | `html` | `source` | A fragment under the body rules. For anything site-specific |
 | `recent` | `collection`; `count`, default 5 | Its first public articles, in its layout's order |
-| `terms` | `collection`, `taxonomy` | Terms that have public articles there |
+| `terms` | `collection`, `taxonomy`; `showCounts`, default false | Terms that have public articles there. With `showCounts`, each term is followed by `span.count` with its number of public articles |
 
 Components (COMPONENT-SPEC.md) will add widget types.
 
@@ -141,4 +142,4 @@ Components (COMPONENT-SPEC.md) will add widget types.
 | WID-3 | A docs collection shows a sidebar's widgets below its navigation. Elsewhere a sidebar follows the content, and a theme may place it beside it. Widgets in `after` follow the article. |
 | WID-4 | A widget MUST have exactly the settings of its type, apart from the optional `title`. |
 | WID-5 | A widget with nothing to show is left out. |
-| WID-6 | A docs collection MUST NOT set `articleSidebar` or `after`. |
+| WID-6 | A docs collection MUST NOT set `articleSidebar`, `after` or `indexAfter`. |

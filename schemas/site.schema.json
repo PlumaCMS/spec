@@ -360,6 +360,10 @@
               }
             },
             "description": "The listing's banner, as on a page. title is the heading when it differs from the collection title, which names the collection in links and the navigation."
+          },
+          "indexAfter": {
+            "type": "string",
+            "description": "Widget area shown below the listing and term pages of a blog collection."
           }
         }
       }
@@ -465,6 +469,10 @@
               "minimum": 1,
               "maximum": 50,
               "description": "For recent. Default 5."
+            },
+            "showCounts": {
+              "type": "boolean",
+              "description": "For terms. Show how many public articles each term has."
             }
           }
         }
