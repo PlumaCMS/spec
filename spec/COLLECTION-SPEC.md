@@ -56,8 +56,8 @@ Listings show a "read more" link on each article, and articles a link back to th
 ## Styling
 
 Collection listings, term pages and articles MUST mark `body` with `data-collection` (the
-collection id) and `data-layout`:
+collection id) and `data-layout`, and with the classes in CLASS-SPEC.md (Body classes):
 
 ```html
-<body class="site" data-collection="docs" data-layout="docs">
+<body class="site single-post docs" data-collection="docs" data-layout="docs">
 ```

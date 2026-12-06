@@ -15,6 +15,23 @@ Status: Draft 0.1
 
 Themes style a variant together with its component (`.button.primary`), never the variant alone.
 
+## Body classes
+
+The engine marks `body` with the kind of content, so a theme can style one kind apart from another
+(`.single-post img`, `.collection-index .collection-item`). Every body has `site`, then:
+
+| Class | When |
+| ----- | ---- |
+| `page` | A page from `site.pages`; `home` as well on `/` |
+| `single-post` | An article of any collection |
+| `collection-index` | A collection's listing; `term-index` as well on a term page |
+| `blog`, `docs` | Collection listings and articles, by the collection's layout |
+| `not-found` | The 404 page, instead of the others |
+
+| ID | Rule |
+| -- | ---- |
+| CLS-7 | An engine MUST add these body classes, and MUST NOT add others. |
+
 ## Layout classes
 
 Emitted by the engine. Every theme styles these.
