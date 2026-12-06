@@ -105,5 +105,8 @@
         "taxonomy": "tag"
       }
     ]
+  },
+  "footerOptions": {
+    "scrollTop": true
   }
 }

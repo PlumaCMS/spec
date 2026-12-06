@@ -17,12 +17,32 @@ The engine renders the home link and navigation. A site adds to them in `site.js
 | `fixed` | The header is marked `site-header fixed` and stays at the top while scrolling |
 | `brand` | The fragment replaces the site name inside the home link, such as a logo |
 | `extra` | The fragment follows the navigation, in `div.header-extra`, such as an action link |
+| `id` | The header's id, for the site's own scripts |
+| `class`, `menuClass`, `linkClass` | The site's own classes on the header, the menu list and each menu link |
+
+A menu link MAY point to part of a page, such as `/#about`. It needs a `label`.
 
 | ID | Rule |
 | -- | ---- |
 | LAY-6 | A theme MUST keep a fixed header visible without hiding content, including the targets of in-page links. |
 | LAY-7 | Header fragments follow the body rules and MUST NOT contain headings. |
 | LAY-8 | A brand fragment MUST NOT contain links or controls, because it is inside one. It SHOULD give the link a name, such as image `alt` text. |
+
+## Site footer
+
+```json
+"footerOptions": { "scrollTop": true, "class": "footer", "extra": "content/footer/extra.html" }
+```
+
+| Setting | Effect |
+| ------- | ------ |
+| `scrollTop` | A link back to the top, `a.scroll-top`, which works without scripts |
+| `class` | The site's own classes on the footer |
+| `extra` | A fragment placed after the footer |
+
+| ID | Rule |
+| -- | ---- |
+| LAY-9 | A site's own classes MUST be added to the standard ones, never replace them. |
 
 ## Page header: hero or banner
 

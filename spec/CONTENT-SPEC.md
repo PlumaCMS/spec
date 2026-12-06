@@ -71,6 +71,12 @@ written as HTML MUST NOT have one.
 - Elements and their contracts are defined in [COMPONENT-SPEC.md](COMPONENT-SPEC.md).
 - Unknown `lw-` elements or attributes MUST fail validation.
 
+| Element | Output |
+| ------- | ------ |
+| `<lw-year></lw-year>` | The current year in the site's time zone, such as for a copyright line |
+
+`lw-year` MAY be used in bodies and fragments. It is written exactly so, empty and without attributes.
+
 ## Trust
 
 Bodies are written by site authors and are treated as trusted HTML (see OUT-2 in

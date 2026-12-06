@@ -27,6 +27,7 @@ Emitted by the engine. Every theme styles these.
 | `container` | Width-limited wrapper |
 | `site-brand` | Home link: the site name or brand fragment |
 | `header-extra` | A site's addition after the navigation |
+| `scroll-top` | Link back to the top of the page |
 | `site-nav` | Main navigation |
 | `section` | Page content; variant `alternate` for a contrasting band |
 | `page-hero`, `banner` | Page headers |

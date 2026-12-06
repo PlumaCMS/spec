@@ -49,7 +49,8 @@ Taxonomies and collection layouts:
       never touch `custom.css` or add a file the site does not list (THM-10). A backup before overwriting can be added if needed
 - [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
 - [ ] Mobile menu for the site header
-- [ ] Current year available in footers
+- [x] Current year (`<lw-year>`), back-to-top link, menu links to page sections, own classes on header,
+      menu and footer
 - [ ] Analytics component
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)
