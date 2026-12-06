@@ -32,7 +32,7 @@ Emitted by the engine. Every theme styles these.
 | `site-nav` | Main navigation |
 | `section` | Page content; variant `alternate` for a contrasting band |
 | `page-hero`, `banner` | Page headers |
-| `widgets`, `widget` | A widget area and each block in it |
+| `widgets`, `widget` | A widget area and each block in it. A widget also has its type as a class: `html`, `recent` or `terms` |
 | `article`, `article-header`, `article-body` | One page or article |
 | `subtitle`, `lead`, `meta` | Supporting text |
 | `collection`, `collection-item` | Article listing |
@@ -40,7 +40,7 @@ Emitted by the engine. Every theme styles these.
 | `more` | The link to an article in a listing |
 | `back` | The link from an article to its listing |
 | `after` | Widgets below an article |
-| `terms` | An article's categories, tags and other terms |
+| `terms` | An article's categories, tags and other terms. Each `p` has `data-taxonomy` with the taxonomy id |
 | `with-sidebar`, `sidebar` | Wrapper and side column; variant `trailing` puts the column after the content |
 | `side` | Docs column holding navigation and widgets |
 | `pager` | Previous and next links |
