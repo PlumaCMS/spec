@@ -54,8 +54,8 @@ Taxonomies and collection layouts:
 - [x] Pagination (PAG-1 to PAG-8): `/blog/page/2/`, redirects, rel prev/next, page window; tested with 25 posts in e2e
 - [x] Read more and back links, `site.labels`, `collections.*.areas`: widget areas beside or below the index and single articles
 - [ ] Analytics component
-- [x] Engines deploy as packages: `composer.json`, `Entry::run`, `lw create site --engine php`, DST rules
-- [ ] Tag engine releases (`v0.1.0`), then tighten the site template from `*` to `^0.1`, and publish to Packagist; `lw migrate --engine php`
+- [x] Engines deploy as packages: `composer.json`, `Entry::run`, `lw create site` and `lw migrate --engine php`, DST rules
+- [ ] Tag engine releases (`v0.1.0`), then tighten the site template from `*` to `^0.1`, and publish to Packagist
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)
 - [ ] Nested paths in docs (later; group with a taxonomy until then)
