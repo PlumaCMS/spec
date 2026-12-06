@@ -82,6 +82,7 @@
     "/assets/theme/custom.css"
   ],
   "scripts": [
+    "/assets/theme/menu.js",
     "/assets/js/custom.js"
   ],
   "widgets": {

@@ -48,7 +48,7 @@ Taxonomies and collection layouts:
 - [ ] `lw theme update`: replace `tokens.css` and `theme.css` with the current base theme when asked;
       never touch `custom.css` or add a file the site does not list (THM-10). A backup before overwriting can be added if needed
 - [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
-- [ ] Mobile menu for the site header
+- [x] Mobile menu for the site header (`menu.js`, LAY-10)
 - [x] Current year (`<lw-year>`), back-to-top link, menu links to page sections, own classes on header,
       menu and footer
 - [ ] Analytics component

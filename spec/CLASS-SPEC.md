@@ -26,6 +26,7 @@ Emitted by the engine. Every theme styles these.
 | `site-header`, `site-main`, `site-footer` | Page regions; header variant `fixed` |
 | `container` | Width-limited wrapper |
 | `site-brand` | Home link: the site name or brand fragment |
+| `menu-button` | Button that opens the navigation on narrow screens |
 | `header-extra` | A site's addition after the navigation |
 | `scroll-top` | Link back to the top of the page |
 | `site-nav` | Main navigation |

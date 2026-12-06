@@ -42,4 +42,5 @@ The `--` that begins a CSS custom property is CSS syntax, not a class naming sty
 | THM-7 | A theme SHOULD NOT load files from other origins. |
 | THM-8 | A site's own styles SHOULD be in `custom.css` or other files listed after the base theme. |
 | THM-9 | Tools MUST NOT change the base theme except when explicitly asked to, and MUST NOT change `custom.css` or other files of the site's own. |
+| THM-11 | The base theme includes `menu.js`, listed in `site.json` `scripts`, which makes the menu button work (LAY-10). Themes style `.menu-button`, and the navigation while `.has-menu` is set on `html`. |
 | THM-10 | Replacing the base theme MUST NOT add a base file to `styles` that the site does not list. A site may use its own layout file instead. |

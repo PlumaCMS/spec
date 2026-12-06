@@ -23,6 +23,13 @@ html:has(.site-header.fixed) { scroll-padding-top: 6rem; }
 .scroll-top { visibility: hidden; animation: scroll-top linear both; animation-timeline: scroll(); animation-range: 0 40rem; }
 @keyframes scroll-top { to { visibility: visible; } }
 }
+.menu-button { display: none; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: none; color: inherit; font: inherit; cursor: pointer; }
+@media (max-width: 40rem) {
+.has-menu .menu-button { display: inline-flex; }
+.has-menu .site-nav { display: none; order: 3; flex-basis: 100%; }
+.has-menu .site-nav.open { display: block; }
+.has-menu .site-nav ul { flex-direction: column; gap: 0.5rem; }
+}
 .site-brand { font-weight: 700; text-decoration: none; color: var(--color-text); }
 .site-nav ul, .site-footer ul, .pagination ul { display: flex; flex-wrap: wrap; gap: var(--space); margin: 0; padding: 0; list-style: none; }
 [aria-current="page"] { font-weight: 700; }

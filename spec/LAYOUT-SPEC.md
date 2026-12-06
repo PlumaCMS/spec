@@ -26,6 +26,7 @@ A menu link MAY point to part of a page, such as `/#about`. It needs a `label`.
 | -- | ---- |
 | LAY-6 | A theme MUST keep a fixed header visible without hiding content, including the targets of in-page links. |
 | LAY-7 | Header fragments follow the body rules and MUST NOT contain headings. |
+| LAY-10 | When the site has navigation the engine MUST render `button.menu-button` before it, with `hidden`, `aria-expanded="false"` and `aria-controls="site-nav"`, and give the navigation `id="site-nav"`. The base theme's `menu.js` shows the button and toggles `open` on the navigation. Without the script the button stays hidden and the menu stays open. |
 | LAY-8 | A brand fragment MUST NOT contain links or controls, because it is inside one. It SHOULD give the link a name, such as image `alt` text. |
 
 ## Site footer
