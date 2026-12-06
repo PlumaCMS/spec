@@ -62,7 +62,7 @@
         "category",
         "tag"
       ],
-      "sidebar": "main"
+      "areas": [{ "area": "main", "location": ["index"] }]
     }
   },
   "pages": {

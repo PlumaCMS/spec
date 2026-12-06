@@ -52,7 +52,7 @@ Taxonomies and collection layouts:
 - [x] Current year (`<lw-year>`), back-to-top link, menu links to page sections, own classes on header,
       menu and footer
 - [x] Pagination (PAG-1 to PAG-8): `/blog/page/2/`, redirects, rel prev/next, page window; tested with 25 posts in e2e
-- [x] Read more and back links, `site.labels`, `collections.*.articleSidebar` and `after` widget areas
+- [x] Read more and back links, `site.labels`, `collections.*.areas`: widget areas beside or below the index and single articles
 - [ ] Analytics component
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)
