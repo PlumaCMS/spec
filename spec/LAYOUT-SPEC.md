@@ -69,7 +69,9 @@ Heroes differ from site to site, so a hero is content:
 The engine places it in `<header class="page-hero">`, directly in `main`. The wrapper is not called
 `hero`, so a hero may use that class for its own styles without applying them twice. A banner is
 `<header class="banner">` holding the `h1`, with optional `banner.label` and `banner.subtitle`.
-`banner.title` is given only when it differs from the page title.
+`banner.title` is given only when it differs from the page title. A collection has the same `banner` for its listing: the collection `title` names it in navigation, links and the browser title, and `banner.title` can be the heading, such as "The Blog" for a collection titled "Blog".
+
+A navigation link's `label` can differ from the target's title, such as the label "Blog" for a page titled "The Blog".
 
 | ID | Rule |
 | -- | ---- |

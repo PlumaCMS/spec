@@ -344,6 +344,22 @@
           "after": {
             "type": "string",
             "description": "Widget area shown below each article of a blog collection."
+          },
+          "banner": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "subtitle": {
+                "type": "string"
+              }
+            },
+            "description": "The listing's banner, as on a page. title is the heading when it differs from the collection title, which names the collection in links and the navigation."
           }
         }
       }
