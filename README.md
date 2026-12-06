@@ -54,7 +54,16 @@ make -C LWCLI install          # installs lw in your Go bin directory, which mus
 lw engine add LWCMS-PHP        # once
 ```
 
-Then make a site:
+Then make a site. Add `--engine php` to deploy it with Composer: the site gets a `composer.json`
+naming the engine (a private git repository until it is on Packagist) and an entry point that loads `vendor/autoload.php`, so `composer install`
+and `composer update` work as on any PHP host (ENGINE-SPEC.md, DST-1..7).
+
+```bash
+lw create site my-site --name "My Site" --description "What it is." --engine php
+cd my-site && composer install && vendor/bin/lw-site 8000
+```
+
+Or without an engine:
 
 ```bash
 lw create site my-site --name "My Site" --description "What it is."
