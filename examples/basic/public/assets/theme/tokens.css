@@ -14,3 +14,28 @@
 	--space: 1.5rem;
 	--radius: 6px;
 }
+
+/* Dark values. The device's choice applies until a visitor picks a scheme (THM-13). */
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--color-primary: #60a5fa;
+	--color-background: #0f172a;
+	--color-surface: #1e293b;
+	--color-text: #e2e8f0;
+	--color-muted: #94a3b8;
+	--color-border: #334155;
+	--color-focus: #fbbf24;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]):not([data-theme="dark"]) {
+		color-scheme: dark;
+		--color-primary: #60a5fa;
+		--color-background: #0f172a;
+		--color-surface: #1e293b;
+		--color-text: #e2e8f0;
+		--color-muted: #94a3b8;
+		--color-border: #334155;
+		--color-focus: #fbbf24;
+	}
+}

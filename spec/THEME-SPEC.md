@@ -45,3 +45,23 @@ The `--` that begins a CSS custom property is CSS syntax, not a class naming sty
 | THM-11 | The base theme includes `menu.js`, listed in `site.json` `scripts`, which makes the menu button work (LAY-10). Themes style `.menu-button`, and the navigation while `.has-menu` is set on `html`. |
 | THM-12 | A theme SHOULD use one content width, `--container-width`, for the header, every page and the footer, so the layout does not change width between pages. A site that wants another width sets the token or overrides `.container` in `custom.css`. |
 | THM-10 | Replacing the base theme MUST NOT add a base file to `styles` that the site does not list. A site may use its own layout file instead. |
+
+## Color schemes
+
+A theme MAY offer a light and a dark scheme. The site chooses whether visitors can switch.
+
+```json
+"colorScheme": { "toggle": true, "default": "system" }
+```
+
+| Setting | Values | Default |
+| ------- | ------ | ------- |
+| `toggle` | `true` adds a button to the header that switches between light and dark | `false` |
+| `default` | `system`: the visitor's device. `light` or `dark`: that scheme until the visitor chooses | `system` |
+
+| ID | Rule |
+| -- | ---- |
+| THM-13 | `tokens.css` defines the light values on `:root`. The dark values go under `:root[data-theme="dark"]`, and under `@media (prefers-color-scheme: dark)` for a page that has no `data-theme`. `:root[data-theme="light"]` MUST always give the light values. |
+| THM-14 | The toggle is `button.color-toggle`, hidden until `/assets/theme/scheme.js` runs. The script stores the choice on this device only, sets `data-theme` on `html` and `aria-pressed` on the button. Without it, the `default` applies. |
+| THM-15 | Both schemes MUST meet THM-3. A site's own colors belong in `custom.css`, for both schemes. |
+| THM-16 | An engine sets `data-theme` on `html` only when `default` is `light` or `dark`. |

@@ -188,6 +188,27 @@
         }
       }
     },
+    "colorScheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Light and dark color schemes (THM-13).",
+      "properties": {
+        "toggle": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a button in the header that switches between light and dark."
+        },
+        "default": {
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ],
+          "default": "system",
+          "description": "The scheme before a visitor chooses: their device's, or one of the two."
+        }
+      }
+    },
     "footerOptions": {
       "type": "object",
       "additionalProperties": false,
@@ -239,6 +260,11 @@
           "type": "string",
           "minLength": 1,
           "description": "The menu button. Default: Menu."
+        },
+        "colorScheme": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The color scheme button. Default: Switch color scheme."
         }
       }
     },

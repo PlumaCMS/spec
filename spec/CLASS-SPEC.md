@@ -44,6 +44,7 @@ Emitted by the engine. Every theme styles these.
 | `container` | Width-limited wrapper |
 | `site-brand` | Home link: the site name or brand fragment |
 | `menu-button` | Button that opens the navigation on narrow screens |
+| `color-toggle` | Header button that switches between light and dark (THEME-SPEC.md, THM-14) |
 | `header-extra` | A site's addition after the navigation |
 | `scroll-top` | Link back to the top of the page |
 | `site-nav` | Main navigation |
