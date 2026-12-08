@@ -55,6 +55,7 @@ Taxonomies and collection layouts:
 - [x] Read more and back links, `site.labels`, `collections.*.areas`: widget areas beside or below the index and single articles
 - [x] Analytics: Google Analytics and Clarity by ID in `site.json`, migrated from old snippets
 - [ ] Consent notice for analytics
+- [ ] Performance, deferred: engine merges a site's own CSS and JS (keeping order), cache headers and compression, image sizing
 - [x] Engines deploy as packages: `composer.json`, `Entry::run`, `lw create site` and `lw migrate --engine php`, DST rules
 - [x] Light and dark color schemes: `colorScheme`, dark tokens, `scheme.js` (THM-13..16)
 - [x] Migrator settles PHP that pages fill in (heroes, header styles, body class) and `bodyClass` on pages (CLS-8)
