@@ -1,6 +1,7 @@
 # LW CMS Component Specification
 
-Status: Proposed. Not yet agreed, in the schemas or implemented.
+Status: Draft 0.1 for `lw-form`, which is in the schemas and the PHP engine. `lw-mailchimp` and the
+rest are proposed and not implemented.
 
 A component is a feature that needs more than HTML: a contact form, a signup form, later a members
 area or a cart. The standard defines what it does. Each engine implements it in its own language.
@@ -11,54 +12,20 @@ area or a cart. The standard defines what it does. Each engine implements it in 
 | ---- | ----- |
 | Contract | This specification and its schemas |
 | Settings | `site.json` `components`, by component and instance name |
-| Placement | An `lw-` element in a body or hero, or a widget area (LAYOUT-SPEC.md) |
+| Placement | An `lw-` element in a body or hero, written as `<lw-form name="contact"></lw-form>` |
 | Secrets and per-machine values | `.env` (ENV-SPEC.md) |
 | Code | The engine |
 
 ```json
 "components": {
-  "form": { "contact": { "...": "..." } },
-  "mailchimp": { "newsletter": { "...": "..." } }
-}
-```
-
-```html
-<lw-form name="contact"></lw-form>
-<lw-mailchimp name="newsletter"></lw-mailchimp>
-```
-
-## Rules for every component
-
-| ID | Rule |
-| -- | ---- |
-| CMP-1 | A component's element, attributes and settings MUST be those of its contract. Anything else fails validation. |
-| CMP-2 | `name` MUST refer to an instance in `site.json`. An instance may be placed on many pages, once on each. |
-| CMP-3 | A site MUST NOT contain component code, scripts or secrets. |
-| CMP-4 | An engine MUST list the components it implements in `lw-engine.json`. `lw` MUST refuse to serve, link or build a site that uses one the engine lacks. |
-| CMP-5 | The engine MUST build the Content-Security-Policy from the components a page uses, allowing only the origins their contracts name. Sites do not write the policy. |
-| CMP-6 | Output MUST use standard class names, be usable without JavaScript unless the contract says otherwise, and meet the accessibility target. |
-| CMP-7 | A component missing environment settings MUST NOT appear to work. The engine shows an unavailable notice and logs the cause. |
-
-## Secrets
-
-Mail and Turnstile credentials are the `LW_` names in [ENV-SPEC.md](ENV-SPEC.md). `resend`,
-`sendgrid`, `ses` and `mailgun` are recommended over the server's own mail function for delivery.
-An engine states which providers it supports.
-
-## `lw-form`
-
-A form the engine receives and emails.
-
-```json
-"contact": {
+  "form": { "contact": {
   "recipient": "hello@example.com",
   "subject": "New message",
   "submit": "Send message",
   "success": "Thank you. Your message has been sent.",
-  "turnstileSiteKey": "…",
   "fields": [
-    { "name": "name", "type": "text", "label": "Your name", "required": true },
-    { "name": "email", "type": "email", "label": "Email", "required": true },
+    { "name": "name", "type": "text", "label": "Your name", "required": true, "width": "half" },
+    { "name": "email", "type": "email", "label": "Email", "required": true, "width": "half" },
     { "name": "topic", "type": "select", "label": "Topic", "options": { "sales": "Sales", "support": "Support" } },
     { "name": "message", "type": "textarea", "label": "Message", "required": true }
   ]
@@ -66,8 +33,16 @@ A form the engine receives and emails.
 ```
 
 Field types: `text`, `email`, `tel`, `textarea`, `select`, `checkbox`. Names are lowercase letters,
-digits and underscores, start with a letter and are unique. `maxLength` defaults to 255, or 10000
-for `textarea`.
+digits and underscores, start with a letter and are unique. Names starting `lw_` and `website_url`
+are the engine's. `maxLength` defaults to 255, or 10000 for `textarea`.
+
+| Setting | Does |
+| ------- | ---- |
+| `placeholder` | Hint inside an empty field, or a select's first, unchosen entry |
+| `hideLabel` | Hides the label visually. Every field has one; a placeholder does not replace it |
+| `width` | `half` puts two such fields side by side where there is room |
+| `class`, `inputClass`, `buttonClass` | Extra classes, for a site's own styles |
+| `turnstileSiteKey` | Adds Cloudflare Turnstile; needs `LW_TURNSTILE_SECRET` |
 
 ### Handling a submission
 
@@ -111,8 +86,16 @@ Mailchimp handles validation, confirmation and spam, so no secrets are needed.
 
 ## Classes
 
-`form`, `field`, `field-error`, `form-status`, plus the `button` classes in CLASS-SPEC.md. A theme
-MUST style them.
+| Class | Element |
+| ----- | ------- |
+| `form` | The `form` element |
+| `field` | One field with its label; also `half`, `checkbox`, `actions` (the button) |
+| `hidden-label` | A label kept for screen readers only |
+| `field-error` | A field's error, named by the field's `aria-describedby` |
+| `form-status` | The message after a submission; also `error` |
+| `button` | The submit button |
+
+A theme MUST style them.
 
 ## Later
 

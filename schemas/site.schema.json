@@ -188,6 +188,18 @@
         }
       }
     },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Features that need more than HTML, by component and instance name (COMPONENT-SPEC.md).",
+      "properties": {
+        "form": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+          "additionalProperties": { "$ref": "#/$defs/form" }
+        }
+      }
+    },
     "analytics": {
       "type": "object",
       "additionalProperties": false,
@@ -548,6 +560,43 @@
     }
   },
   "$defs": {
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recipient", "fields"],
+      "properties": {
+        "recipient": { "type": "string", "pattern": "^[^@\\s,;<>]+@[^@\\s,;<>]+\\.[^@\\s,;<>]+$", "description": "Where submissions are sent." },
+        "subject": { "type": "string", "pattern": "^[^\\r\\n]+$" },
+        "submit": { "type": "string", "description": "The button's text." },
+        "success": { "type": "string", "description": "Shown after a message is accepted." },
+        "class": { "type": "string", "description": "Extra classes of the form element." },
+        "inputClass": { "type": "string", "description": "Extra classes of inputs, selects and text areas." },
+        "buttonClass": { "type": "string", "description": "Extra classes of the button." },
+        "turnstileSiteKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type", "label"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": { "pattern": "^(lw_|website_url$)" } },
+              "type": { "enum": ["text", "email", "tel", "textarea", "select", "checkbox"] },
+              "label": { "type": "string", "minLength": 1 },
+              "hideLabel": { "type": "boolean", "default": false, "description": "Keeps the label for screen readers only." },
+              "placeholder": { "type": "string" },
+              "required": { "type": "boolean", "default": false },
+              "width": { "enum": ["full", "half"], "default": "full" },
+              "maxLength": { "type": "integer", "minimum": 1, "maximum": 20000 },
+              "options": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string" }, "description": "Select only: value to label." }
+            },
+            "if": { "properties": { "type": { "const": "select" } } },
+            "then": { "required": ["options"] }
+          }
+        }
+      }
+    },
     "language": {
       "type": "string",
       "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"

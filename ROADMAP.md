@@ -71,12 +71,12 @@ Everything else:
 
 - [ ] RSS or Atom feed
 - [ ] Newsletter signup from Mailchimp's embedded form, then other service widgets (see Components)
-- [ ] Contact form (rules in COMPONENT-SPEC)
-  - [ ] Agree the component spec, then add its schemas and validation, with `lw-form` first
-  - [ ] Port SecureContact into the PHP engine as its `lw-form` implementation: POST handling,
-        sessions and CSRF, rate limit store, typed input, server mail and Resend first
+- [x] Contact forms (`lw-form`) in the spec, schemas, `lw` and the PHP engine, sending by SMTP or server mail
+  - [ ] Send through a real mail service from a real host
+  - [ ] Try Turnstile with real keys
 - [x] Whole-site migration into a new directory (`lw migrate <old> -o <new>`), including PHP pages
-- [ ] Migration follow-ups: tried on one site only; forms need `lw-form`; old header markup and inline
+- [ ] After forms: rebuild the Umbra360 Knowledge Base as a new collection, as the test of the collection tooling
+- [ ] Migration follow-ups: tried on one site only; old forms are rewritten as `lw-form` by hand; old header markup and inline
       styles need hand work
 - [ ] Home pages for the migrated test copies
 - [ ] Content fixes in test copies: image `alt` text, headings starting at `h3`, one unlisted article, one date that disagrees with its folder
@@ -86,8 +86,8 @@ Everything else:
 
 ## Components
 
-[COMPONENT-SPEC](spec/COMPONENT-SPEC.md) is a proposal awaiting review. The standard defines each
-component; engines implement it. Contact form and Mailchimp signup are needed soon. Private content,
+In [COMPONENT-SPEC](spec/COMPONENT-SPEC.md), `lw-form` is built and the rest is still a proposal. The
+standard defines each component; engines implement it. Mailchimp signup is needed soon. Private content,
 membership and a cart come after v1.
 
 ## 2. Complete the standard
@@ -156,7 +156,7 @@ Rules that are written but not fully checked.
 ## Suggested order
 
 1. `lw create collection` and `lw create term`
-2. Components and the contact form (every site has one, so none can move without it)
+2. Rebuild the Umbra360 Knowledge Base as a collection
 3. A first real deployment
 4. Newsletter signup (Mailchimp), then the feed
 5. Conformance fixtures, before the specification grows much further

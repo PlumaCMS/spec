@@ -92,3 +92,15 @@ nav.sidebar > p { margin: 0; font-weight: 700; }
 .site-footer .widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space); }
 .site-footer .widget ul { display: block; }
 @media (min-width: 48rem) { .with-sidebar.trailing { grid-template-columns: minmax(0, 1fr) 16rem; } }
+
+/* Forms (COMPONENT-SPEC.md) */
+.form { display: flex; flex-wrap: wrap; gap: var(--space); }
+.field { flex: 1 1 100%; }
+.field.half { flex: 1 1 calc(50% - var(--space)); min-width: 14rem; }
+.field label { display: block; }
+.field input:not([type="checkbox"]), .field select, .field textarea { box-sizing: border-box; width: 100%; font: inherit; padding: 0.5rem; }
+.field.checkbox label { display: inline; margin-inline-start: 0.35em; }
+.field .hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.field-error { margin: 0.25rem 0 0; font-weight: 700; }
+.form-status { padding: var(--space); border: 1px solid var(--color-border); }
+.form-status.error { font-weight: 700; }

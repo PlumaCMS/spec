@@ -26,8 +26,8 @@ UTF-8 text, one setting per line, with LF or CRLF endings.
 
 ```
 # a comment
-LW_MAIL_PROVIDER=resend
-LW_MAIL_KEY="re_example"
+LW_MAIL_PROVIDER=smtp
+LW_MAIL_PASSWORD="example-only"
 LW_MAIL_FROM='Example Studio <website@example.com>'
 ```
 
@@ -50,11 +50,13 @@ The `LW_` prefix is reserved.
 | Name | Meaning |
 | ---- | ------- |
 | `LW_SITE_URL` | Overrides `site.url` |
-| `LW_MAIL_PROVIDER` | `server` (the platform's mail function), `resend`, `sendgrid`, `ses` or `mailgun`. A service is recommended |
-| `LW_MAIL_KEY`, `LW_MAIL_SECRET` | The service's credentials |
-| `LW_MAIL_REGION`, `LW_MAIL_DOMAIN` | Where the service needs them |
-| `LW_MAIL_FROM` | Sender address |
+| `LW_MAIL_PROVIDER` | `smtp` (recommended) or `server`, the platform's mail function |
+| `LW_MAIL_FROM` | Sender: `address` or `Name <address>` |
+| `LW_MAIL_HOST` | SMTP server |
+| `LW_MAIL_PORT` | SMTP port, default 587 |
+| `LW_MAIL_USER`, `LW_MAIL_PASSWORD` | SMTP sign-in, if the server needs one |
+| `LW_MAIL_SECURE` | `tls` (STARTTLS, default), `ssl`, or `none` for a local test server |
 | `LW_TURNSTILE_SECRET` | Cloudflare Turnstile secret key |
 | `LW_TRUSTED_PROXY` | The proxy whose forwarding headers are believed |
 
-Only `LW_SITE_URL` is used so far. The others arrive with components.
+The mail and Turnstile names are used by the `lw-form` component.

@@ -7,6 +7,12 @@
   "properties": {
     "lang": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Name used with --lang." },
     "specVersion": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+    "components": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "Components the engine implements (CMP-4)."
+    },
     "commands": {
       "type": "object",
       "additionalProperties": false,
