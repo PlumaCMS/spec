@@ -59,7 +59,7 @@ content/
 | AST-3 | Embedded media (`src` and `poster`) from the site itself MUST use `/assets/` URLs. |
 | AST-4 | Article media SHOULD be under `public/assets/<collection>/YYYY/MM/`. |
 | AST-5 | A file SHOULD exist once and be referenced wherever it is used. |
-| AST-6 | `site.styles` MAY list `https` style sheets, such as web fonts. The engine MUST add exactly their origins to the style sources of its security policy, and `https://fonts.gstatic.com` to its font sources for `fonts.googleapis.com`. Visitors' browsers contact those sites; hosting the files under `public/assets/` avoids that. |
+| AST-6 | `site.styles` MAY list `https` style sheets, such as web fonts. The engine MUST add exactly their origins to the style and font sources of its security policy (an icon sheet loads its font from where it came), and `https://fonts.gstatic.com` to its font sources for `fonts.googleapis.com`. Visitors' browsers contact those sites; hosting the files under `public/assets/` avoids that. |
 | AST-7 | `site.scripts` MAY list `https` scripts. The engine MUST add exactly their origins to the script sources of its policy. Such a script can do anything on the site, so list only trusted ones. |
 | AST-8 | Scripts load in the head, deferred: `site.scripts` first, then the page's. A page MUST NOT repeat a style sheet or script that the site already lists. |
 

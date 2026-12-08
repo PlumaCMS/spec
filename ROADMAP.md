@@ -58,6 +58,8 @@ Taxonomies and collection layouts:
 - [x] Light and dark color schemes: `colorScheme`, dark tokens, `scheme.js` (THM-13..16)
 - [x] Migrator settles PHP that pages fill in (heroes, header styles, body class) and `bodyClass` on pages (CLS-8)
 - [ ] Hero template: one hero fragment filled in by each page, instead of one fragment per page
+- [ ] Posts under a hero, with their own title and summary (needs the hero template)
+- [ ] Blog listing shows each post's subtitle, and the recent widget its dates (the old blog did both)
 - [ ] Tag engine releases (`v0.1.0`), then tighten the site template from `*` to `^0.1`, and publish to Packagist
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)
