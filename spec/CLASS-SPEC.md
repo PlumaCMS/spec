@@ -30,7 +30,8 @@ The engine marks `body` with the kind of content, so a theme can style one kind 
 
 | ID | Rule |
 | -- | ---- |
-| CLS-7 | An engine MUST add these body classes, and MUST NOT add others. |
+| CLS-7 | An engine MUST add these body classes, and MUST NOT add others, except the ones a page names in `bodyClass`. |
+| CLS-8 | A page MAY set `bodyClass` to a space-separated list of class names. They follow the standard ones. Use it for the rare page whose style differs, and put the rules in `custom.css`. |
 
 ## Layout classes
 

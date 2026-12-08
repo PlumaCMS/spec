@@ -56,6 +56,8 @@ Taxonomies and collection layouts:
 - [ ] Analytics component
 - [x] Engines deploy as packages: `composer.json`, `Entry::run`, `lw create site` and `lw migrate --engine php`, DST rules
 - [x] Light and dark color schemes: `colorScheme`, dark tokens, `scheme.js` (THM-13..16)
+- [x] Migrator settles PHP that pages fill in (heroes, header styles, body class) and `bodyClass` on pages (CLS-8)
+- [ ] Hero template: one hero fragment filled in by each page, instead of one fragment per page
 - [ ] Tag engine releases (`v0.1.0`), then tighten the site template from `*` to `^0.1`, and publish to Packagist
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)

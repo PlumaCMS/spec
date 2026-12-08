@@ -154,6 +154,11 @@
     "sidebar": {
       "type": "string",
       "description": "Pages only. Widget area shown beside the page."
+    },
+    "bodyClass": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_-]*( [A-Za-z_][A-Za-z0-9_-]*)*$",
+      "description": "Pages only. Class names added to body after the standard ones, for a page whose style differs from the rest."
     }
   }
 }
