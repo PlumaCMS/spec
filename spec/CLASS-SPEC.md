@@ -65,6 +65,7 @@ Emitted by the engine. Every theme styles these.
 | `side` | Docs column holding navigation and widgets |
 | `pager` | Previous and next links |
 | `filter`, `filter-none` | The title filter of a docs navigation and its no-match message |
+| `author`, `updated` | Parts of an article's `meta` line |
 | `collection-home` | The docs navigation's link to the listing |
 | `topics`, `topic` | A docs listing shown as one block per term (COLLECTION-SPEC.md) |
 

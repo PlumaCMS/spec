@@ -82,6 +82,7 @@ Everything else:
   - [ ] Full-text search, if the title filter is not enough
   - [x] Phone header stays on one row; light-only migrated sites carry no dark values; the navigation links home
   - [ ] Term descriptions, for the text the old category cards had
+  - [x] Articles show author, published and updated dates in blogs and docs; `lw create post --author`
   - [ ] `lw create post --summary`
 - [ ] Migration follow-ups: tried on one site only; old forms are rewritten as `lw-form` by hand; old header markup and inline
       styles need hand work

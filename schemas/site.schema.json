@@ -275,6 +275,11 @@
           "minLength": 1,
           "description": "Shown when the filter matches nothing. Default: No matching articles."
         },
+        "updated": {
+          "type": "string",
+          "minLength": 1,
+          "description": "An article's last change; {date} is the date. Default: Updated {date}."
+        },
         "viewAll": {
           "type": "string",
           "minLength": 1,

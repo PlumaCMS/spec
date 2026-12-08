@@ -8,7 +8,7 @@ A collection is a set of articles at one path, with an `index.json`. Its `layout
 | - | - | - |
 | Order | Newest first | `order`, lowest first |
 | Listing | Paginated | All articles, no pagination |
-| Article shows | Date and author | Sidebar, previous and next |
+| Article shows | Byline | Byline, sidebar, previous and next |
 | Default type | `BlogPosting` | `Article` |
 | For | Blogs, news | Documentation, knowledge bases |
 
@@ -56,6 +56,17 @@ shows one block for each term of the `groupBy` taxonomy instead:
 | ID | Rule |
 | -- | ---- |
 | COL-14 | After the filter, the docs navigation has `a.collection-home`: a link to the listing, worded by the collection's title, with `aria-current="page"` there. A site that does not want it hides it in its own styles. |
+
+## Byline
+
+```json
+"adding-policies": { "title": "Adding policies", "source": "adding-policies.html", "order": 10,
+                     "author": { "name": "Ann Lee" }, "published": "2026-11-20", "modified": "2026-11-24" }
+```
+
+| ID | Rule |
+| -- | ---- |
+| COL-15 | Under its title an article has `p.meta` with, as known: `published`; the author (`span.author`), from the article or else the site; and `modified` (`span.updated`, worded by `labels.updated`) when it differs from `published`. |
 
 Docs articles do not need `published`. Article bodies need not be filed by date.
 
