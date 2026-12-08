@@ -188,6 +188,23 @@
         }
       }
     },
+    "analytics": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Visitor analytics, by provider (ANA-1). Only the IDs; the engine supplies the code.",
+      "properties": {
+        "google": {
+          "type": "string",
+          "pattern": "^G-[A-Z0-9]{4,20}$",
+          "description": "Google Analytics 4 measurement ID."
+        },
+        "clarity": {
+          "type": "string",
+          "pattern": "^[a-z0-9]{5,20}$",
+          "description": "Microsoft Clarity project ID."
+        }
+      }
+    },
     "colorScheme": {
       "type": "object",
       "additionalProperties": false,

@@ -63,6 +63,25 @@ content/
 | AST-7 | `site.scripts` MAY list `https` scripts. The engine MUST add exactly their origins to the script sources of its policy. Such a script can do anything on the site, so list only trusted ones. |
 | AST-8 | Scripts load in the head, deferred: `site.scripts` first, then the page's. A page MUST NOT repeat a style sheet or script that the site already lists. |
 
+## Analytics
+
+`site.analytics` names the services that count visits, by their ID. A site contains no tracking
+snippet.
+
+```json
+"analytics": { "google": "G-XXXXXXXXXX", "clarity": "abcdefghij" }
+```
+
+| ID | Rule |
+| -- | ---- |
+| ANA-1 | The providers are `google` (Google Analytics 4) and `clarity` (Microsoft Clarity). Another is added to this specification by name. |
+| ANA-2 | The engine MUST start each provider from a script it serves itself. It MUST NOT put script in the page. |
+| ANA-3 | The engine MUST widen its security policy only for the providers listed, and only as far as they need. |
+| ANA-4 | The engine MUST NOT load analytics when the site's URL is local (`localhost`, a loopback address, or a `.localhost` or `.test` name), so previews are not counted. |
+
+These services set cookies, and Clarity records sessions. Some places require notice or consent
+for that. This version offers no consent notice; the site's owner is responsible.
+
 ## Generated elements
 
 A custom element is used only for output the engine must generate. Anything that can be
