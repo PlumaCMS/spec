@@ -142,7 +142,15 @@
     "scripts": {
       "type": "array",
       "items": {
-        "$ref": "site.schema.json#/$defs/path"
+        "anyOf": [
+          {
+            "$ref": "site.schema.json#/$defs/path"
+          },
+          {
+            "type": "string",
+            "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]+)?/[^\\s\"'<>]*$"
+          }
+        ]
       },
       "uniqueItems": true
     },
