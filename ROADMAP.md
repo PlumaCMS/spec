@@ -44,7 +44,7 @@ Taxonomies and collection layouts:
 
 - [x] Taxonomies and custom taxonomies, every term declared; term pages; old category and tag links redirect; migrator support
 - [x] `docs` layout beside `blog`: hand-set order, grouped sidebar, previous and next, `data-collection` and `data-layout`
-- [ ] `lw create collection` and `lw create term`
+- [x] `lw create collection` and `lw create term`
 - [ ] `lw theme update`: replace `tokens.css` and `theme.css` with the current base theme when asked;
       never touch `custom.css` or add a file the site does not list (THM-10). A backup before overwriting can be added if needed
 - [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
@@ -75,7 +75,14 @@ Everything else:
   - [ ] Send through a real mail service from a real host
   - [ ] Try Turnstile with real keys
 - [x] Whole-site migration into a new directory (`lw migrate <old> -o <new>`), including PHP pages
-- [ ] After forms: rebuild the Umbra360 Knowledge Base as a new collection, as the test of the collection tooling
+- [x] Rebuild the Umbra360 Knowledge Base as a new collection, as the test of the collection tooling
+- [ ] From that rebuild:
+  - [ ] Write the Knowledge Base articles; they are placeholders
+  - [x] A topic-block listing as an option (`listing: "topics"`), and a title filter in the docs navigation
+  - [ ] Full-text search, if the title filter is not enough
+  - [x] Phone header stays on one row; light-only migrated sites carry no dark values; the navigation links home
+  - [ ] Term descriptions, for the text the old category cards had
+  - [ ] `lw create post --summary`
 - [ ] Migration follow-ups: tried on one site only; old forms are rewritten as `lw-form` by hand; old header markup and inline
       styles need hand work
 - [ ] Home pages for the migrated test copies
@@ -155,8 +162,6 @@ Rules that are written but not fully checked.
 
 ## Suggested order
 
-1. `lw create collection` and `lw create term`
-2. Rebuild the Umbra360 Knowledge Base as a collection
-3. A first real deployment
-4. Newsletter signup (Mailchimp), then the feed
-5. Conformance fixtures, before the specification grows much further
+1. A first real deployment
+2. Newsletter signup (Mailchimp), then the feed
+3. Conformance fixtures, before the specification grows much further

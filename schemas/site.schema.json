@@ -265,6 +265,21 @@
       "additionalProperties": false,
       "description": "Words the engine writes, for the site's language.",
       "properties": {
+        "filter": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hint of the docs navigation's filter. Default: Filter articles."
+        },
+        "noMatches": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Shown when the filter matches nothing. Default: No matching articles."
+        },
+        "viewAll": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Link from a topic block to its term page; {count} is its number of articles. Default: View all {count} articles."
+        },
         "readMore": {
           "type": "string",
           "minLength": 1,
@@ -387,6 +402,18 @@
           "groupBy": {
             "type": "string",
             "description": "Docs only: the taxonomy that groups the sidebar."
+          },
+          "listing": {
+            "enum": ["list", "topics"],
+            "default": "list",
+            "description": "Docs only: list shows every article beside the navigation; topics shows one block for each groupBy term."
+          },
+          "perTopic": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5,
+            "description": "Topics listing only: articles shown in a block before the link to the rest."
           },
           "banner": {
             "type": "object",

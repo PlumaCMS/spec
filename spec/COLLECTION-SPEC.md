@@ -30,6 +30,33 @@ A collection is a set of articles at one path, with an `index.json`. Its `layout
 | COL-7 | A docs collection MUST NOT set `pageSize`. |
 | COL-8 | An article's slug MUST NOT be `page`, and a taxonomy id MUST NOT be `page`. They would clash with page numbers. |
 
+## Topic blocks
+
+A docs listing normally shows every article beside the navigation. With `"listing": "topics"` it
+shows one block for each term of the `groupBy` taxonomy instead:
+
+```json
+"help": { "path": "/help/", "title": "Help", "layout": "docs", "index": "content/help/index.json",
+          "taxonomies": ["topic"], "groupBy": "topic", "listing": "topics", "perTopic": 5 }
+```
+
+| ID | Rule |
+| -- | ---- |
+| COL-9 | `listing: "topics"` needs `groupBy`. `perTopic` is only for it. |
+| COL-10 | Blocks are in sidebar order (COL-5). Each is `section.topic` in `div.topics`: an `h2` linking to the term page, then a list of its first `perTopic` articles (default 5). Articles without a term form a first block with no heading, which lists them all. |
+| COL-11 | A block with more articles than it shows ends with `p.more` linking to the term page, worded by `labels.viewAll`. |
+| COL-12 | The topics listing has no docs navigation; side widgets follow the blocks. Term pages and articles keep the navigation. |
+
+## Filtering the navigation
+
+| ID | Rule |
+| -- | ---- |
+| COL-13 | The docs navigation starts with `input.filter` (`type="search"`), hidden until the engine's script runs. Typing shows only the articles whose titles contain the text, ignoring case, hides groups left empty, and shows `p.filter-none` when nothing matches. The words are `labels.filter` and `labels.noMatches`. |
+
+| ID | Rule |
+| -- | ---- |
+| COL-14 | After the filter, the docs navigation has `a.collection-home`: a link to the listing, worded by the collection's title, with `aria-current="page"` there. A site that does not want it hides it in its own styles. |
+
 Docs articles do not need `published`. Article bodies need not be filed by date.
 
 ## Pagination
