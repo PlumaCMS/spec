@@ -70,6 +70,9 @@ Taxonomies and collection layouts:
 Everything else:
 
 - [ ] RSS or Atom feed
+- [x] `lw create engine php` adds Composer to an existing site; `--engine` runs `composer install`; clearer errors
+- [x] Agent skills for LW CMS: `LWCMS-Skills` (`lwcms`, `lwcms-style`, `lwcms-migrate`). Update them when the spec changes
+  - [ ] Skills for building an engine and for writing the spec (conformance, schemas)
 - [ ] Newsletter signup from Mailchimp's embedded form, then other service widgets (see Components)
 - [x] Contact forms (`lw-form`) in the spec, schemas, `lw` and the PHP engine, sending by SMTP or server mail
   - [ ] Send through a real mail service from a real host

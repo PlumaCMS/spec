@@ -60,7 +60,8 @@ and `composer update` work as on any PHP host (ENGINE-SPEC.md, DST-1..7).
 
 ```bash
 lw create site my-site --name "My Site" --description "What it is." --engine php
-cd my-site && composer install && vendor/bin/lw-site 8000
+cd my-site && vendor/bin/lw-site 8000        # composer install already ran
+lw create engine php --site <site>           # adds the engine to a site made without one
 ```
 
 Or without an engine:
