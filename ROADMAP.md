@@ -2,7 +2,7 @@
 
 Where the project stands and what is left. This is the only task list; other documents link here.
 
-Last updated: 2026-12-05. Specification version: 0.1 (draft).
+Last updated: 2026-12-18. Specification version: 0.1 (draft).
 
 ## Projects
 
@@ -10,7 +10,8 @@ Last updated: 2026-12-05. Specification version: 0.1 (draft).
 | ------- | ----- | -------- |
 | `LWCMS` | Specification, schemas, example site, this roadmap | None |
 | `LWCLI` | `lw` tool | Go |
-| `LWCMS-PHP` | Reference engine | PHP, no dependencies |
+| `LWCMS-PHP` | Reference engine | PHP, with PHPMailer |
+| `LWCMS-Skills` | Agent skills for working on LW CMS sites | None |
 
 ## Ground rules
 
@@ -25,18 +26,18 @@ Last updated: 2026-12-05. Specification version: 0.1 (draft).
 
 | Area | What works |
 | ---- | ---------- |
-| Spec (draft) | Core rule, content, class, theme, security, SEO (sitemap), routing and engine documents |
+| Spec (draft) | Core rule, content, class, theme, layout, collection, taxonomy, environment, security, SEO (sitemap), routing and engine documents; `lw-form` in the component document |
 | Schemas | `site.json`, page and article entries, `index.json`, engine manifest |
-| Create | `lw create site`, `page`, `post` |
+| Create | `lw create site`, `page`, `post`, `collection`, `term`, `engine` |
 | Taxonomies | Declared terms, term pages, old-link redirects |
-| Layouts | `blog` and `docs` |
+| Layouts | `blog` and `docs`; docs can show topic blocks and filters its navigation by title; author, published and updated dates |
 | Validate | Data, parts of the one-source rule, body rules, assets, redirects, path safety |
 | Generate | `sitemap.xml`, `robots.txt` |
 | Migrate | Whole sites into a new directory: pages, heroes, footer, assets; Blogger blogs |
-| Engines | Registration and `--lang`; `serve`, `link`, `build` |
-| PHP engine | Pages, blog listing and pagination, articles, 404, metadata, article JSON-LD, redirects, live sitemap and robots, time zone, security headers |
+| Engines | Registration and `--lang`; `serve`, `link`, `build`; Composer packages, tagged releases to `v0.1.8` |
+| PHP engine | Pages, blog and docs, pagination, articles, 404, metadata, article JSON-LD, redirects, live sitemap and robots, time zone, security headers, contact forms, analytics |
 | Theme | Starter theme with tokens |
-| Tested | Unit tests in `LWCLI` and `LWCMS-PHP`; local Apache; a generated site and two migrated blog copies |
+| Tested | Unit tests in `LWCLI` and `LWCMS-PHP`; local Apache; a generated site; three migrated copies; forms end to end with a local mail server |
 
 ## 1. Needed to replace a first live site
 
@@ -62,7 +63,8 @@ Taxonomies and collection layouts:
 - [ ] Hero template: one hero fragment filled in by each page, instead of one fragment per page
 - [ ] Posts under a hero, with their own title and summary (needs the hero template)
 - [ ] Blog listing shows each post's subtitle, and the recent widget its dates (the old blog did both)
-- [ ] Tag engine releases (`v0.1.0`), then tighten the site template from `*` to `^0.1`, and publish to Packagist
+- [x] Tag engine releases
+- [ ] Tighten the site template from `*` to `^0.1`, and publish the engine to Packagist
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)
 - [ ] Nested paths in docs (later; group with a taxonomy until then)
@@ -73,6 +75,7 @@ Everything else:
 - [x] `lw create engine php` adds Composer to an existing site; `--engine` runs `composer install`; clearer errors
 - [x] Agent skills for LW CMS: `LWCMS-Skills` (`lwcms`, `lwcms-style`, `lwcms-migrate`). Update them when the spec changes
   - [ ] Skills for building an engine and for writing the spec (conformance, schemas)
+  - [ ] An audit skill, once `lw audit` exists
 - [ ] Newsletter signup from Mailchimp's embedded form, then other service widgets (see Components)
 - [x] Contact forms (`lw-form`) in the spec, schemas, `lw` and the PHP engine, sending by SMTP or server mail
   - [ ] Send through a real mail service from a real host
@@ -82,18 +85,18 @@ Everything else:
 - [ ] From that rebuild:
   - [ ] Write the Knowledge Base articles; they are placeholders
   - [x] A topic-block listing as an option (`listing: "topics"`), and a title filter in the docs navigation
-  - [ ] Full-text search, if the title filter is not enough
   - [x] Phone header stays on one row; light-only migrated sites carry no dark values; the navigation links home
   - [ ] Term descriptions, for the text the old category cards had
   - [x] Articles show author, published and updated dates in blogs and docs; `lw create post --author`
   - [ ] `lw create post --summary`
-- [ ] Migration follow-ups: tried on one site only; old forms are rewritten as `lw-form` by hand; old header markup and inline
-      styles need hand work
-- [ ] Home pages for the migrated test copies
-- [ ] Content fixes in test copies: image `alt` text, headings starting at `h3`, one unlisted article, one date that disagrees with its folder
+- [ ] Migration follow-ups: old forms are rewritten as `lw-form` by hand; old header markup needs hand work
+- [x] Home pages for the migrated test copies
+- [ ] Content fixes: `lw validate` still fails the test copies (errors: `umbra360.new` 18, `validwebs.new` 12,
+      `jeffbehnke.new` 5, `e2e` 1)
 - [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
 - [ ] Build that does not leave a running site empty while rebuilding
-- [ ] Error logging and a custom 404 page
+- [x] Server errors are logged; the 404 page has a banner and a link home
+- [ ] A site's own words or content on the 404 page
 
 ## Components
 
@@ -137,16 +140,15 @@ Rules that are written but not fully checked.
 
 ## 5. Later
 
-- [ ] AI skills (create site, page, theme, migrate, audit) with shared rules
 - [ ] More themes, and `lw create theme`
 - [ ] Image dimensions and responsive images
-- [ ] Search
+- [ ] Full-text search, if the docs title filter is not enough
 - [ ] Static export
 - [ ] Second engine, to prove the spec is language-agnostic
 
 ## Project housekeeping
 
-- [x] Git remotes for all three repositories
+- [x] Git remotes for all four repositories
 - [x] Go module path matches the repository
 - [ ] Automated tests on push
 - [ ] Decide whether to open source. Before publishing: choose licenses, review each repository and
@@ -160,7 +162,7 @@ Rules that are written but not fully checked.
 | Decision | Notes |
 | -------- | ----- |
 | Component spec | Its open questions are listed at the end of the spec |
-| First live site | Pick a low-risk one; sites with contact forms wait for section 1 |
+| First live site | Pick a low-risk one; one with a contact form also proves real mail delivery |
 | Which generated elements exist | Keep the set small |
 | Visitor-submitted content | Out of scope today; bodies are trusted |
 
