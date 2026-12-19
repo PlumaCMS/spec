@@ -25,7 +25,7 @@ Last updated: 2026-12-18. Specification version: 0.1 (draft).
 ## Done
 
 | Area | What works |
-| ---- | ---------- |
+| --- | ---------- |
 | Spec (draft) | Core rule, content, class, theme, layout, collection, taxonomy, environment, security, SEO (sitemap), routing and engine documents; `lw-form` in the component document |
 | Schemas | `site.json`, page and article entries, `index.json`, engine manifest |
 | Create | `lw create site`, `page`, `post`, `collection`, `term`, `engine` |
@@ -49,6 +49,7 @@ Taxonomies and collection layouts:
 - [x] `lw theme update`: brings the base theme and migrated layout files up to date (THM-17 to THM-19)
 - [x] `lw docs sync`: docs articles from Markdown files, one a file or split at headings
 - [ ] Documentation site built from Markdown with `lw docs sync`, in its own repository
+- [ ] `lw docs sync` reads Mintlify-style docs: `.mdx` files, `docs.json` navigation and its components
 - [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
 - [x] Mobile menu for the site header (`menu.js`, LAY-10)
 - [x] Current year (`<lw-year>`), back-to-top link, menu links to page sections, own classes on header,
