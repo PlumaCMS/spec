@@ -81,4 +81,4 @@ For use inside bodies. Every theme styles these, so content keeps working when t
 | `columns` | | Children side by side, stacking on small screens |
 | `center` | | Centered content |
 
-Content MAY use other classes. A theme is not required to style them. The `lw-` prefix is reserved.
+Content MAY use other classes. A theme is not required to style them. The `pluma-` prefix is reserved.

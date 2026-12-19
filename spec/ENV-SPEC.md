@@ -15,7 +15,7 @@ Secrets, and values that differ between machines, are kept in `.env`. Everything
 
 | ID | Rule |
 | -- | ---- |
-| ENV-1 | `.env` is read from the site directory. A deployment layout MAY define its own place outside the public directory. `LW_ENV_FILE`, set in the real environment, names another file. |
+| ENV-1 | `.env` is read from the site directory. A deployment layout MAY define its own place outside the public directory. `PLUMA_ENV_FILE`, set in the real environment, names another file. |
 | ENV-2 | `.env` MUST NOT be served, be in the public directory or be in version control. New sites MUST ignore it. |
 | ENV-3 | Building MUST NOT copy a site's `.env` into a deployment, or remove the deployment's own. |
 | ENV-4 | A variable set in the real environment takes precedence over the file. A missing file is not an error. |
@@ -26,9 +26,9 @@ UTF-8 text, one setting per line, with LF or CRLF endings.
 
 ```
 # a comment
-LW_MAIL_PROVIDER=smtp
-LW_MAIL_PASSWORD="example-only"
-LW_MAIL_FROM='Example Studio <website@example.com>'
+PLUMA_MAIL_PROVIDER=smtp
+PLUMA_MAIL_PASSWORD="example-only"
+PLUMA_MAIL_FROM='Example Studio <website@example.com>'
 ```
 
 | ID | Rule |
@@ -45,18 +45,18 @@ Every loader MUST pass the cases in [../conformance/env.json](../conformance/env
 
 ## Names
 
-The `LW_` prefix is reserved.
+The `PLUMA_` prefix is reserved.
 
 | Name | Meaning |
 | ---- | ------- |
-| `LW_SITE_URL` | Overrides `site.url` |
-| `LW_MAIL_PROVIDER` | `smtp` (recommended) or `server`, the platform's mail function |
-| `LW_MAIL_FROM` | Sender: `address` or `Name <address>` |
-| `LW_MAIL_HOST` | SMTP server |
-| `LW_MAIL_PORT` | SMTP port, default 587 |
-| `LW_MAIL_USER`, `LW_MAIL_PASSWORD` | SMTP sign-in, if the server needs one |
-| `LW_MAIL_SECURE` | `tls` (STARTTLS, default), `ssl`, or `none` for a local test server |
-| `LW_TURNSTILE_SECRET` | Cloudflare Turnstile secret key |
-| `LW_TRUSTED_PROXY` | The proxy whose forwarding headers are believed |
+| `PLUMA_SITE_URL` | Overrides `site.url` |
+| `PLUMA_MAIL_PROVIDER` | `smtp` (recommended) or `server`, the platform's mail function |
+| `PLUMA_MAIL_FROM` | Sender: `address` or `Name <address>` |
+| `PLUMA_MAIL_HOST` | SMTP server |
+| `PLUMA_MAIL_PORT` | SMTP port, default 587 |
+| `PLUMA_MAIL_USER`, `PLUMA_MAIL_PASSWORD` | SMTP sign-in, if the server needs one |
+| `PLUMA_MAIL_SECURE` | `tls` (STARTTLS, default), `ssl`, or `none` for a local test server |
+| `PLUMA_TURNSTILE_SECRET` | Cloudflare Turnstile secret key |
+| `PLUMA_TRUSTED_PROXY` | The proxy whose forwarding headers are believed |
 
-The mail and Turnstile names are used by the `lw-form` component.
+The mail and Turnstile names are used by the `pluma-form` component.

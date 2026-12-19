@@ -26,7 +26,7 @@ Last updated: 2026-12-19. Specification version: 0.1 (draft).
 
 | Area | What works |
 | --- | ---------- |
-| Spec (draft) | Core rule, content, class, theme, layout, collection, taxonomy, environment, security, SEO (sitemap), routing and engine documents; `lw-form` in the component document |
+| Spec (draft) | Core rule, content, class, theme, layout, collection, taxonomy, environment, security, SEO (sitemap), routing and engine documents; `pluma-form` in the component document |
 | Schemas | `site.json`, page and article entries, `index.json`, engine manifest |
 | Create | `pluma create site`, `page`, `post`, `collection`, `term`, `engine` |
 | Taxonomies | Declared terms, term pages, old-link redirects |
@@ -62,7 +62,7 @@ Taxonomies and collection layouts:
 - [ ] `pluma docs sync` reads Mintlify-style docs: `.mdx` files, `docs.json` navigation and its components
 - [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
 - [x] Mobile menu for the site header (`menu.js`, LAY-10)
-- [x] Current year (`<lw-year>`), back-to-top link, menu links to page sections, own classes on header,
+- [x] Current year (`<pluma-year>`), back-to-top link, menu links to page sections, own classes on header,
       menu and footer
 - [x] Pagination (PAG-1 to PAG-8): `/blog/page/2/`, redirects, rel prev/next, page window; tested with 25 posts in e2e
 - [x] Read more and back links, `site.labels`, `collections.*.areas`: widget areas beside or below the index and single articles
@@ -72,7 +72,7 @@ Taxonomies and collection layouts:
 - [x] Engines deploy as packages: `composer.json`, `Entry::run`, `pluma create site` and `pluma migrate --engine php`, DST rules
 - [x] Light and dark color schemes: `colorScheme`, dark tokens, `scheme.js` (THM-13..16)
 - [x] Migrator settles PHP that pages fill in (heroes, header styles, body class) and `bodyClass` on pages (CLS-8)
-- [x] Hero template: one hero fragment filled in by each page (`lw-title` and others, HERO-4)
+- [x] Hero template: one hero fragment filled in by each page (`pluma-title` and others, HERO-4)
 - [x] Posts under a hero, with their own title and summary (`articleHero`, HERO-5)
 - [ ] `pluma migrate`: turn a site's repeated heroes into one template
 - [x] Blog listing shows each post's subtitle, and the recent widget its dates
@@ -92,7 +92,7 @@ Everything else:
   - [ ] Skills for building an engine and for writing the spec (conformance, schemas)
   - [ ] An audit skill, once `pluma audit` exists
 - [ ] Newsletter signup from Mailchimp's embedded form, then other service widgets (see Components)
-- [x] Contact forms (`lw-form`) in the spec, schemas, `pluma` and the PHP engine, sending by SMTP or server mail
+- [x] Contact forms (`pluma-form`) in the spec, schemas, `pluma` and the PHP engine, sending by SMTP or server mail
   - [ ] Send through a real mail service from a real host
   - [ ] Try Turnstile with real keys
 - [x] Whole-site migration into a new directory (`pluma migrate <old> -o <new>`), including PHP pages
@@ -105,7 +105,7 @@ Everything else:
   - [ ] Write the Knowledge Base term descriptions
   - [x] Articles show author, published and updated dates in blogs and docs; `pluma create post --author`
   - [ ] `pluma create post --summary`
-- [ ] Migration follow-ups: old forms are rewritten as `lw-form` by hand; old header markup needs hand work
+- [ ] Migration follow-ups: old forms are rewritten as `pluma-form` by hand; old header markup needs hand work
 - [x] Home pages for the migrated test copies
 - [x] Content fixes: all test copies pass `pluma validate` (warnings remain in `jeffbehnke.new` and `validwebs.new`)
 - [ ] Migrator, found by those fixes: a page's own `h1` block should become its hero; keep the class of an old
@@ -117,7 +117,7 @@ Everything else:
 
 ## Components
 
-In [COMPONENT-SPEC](spec/COMPONENT-SPEC.md), `lw-form` is built and the rest is still a proposal. The
+In [COMPONENT-SPEC](spec/COMPONENT-SPEC.md), `pluma-form` is built and the rest is still a proposal. The
 standard defines each component; engines implement it. Mailchimp signup is needed soon. Private content,
 membership and a cart come after v1.
 
@@ -126,7 +126,7 @@ membership and a cart come after v1.
 Drafted, all as 0.1:
 
 - [x] HTML and layout: landmarks and responsive behavior (LAY-11 to LAY-17)
-- [x] Components: `lw-form` and `lw-mailchimp` contracts; terms for private content and a cart
+- [x] Components: `pluma-form` and `pluma-mailchimp` contracts; terms for private content and a cart
 - [x] Structured data beyond articles, breadcrumbs, and `hreflang` (left out of 0.1)
 - [x] Accessibility (ACCESSIBILITY-SPEC, WCAG 2.2 AA)
 - [x] AI discoverability (AI-SPEC, all optional)

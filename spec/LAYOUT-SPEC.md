@@ -86,19 +86,19 @@ One hero can serve many pages. It names what each page fills in, so no title is 
 
 ```html
 <div class="container">
-  <h1><lw-title></lw-title></h1>
-  <p class="subtitle"><lw-subtitle></lw-subtitle></p>
-  <p class="lead"><lw-summary></lw-summary></p>
-  <lw-byline></lw-byline>
+  <h1><pluma-title></pluma-title></h1>
+  <p class="subtitle"><pluma-subtitle></pluma-subtitle></p>
+  <p class="lead"><pluma-summary></pluma-summary></p>
+  <pluma-byline></pluma-byline>
 </div>
 ```
 
 | Element | Filled with |
 | ------- | ----------- |
-| `lw-title` | `banner.title`, else `title` |
-| `lw-subtitle` | `banner.subtitle`, else `subtitle` |
-| `lw-summary` | `summary`, else `description` |
-| `lw-byline` | The `p.meta` line of an article: date, author and last change |
+| `pluma-title` | `banner.title`, else `title` |
+| `pluma-subtitle` | `banner.subtitle`, else `subtitle` |
+| `pluma-summary` | `summary`, else `description` |
+| `pluma-byline` | The `p.meta` line of an article: date, author and last change |
 
 A collection shows a hero above each of its articles with `articleHero`:
 

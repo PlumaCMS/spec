@@ -1,6 +1,6 @@
 # Pluma CMS Component Specification
 
-Status: Draft 0.1 for `lw-form`, which is in the schemas and the PHP engine. `lw-mailchimp` and the
+Status: Draft 0.1 for `pluma-form`, which is in the schemas and the PHP engine. `pluma-mailchimp` and the
 rest are proposed and not implemented.
 
 A component is a feature that needs more than HTML: a contact form, a signup form, later a members
@@ -12,7 +12,7 @@ area or a cart. The standard defines what it does. Each engine implements it in 
 | ---- | ----- |
 | Contract | This specification and its schemas |
 | Settings | `site.json` `components`, by component and instance name |
-| Placement | An `lw-` element in a body or hero, written as `<lw-form name="contact"></lw-form>` |
+| Placement | An `pluma-` element in a body or hero, written as `<pluma-form name="contact"></pluma-form>` |
 | Secrets and per-machine values | `.env` (ENV-SPEC.md) |
 | Code | The engine |
 
@@ -43,7 +43,7 @@ are the engine's. `maxLength` defaults to 255, or 10000 for `textarea`.
 | `hideLabel` | Hides the label visually. Every field has one; a placeholder does not replace it |
 | `width` | `half` puts two such fields side by side where there is room |
 | `class`, `inputClass`, `buttonClass` | Extra classes, for a site's own styles |
-| `turnstileSiteKey` | Adds Cloudflare Turnstile; needs `LW_TURNSTILE_SECRET` |
+| `turnstileSiteKey` | Adds Cloudflare Turnstile; needs `PLUMA_TURNSTILE_SECRET` |
 
 ### Handling a submission
 
@@ -65,7 +65,7 @@ The form posts to its page's URL. The engine applies these steps in order.
 Pages with a form MUST NOT be cached. Submissions are not stored. Turnstile is the only part that
 uses JavaScript; it allows `https://challenges.cloudflare.com` for scripts and frames.
 
-## `lw-mailchimp`
+## `pluma-mailchimp`
 
 Mailchimp's embedded signup form, without its scripts. The browser posts directly to Mailchimp.
 

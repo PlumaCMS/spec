@@ -41,7 +41,7 @@ content/
 
 - A body is a UTF-8 HTML fragment: no doctype, `html`, `head`, `body`, `header.site-header` or `main`.
 - The layout renders the page `h1` from `title`, unless the page has a hero (LAYOUT-SPEC.md). Bodies MUST start headings at `h2`.
-- Bodies MAY use any semantic HTML and their own classes. The `lw-` prefix is reserved.
+- Bodies MAY use any semantic HTML and their own classes. The `pluma-` prefix is reserved.
 - Markdown (`.md`) MAY be supported as an optional body format.
 - Links and sources beginning with `/` are relative to `site.url`. The engine MUST resolve them.
 - Bodies MUST NOT contain server code, `script` or `style` elements, or event handler attributes.
@@ -88,14 +88,14 @@ A custom element is used only for output the engine must generate. Anything that
 written as HTML MUST NOT have one.
 
 - Elements and their contracts are defined in [COMPONENT-SPEC.md](COMPONENT-SPEC.md).
-- Unknown `lw-` elements or attributes MUST fail validation.
+- Unknown `pluma-` elements or attributes MUST fail validation.
 
 | Element | Output |
 | ------- | ------ |
-| `<lw-year></lw-year>` | The current year in the site's time zone, such as for a copyright line |
+| `<pluma-year></pluma-year>` | The current year in the site's time zone, such as for a copyright line |
 
-`lw-year` MAY be used in bodies and fragments. It is written exactly so, empty and without attributes.
-A hero may also use `lw-title`, `lw-subtitle`, `lw-summary` and `lw-byline` (LAYOUT-SPEC.md, HERO-4).
+`pluma-year` MAY be used in bodies and fragments. It is written exactly so, empty and without attributes.
+A hero may also use `pluma-title`, `pluma-subtitle`, `pluma-summary` and `pluma-byline` (LAYOUT-SPEC.md, HERO-4).
 
 ## Trust
 

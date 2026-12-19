@@ -3,7 +3,7 @@
 // The braces keep these names out of the scope that all scripts share.
 {
 	const root = document.documentElement;
-	const key = 'lw-color-scheme';
+	const key = 'pluma-color-scheme';
 	let stored = null;
 	try {
 		stored = localStorage.getItem(key);
