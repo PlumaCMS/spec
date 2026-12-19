@@ -118,3 +118,4 @@ nav.sidebar > p { margin: 0; font-weight: 700; }
 .form-status { padding: var(--space); border: 1px solid var(--color-border); }
 .form-status.error { font-weight: 700; }
 .widget .meta { display: block; }
+.page-hero p:empty, .page-hero h2:empty { display: none; }

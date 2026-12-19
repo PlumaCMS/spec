@@ -75,10 +75,58 @@ A navigation link's `label` can differ from the target's title, such as the labe
 
 | ID | Rule |
 | -- | ---- |
-| HERO-1 | `hero` is a `.html` fragment under `content/`. Pages may share one. |
+| HERO-1 | `hero` is a `.html` fragment under `content/`. Pages and articles may share one. |
 | HERO-2 | A hero follows the body rules of CONTENT-SPEC.md, except for headings. |
 | HERO-3 | A hero MUST contain exactly one `h1`. The page MUST NOT also set `banner`. |
-| LAY-5 | Articles MUST NOT set `hero`, `banner` or `sidebar`. |
+| LAY-5 | Articles MUST NOT set `banner` or `sidebar`. |
+
+### Hero templates
+
+One hero can serve many pages. It names what each page fills in, so no title is typed twice:
+
+```html
+<div class="container">
+  <h1><lw-title></lw-title></h1>
+  <p class="subtitle"><lw-subtitle></lw-subtitle></p>
+  <p class="lead"><lw-summary></lw-summary></p>
+  <lw-byline></lw-byline>
+</div>
+```
+
+| Element | Filled with |
+| ------- | ----------- |
+| `lw-title` | `banner.title`, else `title` |
+| `lw-subtitle` | `banner.subtitle`, else `subtitle` |
+| `lw-summary` | `summary`, else `description` |
+| `lw-byline` | The `p.meta` line of an article: date, author and last change |
+
+A collection shows a hero above each of its articles with `articleHero`:
+
+```json
+"blog": { "path": "/blog/", "title": "Blog", "index": "content/blog/index.json", "articleHero": "content/heroes/post.html" }
+```
+
+| ID | Rule |
+| -- | ---- |
+| HERO-4 | The four elements are written empty and without attributes, and only in a hero. The engine MUST escape what it puts in them. One with no value leaves nothing; a theme SHOULD hide the empty paragraph around it. |
+| HERO-5 | An article's hero is its own `hero`, else its collection's `articleHero`. It replaces the article header, so the engine writes no other `h1`. An article MUST NOT repeat `articleHero`. |
+
+## Landmarks
+
+| ID | Rule |
+| -- | ---- |
+| LAY-11 | The engine MUST write one `header.site-header`, one `main` with `id="main"` and one `footer.site-footer`, with a link to `#main` as the first thing in `body`. |
+| LAY-12 | Each `nav` MUST have a name (`aria-label`): the main navigation, each footer group, a docs navigation, the pagination and the previous and next links. |
+| LAY-13 | A sidebar is an `aside`, or the `nav` of a docs collection. Articles and listing items are `article` elements. |
+
+## Responsive behavior
+
+| ID | Rule |
+| -- | ---- |
+| LAY-14 | The engine MUST write the `viewport` meta tag with `width=device-width, initial-scale=1`, and MUST NOT limit zoom. |
+| LAY-15 | A theme MUST show the content at 320 CSS pixels wide without horizontal page scrolling (THM-6). Wide content, such as tables and code, scrolls inside its own box. |
+| LAY-16 | On narrow screens a side column moves below the content, in the order a reader needs it, and `columns` stack. |
+| LAY-17 | Breakpoints belong to the theme. The standard sets none. |
 
 ## Sections
 

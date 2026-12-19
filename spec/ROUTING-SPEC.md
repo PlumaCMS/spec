@@ -7,6 +7,19 @@ Status: Draft 0.1
 - A trailing slash makes no difference when matching. The canonical URL says which form is preferred.
 - A URL that is not defined, or not public, returns 404.
 
+## The 404 page
+
+The engine has a plain one. A site writes its own as `site.notFound`, an entry like a page:
+
+```json
+"notFound": { "title": "We could not find that", "source": "content/pages/404.html" }
+```
+
+| ID | Rule |
+| -- | ---- |
+| NF-1 | The response MUST have status 404, `robots` `noindex`, no canonical link and the `not-found` body class. |
+| NF-2 | `notFound` defines no URL. It is not in the sitemap, listings or navigation, and MUST NOT hold a form. |
+
 ## Redirects
 
 | ID | Rule |

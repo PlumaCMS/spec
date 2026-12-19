@@ -157,7 +157,7 @@
     "hero": {
       "type": "string",
       "pattern": "^content/([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.html$",
-      "description": "Pages only. An HTML fragment shown as the page header, in place of the banner."
+      "description": "An HTML fragment shown as the page header, in place of the banner or article header."
     },
     "sidebar": {
       "type": "string",

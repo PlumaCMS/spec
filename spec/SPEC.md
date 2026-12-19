@@ -27,11 +27,16 @@ Every fact has exactly one authoritative place. Everything else refers to it or 
 - [LAYOUT-SPEC.md](LAYOUT-SPEC.md): sections, hero and banner headers, and widgets.
 - [COMPONENT-SPEC.md](COMPONENT-SPEC.md): forms and other components (proposed).
 - [TAXONOMY-SPEC.md](TAXONOMY-SPEC.md): categories, tags and custom taxonomies.
-- [SEO-SPEC.md](SEO-SPEC.md): sitemap.
+- [SEO-SPEC.md](SEO-SPEC.md): head metadata, structured data and the sitemap.
+- [ACCESSIBILITY-SPEC.md](ACCESSIBILITY-SPEC.md): what the engine, theme and content each owe.
+- [PERFORMANCE-SPEC.md](PERFORMANCE-SPEC.md): targets and rules.
+- [AI-SPEC.md](AI-SPEC.md): optional files for AI tools.
 - [ROUTING-SPEC.md](ROUTING-SPEC.md): URLs, redirects and discovery files.
 - [ENGINE-SPEC.md](ENGINE-SPEC.md): engines and how `lw` runs them.
 - [ENV-SPEC.md](ENV-SPEC.md): secrets and per-machine values in `.env`.
 - [SECURITY-SPEC.md](SECURITY-SPEC.md): safety rules.
+- [CONFORMANCE-SPEC.md](CONFORMANCE-SPEC.md): what may claim to conform, and how it is tested.
+- [VERSIONING-SPEC.md](VERSIONING-SPEC.md): specification versions.
 - [../schemas/](../schemas/README.md): data definitions and how values resolve.
 
 Progress and remaining work: [../ROADMAP.md](../ROADMAP.md).

@@ -14,6 +14,30 @@ Every value comes from `site.json` or the page or article entry. Nothing is ente
 | META-4 | `og:locale` is written when the language has a region (`en-US` is `en_US`). `author` is written when the page or site names one. |
 | META-5 | An article MUST have `article:published_time`, `article:modified_time` when dated, and an `article:tag` for each of its terms. |
 
+## Structured data
+
+JSON-LD, built from the same values as the head. Error pages have none.
+
+| ID | Rule |
+| -- | ---- |
+| META-6 | The home page MUST have a `WebSite` with `name`, `url`, `description` and `inLanguage`. |
+| META-7 | With `site.organization`, the home page MUST also have an `Organization` with its name (else the site's), `url`, `logo` and, from `site.social`, `sameAs`. |
+| META-8 | An article MUST have its `Article` or `BlogPosting`. An article and a term page MUST have a `BreadcrumbList`: the home page, the collection, then itself. |
+
+```json
+"organization": { "logo": "/assets/logo.png" },
+"social": [ { "platform": "linkedin", "url": "https://www.linkedin.com/company/example" } ]
+```
+
+Ordinary pages have no breadcrumbs, because their URLs do not define a hierarchy. Other schema.org
+types, such as products or events, are not part of this version.
+
+## Languages
+
+A site is in one language (`site.language`), and a page may state its own. Version 0.1 does not link
+translations of a page to each other, so engines MUST NOT write `hreflang`. A later version will
+define translations together with their routing.
+
 ## Sitemap
 
 | ID | Rule |

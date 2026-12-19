@@ -29,6 +29,7 @@ area or a cart. The standard defines what it does. Each engine implements it in 
     { "name": "topic", "type": "select", "label": "Topic", "options": { "sales": "Sales", "support": "Support" } },
     { "name": "message", "type": "textarea", "label": "Message", "required": true }
   ]
+  } }
 }
 ```
 
@@ -97,15 +98,27 @@ Mailchimp handles validation, confirmation and spam, so no secrets are needed.
 
 A theme MUST style them.
 
-## Later
+## Later components
 
-Not part of version 1, listed so version 1 does not block them.
+Not in version 1. These are the terms any design has to meet, so version 1 does not block them.
+Their settings and elements are not defined, and `lw validate` rejects them.
 
-| Component | Needs |
-| --------- | ----- |
-| Private content | One visibility rule honored by pages, listings, terms, sitemap, feed and search; private files outside `public/`; accounts stored outside the site |
-| Cart | A provider's hosted checkout, so no card data touches the site; verified webhooks |
-| Recent posts | `lw-recent-posts`, output only |
+### Private content
+
+| ID | Rule |
+| -- | ---- |
+| PRV-1 | One visibility setting, honored everywhere: pages, listings, terms, widgets, sitemap, feeds, search and generated text versions. |
+| PRV-2 | Private bodies and files stay outside `public/` and are sent only after a check on the server. |
+| PRV-3 | Accounts and sessions are stored outside the site's content and version control (PW-1, REQ-2). |
+| PRV-4 | To someone without access, a private URL looks like one that does not exist. |
+
+### Cart
+
+| ID | Rule |
+| -- | ---- |
+| CRT-1 | Payment happens on the provider's hosted checkout. No card data reaches the site. |
+| CRT-2 | An order counts as paid only after a webhook whose signature is verified. |
+| CRT-3 | Prices come from the server's own data, never from the request. |
 
 ## Open questions
 

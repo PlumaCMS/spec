@@ -26,7 +26,7 @@ The engine marks `body` with the kind of content, so a theme can style one kind 
 | `single-post` | An article of any collection |
 | `collection-index` | A collection's listing; `term-index` as well on a term page |
 | `blog`, `docs` | Collection listings and articles, by the collection's layout |
-| `not-found` | The 404 page, instead of the others. It has a banner with the heading and one section with a link home |
+| `not-found` | The 404 page, instead of the others. It has a banner with the heading and one section with a link home, or the site's `notFound` page |
 
 | ID | Rule |
 | -- | ---- |

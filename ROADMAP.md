@@ -60,11 +60,12 @@ Taxonomies and collection layouts:
 - [x] Engines deploy as packages: `composer.json`, `Entry::run`, `lw create site` and `lw migrate --engine php`, DST rules
 - [x] Light and dark color schemes: `colorScheme`, dark tokens, `scheme.js` (THM-13..16)
 - [x] Migrator settles PHP that pages fill in (heroes, header styles, body class) and `bodyClass` on pages (CLS-8)
-- [ ] Hero template: one hero fragment filled in by each page, instead of one fragment per page
-- [ ] Posts under a hero, with their own title and summary (needs the hero template)
+- [x] Hero template: one hero fragment filled in by each page (`lw-title` and others, HERO-4)
+- [x] Posts under a hero, with their own title and summary (`articleHero`, HERO-5)
+- [ ] `lw migrate`: turn a site's repeated heroes into one template
 - [x] Blog listing shows each post's subtitle, and the recent widget its dates
 - [x] Head metadata (META-1 to META-5): robots, author, locale, Twitter tags, image size, article dates and tags
-  - [ ] Structured data for the site and organization (`WebSite`, `Organization`)
+  - [x] Structured data: `WebSite`, `Organization` and breadcrumbs (META-6 to META-8)
 - [x] Tag engine releases
 - [ ] Tighten the site template from `*` to `^0.1`, and publish the engine to Packagist
 - [ ] Collapsible docs sidebar on narrow screens
@@ -88,7 +89,8 @@ Everything else:
   - [ ] Write the Knowledge Base articles; they are placeholders
   - [x] A topic-block listing as an option (`listing: "topics"`), and a title filter in the docs navigation
   - [x] Phone header stays on one row; light-only migrated sites carry no dark values; the navigation links home
-  - [ ] Term descriptions, for the text the old category cards had
+  - [x] Term descriptions (TAX-10); `lw create term --description`
+  - [ ] Write the Knowledge Base term descriptions
   - [x] Articles show author, published and updated dates in blogs and docs; `lw create post --author`
   - [ ] `lw create post --summary`
 - [ ] Migration follow-ups: old forms are rewritten as `lw-form` by hand; old header markup needs hand work
@@ -99,7 +101,7 @@ Everything else:
 - [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
 - [ ] Build that does not leave a running site empty while rebuilding
 - [x] Server errors are logged; the 404 page has a banner and a link home
-- [ ] A site's own words or content on the 404 page
+- [x] A site's own content on the 404 page (`notFound`)
 
 ## Components
 
@@ -109,17 +111,25 @@ membership and a cart come after v1.
 
 ## 2. Complete the standard
 
-Specifications not yet written:
+Drafted, all as 0.1:
 
-- [ ] HTML and layout: add landmarks and responsive behavior to LAYOUT-SPEC
-- [ ] Components: agree the proposed spec; contracts for later components
-- [ ] Metadata and structured data beyond articles, breadcrumbs, hreflang
-- [ ] Accessibility (WCAG 2.2 AA target)
-- [ ] AI discoverability: `llms.txt`, optional `.md` and `.json` page versions
-- [ ] Performance targets
-- [ ] Conformance
-- [ ] Spec versioning: what changes between versions and how sites upgrade
+- [x] HTML and layout: landmarks and responsive behavior (LAY-11 to LAY-17)
+- [x] Components: `lw-form` and `lw-mailchimp` contracts; terms for private content and a cart
+- [x] Structured data beyond articles, breadcrumbs, and `hreflang` (left out of 0.1)
+- [x] Accessibility (ACCESSIBILITY-SPEC, WCAG 2.2 AA)
+- [x] AI discoverability (AI-SPEC, all optional)
+- [x] Performance targets (PERFORMANCE-SPEC)
+- [x] Conformance (CONFORMANCE-SPEC)
+- [x] Spec versioning (VERSIONING-SPEC)
 - [x] Per-environment URL and secrets: `.env` (ENV-SPEC), loaders and shared test cases
+- [ ] Review and agree the new drafts
+- [ ] Translations of pages, with routing and `hreflang` (after 0.1)
+
+What the reference engine does not do yet:
+
+- [ ] Settable words for the skip link, navigation names, back to top, page numbers, empty listings and dates (ACC-6)
+- [ ] Cache headers and compression (PRF-3)
+- [ ] `llms.txt` and Markdown or JSON versions of pages (AI-SPEC, optional)
 
 ## 3. Enforcement gaps
 
@@ -133,7 +143,6 @@ Rules that are written but not fully checked.
 - [ ] Markdown bodies are neither checked nor rendered (optional in the spec)
 - [ ] Theme requirements: contrast, focus, reduced motion, reflow
 - [ ] Heading order beyond the first heading
-- [ ] `style` attributes in bodies are blocked by the engine's security policy, but `lw validate` does not report them
 
 ## 4. Conformance
 

@@ -95,6 +95,7 @@ written as HTML MUST NOT have one.
 | `<lw-year></lw-year>` | The current year in the site's time zone, such as for a copyright line |
 
 `lw-year` MAY be used in bodies and fragments. It is written exactly so, empty and without attributes.
+A hero may also use `lw-title`, `lw-subtitle`, `lw-summary` and `lw-byline` (LAYOUT-SPEC.md, HERO-4).
 
 ## Trust
 

@@ -13,6 +13,12 @@ A taxonomy groups the articles of a collection: categories, tags, or any other, 
 }
 ```
 
+A term that has something to say about itself is written with a description:
+
+```json
+"terms": { "git": "Git", "devops": { "label": "DevOps", "description": "Shipping and running software." } }
+```
+
 An article refers to terms by slug: `"terms": { "tag": ["git"] }`.
 
 ## Rules
@@ -26,6 +32,7 @@ An article refers to terms by slug: `"terms": { "tag": ["git"] }`.
 | TAX-5 | A term page is at the collection path, then the taxonomy id, then the term slug: `/blog/tag/git/`. It lists the public articles with that term, ordered and paginated like the collection. |
 | TAX-6 | A term with no public articles in a collection has no page there (404), and MUST NOT be linked. |
 | TAX-7 | No page or redirect may use a term page's URL. |
+| TAX-10 | A term's description is shown on its term page, as its meta description, and in its block of a topics listing. |
 
 ## Old links
 
