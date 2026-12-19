@@ -642,7 +642,7 @@
             "additionalProperties": false,
             "required": ["name", "type", "label"],
             "properties": {
-              "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": { "pattern": "^(lw_|website_url$)" } },
+              "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "not": { "pattern": "^(pluma_|website_url$)" } },
               "type": { "enum": ["text", "email", "tel", "textarea", "select", "checkbox"] },
               "label": { "type": "string", "minLength": 1 },
               "hideLabel": { "type": "boolean", "default": false, "description": "Keeps the label for screen readers only." },

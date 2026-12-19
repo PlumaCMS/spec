@@ -44,9 +44,9 @@ Last updated: 2026-12-19. Specification version: 0.1 (draft).
 - [x] Name and GitHub org (`PlumaCMS`) chosen
 - [x] Move the repositories to the new org, with their history (`pluma theme update` depends on it)
 - [x] Rename the command to `pluma`, and the packages, module, namespace and engine manifest
-- [ ] Tag a `PHP` release under the new package name; new sites cannot install the engine until then
+- [x] Tag `v0.2.0` under the new package name; a new site installs it
 - [ ] Rename the skills (`lwcms`, `lwcms-style`, `lwcms-migrate`) and their plugin
-- [ ] Choose the new prefix for elements, classes and `.env` settings
+- [x] New prefix: `pluma-` elements and classes, `PLUMA_` settings, `/pluma/` URLs, `pluma_` form fields
 - [ ] Decide how existing sites move over: converted, or old names accepted for a while
 
 ## 1. Needed to replace a first live site

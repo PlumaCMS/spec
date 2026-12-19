@@ -28,7 +28,7 @@ An engine's `pluma-engine.json` MUST be in the root of its package.
 
 ## Command line contract
 
-An engine MAY plug into the `pluma` tool with an `pluma-engine.json` file in its root, described by
+An engine MAY plug into the `pluma` tool with a `pluma-engine.json` file in its root, described by
 `engine.schema.json`. The arguments typed after the command are appended to the manifest's.
 
 | Command | Arguments | Does |
