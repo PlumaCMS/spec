@@ -45,6 +45,9 @@ The `--` that begins a CSS custom property is CSS syntax, not a class naming sty
 | THM-11 | The base theme includes `menu.js`, listed in `site.json` `scripts`, which makes the menu button work (LAY-10). Themes style `.menu-button`, and the navigation while `.has-menu` is set on `html`. |
 | THM-12 | A theme SHOULD use one content width, `--container-width`, for the header, every page and the footer, so the layout does not change width between pages. A site that wants another width sets the token or overrides `.container` in `custom.css`. |
 | THM-10 | Replacing the base theme MUST NOT add a base file to `styles` that the site does not list. A site may use its own layout file instead. |
+| THM-17 | A tool that updates the base theme MUST replace only files that are unchanged from an earlier release, unless told to replace edited ones, and then MUST keep a copy outside `public/`. |
+| THM-18 | An update MUST be able to report what it would change without changing it. |
+| THM-19 | A layout file written by migration MAY be given rules it lacks. Its existing rules MUST NOT be changed. |
 
 ## Color schemes
 

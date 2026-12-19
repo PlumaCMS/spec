@@ -46,8 +46,7 @@ Taxonomies and collection layouts:
 - [x] Taxonomies and custom taxonomies, every term declared; term pages; old category and tag links redirect; migrator support
 - [x] `docs` layout beside `blog`: hand-set order, grouped sidebar, previous and next, `data-collection` and `data-layout`
 - [x] `lw create collection` and `lw create term`
-- [ ] `lw theme update`: replace `tokens.css` and `theme.css` with the current base theme when asked;
-      never touch `custom.css` or add a file the site does not list (THM-10). A backup before overwriting can be added if needed
+- [x] `lw theme update`: brings the base theme and migrated layout files up to date (THM-17 to THM-19)
 - [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
 - [x] Mobile menu for the site header (`menu.js`, LAY-10)
 - [x] Current year (`<lw-year>`), back-to-top link, menu links to page sections, own classes on header,
