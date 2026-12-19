@@ -39,6 +39,14 @@ Last updated: 2026-12-18. Specification version: 0.1 (draft).
 | Theme | Starter theme with tokens |
 | Tested | Unit tests in `LWCLI` and `LWCMS-PHP`; local Apache; a generated site; three migrated copies; forms end to end with a local mail server |
 
+## Rename to Pluma CMS
+
+- [x] Name and GitHub org (`PlumaCMS`) chosen
+- [ ] Move the repositories to the new org, with their history (`lw theme update` depends on it)
+- [ ] Rename the command to `pluma`, and the packages, module and namespace
+- [ ] Choose the new prefix for elements, classes and `.env` settings
+- [ ] Decide how existing sites move over: converted, or old names accepted for a while
+
 ## 1. Needed to replace a first live site
 
 Taxonomies and collection layouts:
