@@ -1,4 +1,4 @@
-# LW CMS
+# Pluma CMS
 
 A website standard for flat-file sites: no database, plain HTML content, JSON metadata and CSS
 themes. This repository is the specification. It contains no engine.

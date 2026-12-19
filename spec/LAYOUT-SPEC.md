@@ -1,4 +1,4 @@
-# LW CMS Layout Specification
+# Pluma CMS Layout Specification
 
 Status: Draft 0.1
 

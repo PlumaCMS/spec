@@ -1,4 +1,4 @@
-# LW CMS Taxonomy Specification
+# Pluma CMS Taxonomy Specification
 
 Status: Draft 0.1
 

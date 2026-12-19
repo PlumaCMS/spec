@@ -1,4 +1,4 @@
-# LW CMS SEO Specification
+# Pluma CMS SEO Specification
 
 Status: Draft 0.1
 

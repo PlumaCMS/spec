@@ -1,4 +1,4 @@
-# LW CMS Engine Specification
+# Pluma CMS Engine Specification
 
 Status: Draft 0.1
 

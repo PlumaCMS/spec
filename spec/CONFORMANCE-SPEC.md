@@ -1,4 +1,4 @@
-# LW CMS Conformance Specification
+# Pluma CMS Conformance Specification
 
 Status: Draft 0.1
 

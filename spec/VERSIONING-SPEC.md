@@ -1,4 +1,4 @@
-# LW CMS Versioning Specification
+# Pluma CMS Versioning Specification
 
 Status: Draft 0.1
 

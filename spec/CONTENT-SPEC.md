@@ -1,4 +1,4 @@
-# LW CMS Content Specification
+# Pluma CMS Content Specification
 
 Status: Draft 0.1
 

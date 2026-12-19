@@ -1,4 +1,4 @@
-# LW CMS Security Specification
+# Pluma CMS Security Specification
 
 Status: Draft 0.1
 

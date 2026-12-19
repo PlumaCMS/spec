@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "LW CMS site.json",
+  "title": "Pluma CMS site.json",
   "description": "Site-wide values. MUST NOT contain secrets.",
   "type": "object",
   "additionalProperties": false,

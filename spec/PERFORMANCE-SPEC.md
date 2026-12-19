@@ -1,4 +1,4 @@
-# LW CMS Performance Specification
+# Pluma CMS Performance Specification
 
 Status: Draft 0.1
 

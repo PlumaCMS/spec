@@ -1,4 +1,4 @@
-# LW CMS Routing Specification
+# Pluma CMS Routing Specification
 
 Status: Draft 0.1
 

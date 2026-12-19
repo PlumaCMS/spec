@@ -1,4 +1,4 @@
-# LW CMS Roadmap
+# Pluma CMS Roadmap
 
 Where the project stands and what is left. This is the only task list; other documents link here.
 
@@ -11,7 +11,7 @@ Last updated: 2026-12-18. Specification version: 0.1 (draft).
 | `LWCMS` | Specification, schemas, example site, this roadmap | None |
 | `LWCLI` | `lw` tool | Go |
 | `LWCMS-PHP` | Reference engine | PHP, with PHPMailer |
-| `LWCMS-Skills` | Agent skills for working on LW CMS sites | None |
+| `LWCMS-Skills` | Agent skills for working on Pluma CMS sites | None |
 
 ## Ground rules
 
@@ -86,7 +86,7 @@ Everything else:
 
 - [ ] RSS or Atom feed
 - [x] `lw create engine php` adds Composer to an existing site; `--engine` runs `composer install`; clearer errors
-- [x] Agent skills for LW CMS: `LWCMS-Skills` (`lwcms`, `lwcms-style`, `lwcms-migrate`). Update them when the spec changes
+- [x] Agent skills for Pluma CMS: `LWCMS-Skills` (`lwcms`, `lwcms-style`, `lwcms-migrate`). Update them when the spec changes
   - [ ] Skills for building an engine and for writing the spec (conformance, schemas)
   - [ ] An audit skill, once `lw audit` exists
 - [ ] Newsletter signup from Mailchimp's embedded form, then other service widgets (see Components)

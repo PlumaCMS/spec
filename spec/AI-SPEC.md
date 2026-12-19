@@ -1,4 +1,4 @@
-# LW CMS AI Discoverability Specification
+# Pluma CMS AI Discoverability Specification
 
 Status: Draft 0.1. Everything here is optional, and the reference engine does not implement it.
 

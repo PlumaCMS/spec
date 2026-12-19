@@ -1,4 +1,4 @@
-# LW CMS Component Specification
+# Pluma CMS Component Specification
 
 Status: Draft 0.1 for `lw-form`, which is in the schemas and the PHP engine. `lw-mailchimp` and the
 rest are proposed and not implemented.

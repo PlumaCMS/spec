@@ -1,4 +1,4 @@
-# LW CMS Theme Specification
+# Pluma CMS Theme Specification
 
 Status: Draft 0.1
 

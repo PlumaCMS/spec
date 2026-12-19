@@ -1,4 +1,4 @@
-# LW CMS Accessibility Specification
+# Pluma CMS Accessibility Specification
 
 Status: Draft 0.1
 

@@ -1,4 +1,4 @@
-# LW CMS Environment Specification
+# Pluma CMS Environment Specification
 
 Status: Draft 0.1
 

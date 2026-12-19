@@ -1,4 +1,4 @@
-# LW CMS Collection Specification
+# Pluma CMS Collection Specification
 
 Status: Draft 0.1
 

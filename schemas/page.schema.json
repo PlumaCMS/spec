@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "LW CMS page and article metadata",
+  "title": "Pluma CMS page and article metadata",
   "description": "One entry in site.json pages or a collection index.json. The URL comes from the entry key. Omitted values fall back to site.json.",
   "type": "object",
   "additionalProperties": false,

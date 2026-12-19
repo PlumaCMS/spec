@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "LW CMS collection index.json",
+  "title": "Pluma CMS collection index.json",
   "description": "Article metadata, keyed by slug.",
   "type": "object",
   "propertyNames": {

@@ -1,4 +1,4 @@
-# LW CMS Class Specification
+# Pluma CMS Class Specification
 
 Status: Draft 0.1
 

@@ -1,7 +1,7 @@
 {
   "specVersion": "0.1",
   "name": "Example Studio",
-  "description": "An example LW CMS website.",
+  "description": "An example Pluma CMS website.",
   "url": "https://example.com/",
   "language": "en-US",
   "timezone": "America/Chicago",
