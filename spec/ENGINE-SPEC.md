@@ -22,13 +22,13 @@ production hosts already use: Composer for PHP, npm for TypeScript, Go modules f
 | DST-4 | An update is the manager's own: `composer update`, `npm update`. The engine's version constraint is the site's only record of which engine it needs. |
 | DST-5 | The manifest is for deployment. The content of the site (`site.json`, `content/`, `public/assets/`) MUST stay free of engine code, so that it runs on any conforming engine. |
 | DST-6 | An engine that refuses a site written for another specification version MUST say so (ENV and SPEC versions). |
-| DST-7 | A site MAY be built into a self-contained copy for hosts without the package manager. `lw build` does this; it is not the way to update an engine. |
+| DST-7 | A site MAY be built into a self-contained copy for hosts without the package manager. `pluma build` does this; it is not the way to update an engine. |
 
-An engine's `lw-engine.json` MUST be in the root of its package.
+An engine's `pluma-engine.json` MUST be in the root of its package.
 
 ## Command line contract
 
-An engine MAY plug into the `lw` tool with an `lw-engine.json` file in its root, described by
+An engine MAY plug into the `pluma` tool with an `pluma-engine.json` file in its root, described by
 `engine.schema.json`. The arguments typed after the command are appended to the manifest's.
 
 | Command | Arguments | Does |
@@ -37,6 +37,6 @@ An engine MAY plug into the `lw` tool with an `lw-engine.json` file in its root,
 | `link` | `<site> <url>` | Lets a local web server run the site in place |
 | `build` | `<site> <output>` | Produces a deployable copy |
 
-- `lw` MUST run only engines the user has registered, never one found inside a site.
-- `lw` MUST validate a site before `build`.
+- `pluma` MUST run only engines the user has registered, never one found inside a site.
+- `pluma` MUST validate a site before `build`.
 - A command MUST exit non-zero on failure.

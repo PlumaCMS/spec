@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Pluma CMS engine manifest, lw-engine.json",
+  "title": "Pluma CMS engine manifest, pluma-engine.json",
   "type": "object",
   "additionalProperties": false,
   "required": ["lang", "specVersion", "commands"],

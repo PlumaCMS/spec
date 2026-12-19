@@ -16,7 +16,7 @@ Every fact has exactly one authoritative place. Everything else refers to it or 
 | SOT-6 | Generated files are output. They MUST NOT be edited or read back as a source. |
 | SOT-7 | In this specification, fields are defined by the schemas. Documents MUST NOT redefine them. |
 
-`lw validate` MUST fail a site that breaks SOT-1 to SOT-6 wherever the break can be detected.
+`pluma validate` MUST fail a site that breaks SOT-1 to SOT-6 wherever the break can be detected.
 
 ## Parts
 
@@ -32,7 +32,7 @@ Every fact has exactly one authoritative place. Everything else refers to it or 
 - [PERFORMANCE-SPEC.md](PERFORMANCE-SPEC.md): targets and rules.
 - [AI-SPEC.md](AI-SPEC.md): optional files for AI tools.
 - [ROUTING-SPEC.md](ROUTING-SPEC.md): URLs, redirects and discovery files.
-- [ENGINE-SPEC.md](ENGINE-SPEC.md): engines and how `lw` runs them.
+- [ENGINE-SPEC.md](ENGINE-SPEC.md): engines and how `pluma` runs them.
 - [ENV-SPEC.md](ENV-SPEC.md): secrets and per-machine values in `.env`.
 - [SECURITY-SPEC.md](SECURITY-SPEC.md): safety rules.
 - [CONFORMANCE-SPEC.md](CONFORMANCE-SPEC.md): what may claim to conform, and how it is tested.

@@ -9,7 +9,7 @@ can be cited in a finding or a test.
 
 | Kind | Conforms when |
 | ---- | ------------- |
-| Site | Its data matches the schemas, and it breaks no MUST that concerns content, data or theme. `lw validate` passing is necessary, not sufficient. |
+| Site | Its data matches the schemas, and it breaks no MUST that concerns content, data or theme. `pluma validate` passing is necessary, not sufficient. |
 | Engine | For every conforming site it meets the content, layout, routing, SEO, security and accessibility rules for engines, and runs no code from the site's content. |
 | Tool | It accepts every conforming site, writes only conforming data, and follows THM-9 and the rules of ENGINE-SPEC.md. |
 

@@ -18,9 +18,9 @@ themes. This repository is the specification. It contains no engine.
 
 | Repository | Holds |
 | ---------- | ----- |
-| [lwcms-spec](https://github.com/DevShedLabs/lwcms-spec) | This specification, schemas and an example site |
-| [lwcms-cli](https://github.com/DevShedLabs/lwcms-cli) | `lw`, the command line tool (Go) |
-| [lwcms-php](https://github.com/DevShedLabs/lwcms-php) | Reference engine (PHP) |
+| [spec](https://github.com/PlumaCMS/spec) | This specification, schemas and an example site |
+| [cli](https://github.com/PlumaCMS/cli) | `pluma`, the command line tool (Go) |
+| [PHP](https://github.com/PlumaCMS/PHP) | Reference engine (PHP) |
 
 ## A site
 
@@ -40,18 +40,18 @@ A complete example is in [examples/basic](examples/basic).
 
 ## Getting started
 
-You need Git, Make, Go (see `go.mod` in lwcms-cli for the version) and, for the reference
+You need Git, Make, Go (see `go.mod` in PlumaCLI for the version) and, for the reference
 engine, PHP 8.3 or later with `mbstring`.
 
-Clone the three repositories side by side. The tool builds from a folder named `LWCMS`.
+Clone the three repositories side by side. The tool builds from a folder named `PlumaSpec`.
 
 ```bash
-git clone git@github.com:DevShedLabs/lwcms-spec.git LWCMS
-git clone git@github.com:DevShedLabs/lwcms-cli.git LWCLI
-git clone git@github.com:DevShedLabs/lwcms-php.git LWCMS-PHP
+git clone git@github.com:PlumaCMS/spec.git PlumaSpec
+git clone git@github.com:PlumaCMS/cli.git PlumaCLI
+git clone git@github.com:PlumaCMS/PHP.git PlumaPHP
 
-make -C LWCLI install          # installs lw in your Go bin directory, which must be on PATH
-lw engine add LWCMS-PHP        # once
+make -C PlumaCLI install          # installs pluma in your Go bin directory, which must be on PATH
+pluma engine add PlumaPHP        # once
 ```
 
 Then make a site. Add `--engine php` to deploy it with Composer: the site gets a `composer.json`
@@ -59,26 +59,26 @@ naming the engine (a private git repository until it is on Packagist) and an ent
 and `composer update` work as on any PHP host (ENGINE-SPEC.md, DST-1..7).
 
 ```bash
-lw create site my-site --name "My Site" --description "What it is." --engine php
-cd my-site && vendor/bin/lw-site 8000        # composer install already ran
-lw create engine php --site <site>           # adds the engine to a site made without one
+pluma create site my-site --name "My Site" --description "What it is." --engine php
+cd my-site && vendor/bin/pluma-site 8000        # composer install already ran
+pluma create engine php --site <site>           # adds the engine to a site made without one
 ```
 
 Or without an engine:
 
 ```bash
-lw create site my-site --name "My Site" --description "What it is."
-lw create page /about/ --title "About" --nav --site my-site
-lw create post "Hello World" --tag News --new-terms --site my-site
-lw validate my-site
-lw serve my-site 8000          # open http://localhost:8000/
+pluma create site my-site --name "My Site" --description "What it is."
+pluma create page /about/ --title "About" --nav --site my-site
+pluma create post "Hello World" --tag News --new-terms --site my-site
+pluma validate my-site
+pluma serve my-site 8000          # open http://localhost:8000/
 ```
 
 To run it under your own web server, or to deploy it:
 
 ```bash
-lw link my-site http://localhost/my-site/public/
-lw build my-site my-deploy     # point the web server at my-deploy/public
+pluma link my-site http://localhost/my-site/public/
+pluma build my-site my-deploy     # point the web server at my-deploy/public
 ```
 
 ## Specification
@@ -99,7 +99,7 @@ Start with [spec/SPEC.md](spec/SPEC.md).
 | [SEO](spec/SEO-SPEC.md) | Sitemap |
 | [ENV](spec/ENV-SPEC.md) | Secrets and `.env` |
 | [SECURITY](spec/SECURITY-SPEC.md) | Safety rules |
-| [ENGINE](spec/ENGINE-SPEC.md) | Engines and how `lw` runs them |
+| [ENGINE](spec/ENGINE-SPEC.md) | Engines and how `pluma` runs them |
 
 Fields are defined by the [schemas](schemas/README.md). `MUST`, `MUST NOT` and `SHOULD` in the
 documents are conformance requirements. Not every rule is checked automatically yet.

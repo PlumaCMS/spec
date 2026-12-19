@@ -14,7 +14,7 @@ A site states the version it was written for in `site.specVersion`, as `major.mi
 
 ## During 0.1
 
-Features are added to 0.1 as it is drafted. An older engine or `lw` does not know a newer setting:
-`lw validate` rejects it, and an engine may ignore it. Update `lw` and the engine together, and
+Features are added to 0.1 as it is drafted. An older engine or `pluma` does not know a newer setting:
+`pluma validate` rejects it, and an engine may ignore it. Update `pluma` and the engine together, and
 read the engine's release notes. The engine's version constraint in `composer.json` or its like
 (DST-4) is what records which engine a site needs.

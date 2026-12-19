@@ -37,8 +37,8 @@ addition:
 
 ## Checking
 
-`lw validate` checks `alt`, the first heading level and the single `h1`. Contrast, focus, reflow and
-later headings need review or an audit tool, which `lw` does not have yet. Passing validation is not
+`pluma validate` checks `alt`, the first heading level and the single `h1`. Contrast, focus, reflow and
+later headings need review or an audit tool, which `pluma` does not have yet. Passing validation is not
 a claim of WCAG conformance.
 
 ## Known gap

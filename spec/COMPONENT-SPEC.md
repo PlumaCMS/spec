@@ -101,7 +101,7 @@ A theme MUST style them.
 ## Later components
 
 Not in version 1. These are the terms any design has to meet, so version 1 does not block them.
-Their settings and elements are not defined, and `lw validate` rejects them.
+Their settings and elements are not defined, and `pluma validate` rejects them.
 
 ### Private content
 

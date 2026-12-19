@@ -2,16 +2,16 @@
 
 Where the project stands and what is left. This is the only task list; other documents link here.
 
-Last updated: 2026-12-18. Specification version: 0.1 (draft).
+Last updated: 2026-12-19. Specification version: 0.1 (draft).
 
 ## Projects
 
 | Project | Holds | Language |
 | ------- | ----- | -------- |
-| `LWCMS` | Specification, schemas, example site, this roadmap | None |
-| `LWCLI` | `lw` tool | Go |
-| `LWCMS-PHP` | Reference engine | PHP, with PHPMailer |
-| `LWCMS-Skills` | Agent skills for working on Pluma CMS sites | None |
+| `PlumaSpec` | Specification, schemas, example site, this roadmap | None |
+| `PlumaCLI` | `pluma` tool | Go |
+| `PlumaPHP` | Reference engine | PHP, with PHPMailer |
+| `PlumaSkills` | Agent skills for working on Pluma CMS sites | None |
 
 ## Ground rules
 
@@ -28,7 +28,7 @@ Last updated: 2026-12-18. Specification version: 0.1 (draft).
 | --- | ---------- |
 | Spec (draft) | Core rule, content, class, theme, layout, collection, taxonomy, environment, security, SEO (sitemap), routing and engine documents; `lw-form` in the component document |
 | Schemas | `site.json`, page and article entries, `index.json`, engine manifest |
-| Create | `lw create site`, `page`, `post`, `collection`, `term`, `engine` |
+| Create | `pluma create site`, `page`, `post`, `collection`, `term`, `engine` |
 | Taxonomies | Declared terms, term pages, old-link redirects |
 | Layouts | `blog` and `docs`; docs can show topic blocks and filters its navigation by title; author, published and updated dates |
 | Validate | Data, parts of the one-source rule, body rules, assets, redirects, path safety |
@@ -37,13 +37,15 @@ Last updated: 2026-12-18. Specification version: 0.1 (draft).
 | Engines | Registration and `--lang`; `serve`, `link`, `build`; Composer packages, tagged releases to `v0.1.8` |
 | PHP engine | Pages, blog and docs, pagination, articles, 404, metadata, article JSON-LD, redirects, live sitemap and robots, time zone, security headers, contact forms, analytics |
 | Theme | Starter theme with tokens |
-| Tested | Unit tests in `LWCLI` and `LWCMS-PHP`; local Apache; a generated site; three migrated copies; forms end to end with a local mail server |
+| Tested | Unit tests in `PlumaCLI` and `PlumaPHP`; local Apache; a generated site; three migrated copies; forms end to end with a local mail server |
 
 ## Rename to Pluma CMS
 
 - [x] Name and GitHub org (`PlumaCMS`) chosen
-- [ ] Move the repositories to the new org, with their history (`lw theme update` depends on it)
-- [ ] Rename the command to `pluma`, and the packages, module and namespace
+- [x] Move the repositories to the new org, with their history (`pluma theme update` depends on it)
+- [x] Rename the command to `pluma`, and the packages, module, namespace and engine manifest
+- [ ] Tag a `PHP` release under the new package name; new sites cannot install the engine until then
+- [ ] Rename the skills (`lwcms`, `lwcms-style`, `lwcms-migrate`) and their plugin
 - [ ] Choose the new prefix for elements, classes and `.env` settings
 - [ ] Decide how existing sites move over: converted, or old names accepted for a while
 
@@ -53,11 +55,11 @@ Taxonomies and collection layouts:
 
 - [x] Taxonomies and custom taxonomies, every term declared; term pages; old category and tag links redirect; migrator support
 - [x] `docs` layout beside `blog`: hand-set order, grouped sidebar, previous and next, `data-collection` and `data-layout`
-- [x] `lw create collection` and `lw create term`
-- [x] `lw theme update`: brings the base theme and migrated layout files up to date (THM-17 to THM-19)
-- [x] `lw docs sync`: docs articles from Markdown files, one a file or split at headings
-- [ ] Documentation site built from Markdown with `lw docs sync`, in its own repository
-- [ ] `lw docs sync` reads Mintlify-style docs: `.mdx` files, `docs.json` navigation and its components
+- [x] `pluma create collection` and `pluma create term`
+- [x] `pluma theme update`: brings the base theme and migrated layout files up to date (THM-17 to THM-19)
+- [x] `pluma docs sync`: docs articles from Markdown files, one a file or split at headings
+- [ ] Documentation site built from Markdown with `pluma docs sync`, in its own repository
+- [ ] `pluma docs sync` reads Mintlify-style docs: `.mdx` files, `docs.json` navigation and its components
 - [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
 - [x] Mobile menu for the site header (`menu.js`, LAY-10)
 - [x] Current year (`<lw-year>`), back-to-top link, menu links to page sections, own classes on header,
@@ -67,12 +69,12 @@ Taxonomies and collection layouts:
 - [x] Analytics: Google Analytics and Clarity by ID in `site.json`, migrated from old snippets
 - [ ] Consent notice for analytics
 - [ ] Performance, deferred: engine merges a site's own CSS and JS (keeping order), cache headers and compression, image sizing
-- [x] Engines deploy as packages: `composer.json`, `Entry::run`, `lw create site` and `lw migrate --engine php`, DST rules
+- [x] Engines deploy as packages: `composer.json`, `Entry::run`, `pluma create site` and `pluma migrate --engine php`, DST rules
 - [x] Light and dark color schemes: `colorScheme`, dark tokens, `scheme.js` (THM-13..16)
 - [x] Migrator settles PHP that pages fill in (heroes, header styles, body class) and `bodyClass` on pages (CLS-8)
 - [x] Hero template: one hero fragment filled in by each page (`lw-title` and others, HERO-4)
 - [x] Posts under a hero, with their own title and summary (`articleHero`, HERO-5)
-- [ ] `lw migrate`: turn a site's repeated heroes into one template
+- [ ] `pluma migrate`: turn a site's repeated heroes into one template
 - [x] Blog listing shows each post's subtitle, and the recent widget its dates
 - [x] Head metadata (META-1 to META-5): robots, author, locale, Twitter tags, image size, article dates and tags
   - [x] Structured data: `WebSite`, `Organization` and breadcrumbs (META-6 to META-8)
@@ -85,27 +87,27 @@ Taxonomies and collection layouts:
 Everything else:
 
 - [ ] RSS or Atom feed
-- [x] `lw create engine php` adds Composer to an existing site; `--engine` runs `composer install`; clearer errors
-- [x] Agent skills for Pluma CMS: `LWCMS-Skills` (`lwcms`, `lwcms-style`, `lwcms-migrate`). Update them when the spec changes
+- [x] `pluma create engine php` adds Composer to an existing site; `--engine` runs `composer install`; clearer errors
+- [x] Agent skills for Pluma CMS: `PlumaSkills` (`lwcms`, `lwcms-style`, `lwcms-migrate`). Update them when the spec changes
   - [ ] Skills for building an engine and for writing the spec (conformance, schemas)
-  - [ ] An audit skill, once `lw audit` exists
+  - [ ] An audit skill, once `pluma audit` exists
 - [ ] Newsletter signup from Mailchimp's embedded form, then other service widgets (see Components)
-- [x] Contact forms (`lw-form`) in the spec, schemas, `lw` and the PHP engine, sending by SMTP or server mail
+- [x] Contact forms (`lw-form`) in the spec, schemas, `pluma` and the PHP engine, sending by SMTP or server mail
   - [ ] Send through a real mail service from a real host
   - [ ] Try Turnstile with real keys
-- [x] Whole-site migration into a new directory (`lw migrate <old> -o <new>`), including PHP pages
+- [x] Whole-site migration into a new directory (`pluma migrate <old> -o <new>`), including PHP pages
 - [x] Rebuild the Umbra360 Knowledge Base as a new collection, as the test of the collection tooling
 - [ ] From that rebuild:
   - [ ] Write the Knowledge Base articles; they are placeholders
   - [x] A topic-block listing as an option (`listing: "topics"`), and a title filter in the docs navigation
   - [x] Phone header stays on one row; light-only migrated sites carry no dark values; the navigation links home
-  - [x] Term descriptions (TAX-10); `lw create term --description`
+  - [x] Term descriptions (TAX-10); `pluma create term --description`
   - [ ] Write the Knowledge Base term descriptions
-  - [x] Articles show author, published and updated dates in blogs and docs; `lw create post --author`
-  - [ ] `lw create post --summary`
+  - [x] Articles show author, published and updated dates in blogs and docs; `pluma create post --author`
+  - [ ] `pluma create post --summary`
 - [ ] Migration follow-ups: old forms are rewritten as `lw-form` by hand; old header markup needs hand work
 - [x] Home pages for the migrated test copies
-- [x] Content fixes: all test copies pass `lw validate` (warnings remain in `jeffbehnke.new` and `validwebs.new`)
+- [x] Content fixes: all test copies pass `pluma validate` (warnings remain in `jeffbehnke.new` and `validwebs.new`)
 - [ ] Migrator, found by those fixes: a page's own `h1` block should become its hero; keep the class of an old
       `<main>` wrapper; replace event handler attributes; strip the document wrapper from a standalone page
 - [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
@@ -148,7 +150,7 @@ Rules that are written but not fully checked.
 - [ ] SOT-6: edited or re-read generated files are not detected
 - [ ] SEC-1: only likely secrets in `site.json` are detected, not those in content or themes
 - [ ] IN-1, OUT-2: no static check of engine or template code
-- [ ] `specVersion` compatibility is not checked by `lw validate`
+- [ ] `specVersion` compatibility is not checked by `pluma validate`
 - [ ] Page links inside bodies, `srcset` and CSS references are not checked
 - [ ] Markdown bodies are neither checked nor rendered (optional in the spec)
 - [ ] Theme requirements: contrast, focus, reduced motion, reflow
@@ -156,14 +158,14 @@ Rules that are written but not fully checked.
 
 ## 4. Conformance
 
-- [ ] Shared fixtures in `LWCMS`, including hostile input (started: `.env` loading)
+- [ ] Shared fixtures in `PlumaSpec`, including hostile input (started: `.env` loading)
 - [ ] Suite that tests any engine by its HTML and HTTP responses
 - [ ] Compare normalized HTML, not raw strings
-- [ ] `lw audit` commands: HTML, SEO, accessibility, theme, performance
+- [ ] `pluma audit` commands: HTML, SEO, accessibility, theme, performance
 
 ## 5. Later
 
-- [ ] More themes, and `lw create theme`
+- [ ] More themes, and `pluma create theme`
 - [ ] Image dimensions and responsive images
 - [ ] Full-text search, if the docs title filter is not enough
 - [ ] Static export
@@ -176,7 +178,7 @@ Rules that are written but not fully checked.
 - [ ] Automated tests on push
 - [ ] Decide whether to open source. Before publishing: choose licenses, review each repository and
       its Git history for private details, and remove references to private projects
-- [ ] `lw` releases for other platforms, with version numbers
+- [ ] `pluma` releases for other platforms, with version numbers
 - [ ] Test the nginx example
 - [ ] Write a full getting-started guide (the README has a quick start)
 
