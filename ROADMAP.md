@@ -6,12 +6,12 @@ Last updated: 2026-12-19. Specification version: 0.1 (draft).
 
 ## Projects
 
-| Project | Holds | Language |
-| ------- | ----- | -------- |
-| `PlumaSpec` | Specification, schemas, example site, this roadmap | None |
-| `PlumaCLI` | `pluma` tool | Go |
-| `PlumaPHP` | Reference engine | PHP, with PHPMailer |
-| `PlumaSkills` | Agent skills for working on Pluma CMS sites | None |
+| Project       | Holds                                              | Language            |
+| ------------- | -------------------------------------------------- | ------------------- |
+| `PlumaSpec`   | Specification, schemas, example site, this roadmap | None                |
+| `PlumaCLI`    | `pluma` tool                                       | Go                  |
+| `PlumaPHP`    | Reference engine                                   | PHP, with PHPMailer |
+| `PlumaSkills` | Agent skills for working on Pluma CMS sites        | None                |
 
 ## Ground rules
 
@@ -24,20 +24,20 @@ Last updated: 2026-12-19. Specification version: 0.1 (draft).
 
 ## Done
 
-| Area | What works |
-| --- | ---------- |
+| Area         | What works                                                                                                                                                                 |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Spec (draft) | Core rule, content, class, theme, layout, collection, taxonomy, environment, security, SEO (sitemap), routing and engine documents; `pluma-form` in the component document |
-| Schemas | `site.json`, page and article entries, `index.json`, engine manifest |
-| Create | `pluma create site`, `page`, `post`, `collection`, `term`, `engine` |
-| Taxonomies | Declared terms, term pages, old-link redirects |
-| Layouts | `blog` and `docs`; docs can show topic blocks and filters its navigation by title; author, published and updated dates |
-| Validate | Data, parts of the one-source rule, body rules, assets, redirects, path safety |
-| Generate | `sitemap.xml`, `robots.txt` |
-| Migrate | Whole sites into a new directory: pages, heroes, footer, assets; Blogger blogs |
-| Engines | Registration and `--lang`; `serve`, `link`, `build`; Composer packages, tagged releases to `v0.1.8` |
-| PHP engine | Pages, blog and docs, pagination, articles, 404, metadata, article JSON-LD, redirects, live sitemap and robots, time zone, security headers, contact forms, analytics |
-| Theme | Starter theme with tokens |
-| Tested | Unit tests in `PlumaCLI` and `PlumaPHP`; local Apache; a generated site; three migrated copies; forms end to end with a local mail server |
+| Schemas      | `site.json`, page and article entries, `index.json`, engine manifest                                                                                                       |
+| Create       | `pluma create site`, `page`, `post`, `collection`, `term`, `engine`                                                                                                        |
+| Taxonomies   | Declared terms, term pages, old-link redirects                                                                                                                             |
+| Layouts      | `blog` and `docs`; docs can show topic blocks and filters its navigation by title; author, published and updated dates                                                     |
+| Validate     | Data, parts of the one-source rule, body rules, assets, redirects, path safety                                                                                             |
+| Generate     | `sitemap.xml`, `robots.txt`                                                                                                                                                |
+| Migrate      | Whole sites into a new directory: pages, heroes, footer, assets; Blogger blogs                                                                                             |
+| Engines      | Registration and `--lang`; `serve`, `link`, `build`; Composer packages, tagged releases to `v0.1.8`                                                                        |
+| PHP engine   | Pages, blog and docs, pagination, articles, 404, metadata, article JSON-LD, redirects, live sitemap and robots, time zone, security headers, contact forms, analytics      |
+| Theme        | Starter theme with tokens                                                                                                                                                  |
+| Tested       | Unit tests in `PlumaCLI` and `PlumaPHP`; local Apache; a generated site; three migrated copies; forms end to end with a local mail server                                  |
 
 ## Rename to Pluma CMS
 
@@ -45,7 +45,7 @@ Last updated: 2026-12-19. Specification version: 0.1 (draft).
 - [x] Move the repositories to the new org, with their history (`pluma theme update` depends on it)
 - [x] Rename the command to `pluma`, and the packages, module, namespace and engine manifest
 - [x] Tag `v0.2.0` under the new package name; a new site installs it
-- [ ] Rename the skills (`lwcms`, `lwcms-style`, `lwcms-migrate`) and their plugin
+- [x] Rename the skills (`lwcms`, `lwcms-style`, `lwcms-migrate`) and their plugin
 - [x] New prefix: `pluma-` elements and classes, `PLUMA_` settings, `/pluma/` URLs, `pluma_` form fields
 - [ ] Decide how existing sites move over: converted, or old names accepted for a while
 
@@ -63,7 +63,7 @@ Taxonomies and collection layouts:
 - [x] Fixed site header, logo and extra header HTML; site-wide scripts and `custom.js`
 - [x] Mobile menu for the site header (`menu.js`, LAY-10)
 - [x] Current year (`<pluma-year>`), back-to-top link, menu links to page sections, own classes on header,
-      menu and footer
+  menu and footer
 - [x] Pagination (PAG-1 to PAG-8): `/blog/page/2/`, redirects, rel prev/next, page window; tested with 25 posts in e2e
 - [x] Read more and back links, `site.labels`, `collections.*.areas`: widget areas beside or below the index and single articles
 - [x] Analytics: Google Analytics and Clarity by ID in `site.json`, migrated from old snippets
@@ -109,7 +109,7 @@ Everything else:
 - [x] Home pages for the migrated test copies
 - [x] Content fixes: all test copies pass `pluma validate` (warnings remain in `jeffbehnke.new` and `validwebs.new`)
 - [ ] Migrator, found by those fixes: a page's own `h1` block should become its hero; keep the class of an old
-      `<main>` wrapper; replace event handler attributes; strip the document wrapper from a standalone page
+  `<main>` wrapper; replace event handler attributes; strip the document wrapper from a standalone page
 - [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
 - [ ] Build that does not leave a running site empty while rebuilding
 - [x] Server errors are logged; the 404 page has a banner and a link home
@@ -177,19 +177,19 @@ Rules that are written but not fully checked.
 - [x] Go module path matches the repository
 - [ ] Automated tests on push
 - [ ] Decide whether to open source. Before publishing: choose licenses, review each repository and
-      its Git history for private details, and remove references to private projects
+  its Git history for private details, and remove references to private projects
 - [ ] `pluma` releases for other platforms, with version numbers
 - [ ] Test the nginx example
 - [ ] Write a full getting-started guide (the README has a quick start)
 
 ## Open decisions
 
-| Decision | Notes |
-| -------- | ----- |
-| Component spec | Its open questions are listed at the end of the spec |
-| First live site | Pick a low-risk one; one with a contact form also proves real mail delivery |
-| Which generated elements exist | Keep the set small |
-| Visitor-submitted content | Out of scope today; bodies are trusted |
+| Decision                       | Notes                                                                       |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| Component spec                 | Its open questions are listed at the end of the spec                        |
+| First live site                | Pick a low-risk one; one with a contact form also proves real mail delivery |
+| Which generated elements exist | Keep the set small                                                          |
+| Visitor-submitted content      | Out of scope today; bodies are trusted                                      |
 
 ## Suggested order
 
