@@ -68,6 +68,8 @@ shows one block for each term of the `groupBy` taxonomy instead:
 | -- | ---- |
 | COL-15 | Under its title an article has `p.meta` with, as known: `published`; the author (`span.author`), from the article or else the site; and `modified` (`span.updated`, worded by `labels.updated`) when it differs from `published`. |
 
+A listing shows each article's title, `subtitle` (`p.subtitle`), byline in a blog, and `summary`.
+
 Docs articles do not need `published`. Article bodies need not be filed by date.
 
 ## Pagination

@@ -62,7 +62,9 @@ Taxonomies and collection layouts:
 - [x] Migrator settles PHP that pages fill in (heroes, header styles, body class) and `bodyClass` on pages (CLS-8)
 - [ ] Hero template: one hero fragment filled in by each page, instead of one fragment per page
 - [ ] Posts under a hero, with their own title and summary (needs the hero template)
-- [ ] Blog listing shows each post's subtitle, and the recent widget its dates (the old blog did both)
+- [x] Blog listing shows each post's subtitle, and the recent widget its dates
+- [x] Head metadata (META-1 to META-5): robots, author, locale, Twitter tags, image size, article dates and tags
+  - [ ] Structured data for the site and organization (`WebSite`, `Organization`)
 - [x] Tag engine releases
 - [ ] Tighten the site template from `*` to `^0.1`, and publish the engine to Packagist
 - [ ] Collapsible docs sidebar on narrow screens
@@ -91,8 +93,9 @@ Everything else:
   - [ ] `lw create post --summary`
 - [ ] Migration follow-ups: old forms are rewritten as `lw-form` by hand; old header markup needs hand work
 - [x] Home pages for the migrated test copies
-- [ ] Content fixes: `lw validate` still fails the test copies (errors: `umbra360.new` 18, `validwebs.new` 12,
-      `jeffbehnke.new` 5, `e2e` 1)
+- [x] Content fixes: all test copies pass `lw validate` (warnings remain in `jeffbehnke.new` and `validwebs.new`)
+- [ ] Migrator, found by those fixes: a page's own `h1` block should become its hero; keep the class of an old
+      `<main>` wrapper; replace event handler attributes; strip the document wrapper from a standalone page
 - [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
 - [ ] Build that does not leave a running site empty while rebuilding
 - [x] Server errors are logged; the 404 page has a banner and a link home
@@ -130,6 +133,7 @@ Rules that are written but not fully checked.
 - [ ] Markdown bodies are neither checked nor rendered (optional in the spec)
 - [ ] Theme requirements: contrast, focus, reduced motion, reflow
 - [ ] Heading order beyond the first heading
+- [ ] `style` attributes in bodies are blocked by the engine's security policy, but `lw validate` does not report them
 
 ## 4. Conformance
 

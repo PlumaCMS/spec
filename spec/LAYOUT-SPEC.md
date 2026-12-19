@@ -134,7 +134,7 @@ Pages name one sidebar with `sidebar`.
 | Type | Needs | Shows |
 | ---- | ----- | ----- |
 | `html` | `source` | A fragment under the body rules. For anything site-specific |
-| `recent` | `collection`; `count`, default 5 | Its first public articles, in its layout's order |
+| `recent` | `collection`; `count`, default 5 | Its first public articles, in its layout's order. In a blog, each is followed by `span.meta` with its date |
 | `terms` | `collection`, `taxonomy`; `showCounts`, default false | Terms that have public articles there. With `showCounts`, each term is followed by `span.count` with its number of public articles |
 
 Components (COMPONENT-SPEC.md) will add widget types.
