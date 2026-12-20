@@ -797,9 +797,6 @@
     "menuLink": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "href"
-      ],
       "properties": {
         "label": {
           "type": "string",
@@ -814,21 +811,39 @@
           "items": {
             "$ref": "#/$defs/link"
           },
-          "description": "Links shown in a drop-down under this one. One level only."
+          "description": "Links in a drop-down. One level only. An item with children has a label and no href."
         }
       },
-      "description": "A main menu link. Omit label for an internal link to use the target's title.",
+      "description": "A main menu item: a link, or the label of a drop-down. Omit a link's label for an internal link to use the target's title.",
       "if": {
-        "properties": {
-          "href": {
-            "pattern": "^(https?://|mailto:|tel:)|#"
-          }
-        }
+        "required": [
+          "children"
+        ]
       },
       "then": {
         "required": [
           "label"
-        ]
+        ],
+        "properties": {
+          "href": false
+        }
+      },
+      "else": {
+        "required": [
+          "href"
+        ],
+        "if": {
+          "properties": {
+            "href": {
+              "pattern": "^(https?://|mailto:|tel:)|#"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "label"
+          ]
+        }
       }
     },
     "link": {

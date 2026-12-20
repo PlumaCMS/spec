@@ -55,8 +55,8 @@ html:has(.site-header.fixed) { scroll-padding-top: 6rem; }
 [aria-current] { font-weight: 700; }
 .site-nav .has-submenu { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
 .site-nav .submenu { flex-direction: column; flex-wrap: nowrap; gap: 0; flex-basis: 100%; padding-left: 1rem; }
-.submenu-button { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius); background: none; color: inherit; font: inherit; cursor: pointer; }
-.submenu-button[hidden] { display: none; }
+.submenu-button { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.submenu-button:disabled { cursor: default; }
 /* Without the script the sub links stay listed under their parent. */
 .has-menu .site-nav .submenu { display: none; }
 .has-menu .site-nav .open > .submenu { display: flex; }

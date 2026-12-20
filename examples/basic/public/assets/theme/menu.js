@@ -22,7 +22,7 @@
 		};
 		for (const item of items) {
 			const toggle = item.querySelector('.submenu-button');
-			toggle.hidden = false;
+			toggle.disabled = false;
 			toggle.addEventListener('click', () => {
 				const open = !item.classList.contains('open');
 				items.forEach((other) => show(other, other === item && open));
