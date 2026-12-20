@@ -67,6 +67,7 @@ Taxonomies and collection layouts:
 - [x] Pagination (PAG-1 to PAG-8): `/blog/page/2/`, redirects, rel prev/next, page window; tested with 25 posts in e2e
 - [x] Author links: the name links to `author.url`, articles link `author.social`; external links open a new tab (COL-16, LAY-18)
 - [x] Fragments before and after articles, per collection or per article, such as an author card or CTA (LAY-19 to LAY-21)
+- [x] Site hooks around the navigation bar, main content and footer, per site or per page (LAY-22, LAY-23)
 - [ ] Declare authors once (such as `site.authors`), so a guest author's links are not repeated on each post
 - [x] Read more and back links, `site.labels`, `collections.*.areas`: widget areas beside or below the index and single articles
 - [x] Analytics: Google Analytics and Clarity by ID in `site.json`, migrated from old snippets

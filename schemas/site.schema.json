@@ -134,6 +134,30 @@
     "social": {
       "$ref": "#/$defs/social"
     },
+    "beforeNavBar": {
+      "$ref": "#/$defs/fragments",
+      "description": "Fragments before the site header, such as a notice bar (LAY-22)."
+    },
+    "afterNavBar": {
+      "$ref": "#/$defs/fragments",
+      "description": "Fragments between the header and the main content (LAY-22)."
+    },
+    "startMainContent": {
+      "$ref": "#/$defs/fragments",
+      "description": "Fragments first inside main, above any banner or hero (LAY-22)."
+    },
+    "endMainContent": {
+      "$ref": "#/$defs/fragments",
+      "description": "Fragments last inside main (LAY-22)."
+    },
+    "startFooter": {
+      "$ref": "#/$defs/fragments",
+      "description": "Fragments first inside the footer (LAY-22)."
+    },
+    "endFooter": {
+      "$ref": "#/$defs/fragments",
+      "description": "Fragments last inside the footer, such as a copyright line (LAY-22)."
+    },
     "navigation": {
       "type": "array",
       "items": {

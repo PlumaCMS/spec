@@ -111,6 +111,33 @@ A collection shows a hero above each of its articles with `articleHero`:
 | HERO-4 | The four elements are written empty and without attributes, and only in a hero (`pluma-author` is for article fragments, LAY-20). The engine MUST escape what it puts in them. One with no value leaves nothing; a theme SHOULD hide the empty paragraph around it. |
 | HERO-5 | An article's hero is its own `hero`, else its collection's `articleHero`. It replaces the article header, so the engine writes no other `h1`. An article MUST NOT repeat `articleHero`. |
 
+## Hooks
+
+A hook is a place where a site adds its own fragments to every page, without a template:
+
+```json
+"beforeNavBar": "content/blocks/notice.html",
+"endFooter": "content/blocks/copyright.html"
+```
+
+```html
+<div class="container"><p>&copy; <pluma-year></pluma-year> Example Co.</p></div>
+```
+
+| Key | In | Where |
+| --- | -- | ----- |
+| `beforeNavBar` | `div.before-nav-bar` | Before the site header, such as a notice bar |
+| `afterNavBar` | `div.after-nav-bar` | Between the header and the main content |
+| `startMainContent` | `div.start-main-content` | First inside main, above any banner or hero |
+| `endMainContent` | `div.end-main-content` | Last inside main |
+| `startFooter` | `div.start-footer` | First inside the footer |
+| `endFooter` | `div.end-footer` | Last inside the footer, such as a copyright line |
+
+| ID | Rule |
+| -- | ---- |
+| LAY-22 | Each hook is a fragment under `content/`, or a list of them shown in that order. The keys are in `site.json`, for every page, and MAY be set on a page or article entry, which replaces the site's value there; `[]` shows none. An entry MUST NOT repeat the site's value. With nothing to show there is no `div`. |
+| LAY-23 | A hook's fragments follow the body rules of CONTENT-SPEC.md and MUST NOT hold a form. The engine adds no width of its own: a fragment brings its own `container` if it wants one. The skip link stays first in `body` (LAY-11). |
+
 ## Before and after articles
 
 A collection names fragments to show at the start or end of each of its articles, such as a notice,

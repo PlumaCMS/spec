@@ -167,6 +167,30 @@
       "$ref": "site.schema.json#/$defs/fragments",
       "description": "Articles only. Fragments shown at the end, in place of the collection's; [] shows none."
     },
+    "beforeNavBar": {
+      "$ref": "site.schema.json#/$defs/fragments",
+      "description": "Replaces the site's beforeNavBar on this page; [] shows none."
+    },
+    "afterNavBar": {
+      "$ref": "site.schema.json#/$defs/fragments",
+      "description": "Replaces the site's afterNavBar on this page; [] shows none."
+    },
+    "startMainContent": {
+      "$ref": "site.schema.json#/$defs/fragments",
+      "description": "Replaces the site's startMainContent on this page; [] shows none."
+    },
+    "endMainContent": {
+      "$ref": "site.schema.json#/$defs/fragments",
+      "description": "Replaces the site's endMainContent on this page; [] shows none."
+    },
+    "startFooter": {
+      "$ref": "site.schema.json#/$defs/fragments",
+      "description": "Replaces the site's startFooter on this page; [] shows none."
+    },
+    "endFooter": {
+      "$ref": "site.schema.json#/$defs/fragments",
+      "description": "Replaces the site's endFooter on this page; [] shows none."
+    },
     "sidebar": {
       "type": "string",
       "description": "Pages only. Widget area shown beside the page."

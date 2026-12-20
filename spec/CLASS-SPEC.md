@@ -60,6 +60,7 @@ Emitted by the engine. Every theme styles these.
 | `more` | The link to an article in a listing |
 | `back` | The link from an article to its listing |
 | `after` | Widgets below an article |
+| `before-nav-bar`, `after-nav-bar`, `start-main-content`, `end-main-content`, `start-footer`, `end-footer` | The site's fragments at each hook (LAYOUT-SPEC.md) |
 | `before-article`, `after-article` | The site's fragments at the start and end of an article |
 | `terms` | An article's categories, tags and other terms. Each `p` has `data-taxonomy` with the taxonomy id |
 | `with-sidebar`, `sidebar` | Wrapper and side column; variant `trailing` puts the column after the content |
