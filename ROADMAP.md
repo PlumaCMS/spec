@@ -69,6 +69,7 @@ Taxonomies and collection layouts:
 - [x] Fragments before and after articles, per collection or per article, such as an author card or CTA (LAY-19 to LAY-21)
 - [x] Site hooks around the navigation bar, main content and footer, per site or per page (LAY-22, LAY-23)
 - [x] Markdown and JSON versions of pages, articles and listings, set per site, collection or page (AIX-2 to AIX-8)
+- [ ] Caching and load limits: cache headers or a page cache, and server rate limit guidance
 - [ ] `/llms.txt` (AIX-1)
 - [ ] Declare authors once (such as `site.authors`), so a guest author's links are not repeated on each post
 - [x] Read more and back links, `site.labels`, `collections.*.areas`: widget areas beside or below the index and single articles

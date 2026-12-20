@@ -31,9 +31,10 @@ A site chooses which formats its content is also offered in:
 A JSON page or article has `url`, `type`, `title` and, when known, `subtitle`, `summary`,
 `description`, `language`, `published`, `modified`, `author`, `image`, `terms` (by taxonomy, each
 with `slug`, `label` and `url`) and `html`, the body. A listing has `url`, `title`, `description`,
-`language` and `items`, one for each public indexable article in listing order, without pages: `url`,
+`language`, and `items`, one for each public indexable article on that page of the listing (PAG-9): `url`,
 `title`, `subtitle`, `summary`, `published`, `modified` and, where that article has them, `markdown`
-and `json`, the addresses of those versions.
+and `json`, the addresses of those versions. With more than one page it also has `page`, `pages` and,
+where there is one, `previous` and `next`, the addresses of those pages in the same format.
 
 A Markdown version starts with YAML front matter (`title`, `url` as the canonical page and, when
 known, `description`, `published`, `modified`, `author`), then the title as `#` and the content.
