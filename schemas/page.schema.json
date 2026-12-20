@@ -191,6 +191,10 @@
       "$ref": "site.schema.json#/$defs/fragments",
       "description": "Replaces the site's endFooter on this page; [] shows none."
     },
+    "formats": {
+      "$ref": "site.schema.json#/$defs/formats",
+      "description": "Formats of this page or article, in place of the inherited ones; [] offers none."
+    },
     "sidebar": {
       "type": "string",
       "description": "Pages only. Widget area shown beside the page."

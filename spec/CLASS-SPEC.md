@@ -59,6 +59,7 @@ Emitted by the engine. Every theme styles these.
 | `pagination` | Page numbers of a listing; items may have `span.gap` |
 | `more` | The link to an article in a listing |
 | `back` | The link from an article to its listing |
+| `formats` | Links to the Markdown and JSON versions (AI-SPEC.md) |
 | `after` | Widgets below an article |
 | `before-nav-bar`, `after-nav-bar`, `start-main-content`, `end-main-content`, `start-footer`, `end-footer` | The site's fragments at each hook (LAYOUT-SPEC.md) |
 | `before-article`, `after-article` | The site's fragments at the start and end of an article |

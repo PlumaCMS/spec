@@ -68,6 +68,8 @@ Taxonomies and collection layouts:
 - [x] Author links: the name links to `author.url`, articles link `author.social`; external links open a new tab (COL-16, LAY-18)
 - [x] Fragments before and after articles, per collection or per article, such as an author card or CTA (LAY-19 to LAY-21)
 - [x] Site hooks around the navigation bar, main content and footer, per site or per page (LAY-22, LAY-23)
+- [x] Markdown and JSON versions of pages, articles and listings, set per site, collection or page (AIX-2 to AIX-8)
+- [ ] `/llms.txt` (AIX-1)
 - [ ] Declare authors once (such as `site.authors`), so a guest author's links are not repeated on each post
 - [x] Read more and back links, `site.labels`, `collections.*.areas`: widget areas beside or below the index and single articles
 - [x] Analytics: Google Analytics and Clarity by ID in `site.json`, migrated from old snippets

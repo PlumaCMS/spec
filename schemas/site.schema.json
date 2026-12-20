@@ -158,6 +158,15 @@
       "$ref": "#/$defs/fragments",
       "description": "Fragments last inside the footer, such as a copyright line (LAY-22)."
     },
+    "formats": {
+      "$ref": "#/$defs/formats",
+      "description": "Formats besides HTML that pages, articles and listings are offered in (AIX-6). Default: none."
+    },
+    "formatLinks": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show readers links to the other formats (AIX-8)."
+    },
     "navigation": {
       "type": "array",
       "items": {
@@ -323,6 +332,16 @@
           "minLength": 1,
           "description": "Next page and article. Default: Next."
         },
+        "viewMarkdown": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Link to the Markdown version. Default: View as Markdown."
+        },
+        "viewJson": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Link to the JSON version. Default: View as JSON."
+        },
         "menu": {
           "type": "string",
           "minLength": 1,
@@ -466,6 +485,10 @@
           "afterArticle": {
             "$ref": "#/$defs/fragments",
             "description": "Fragments shown at the end of each article, such as an author card or a call to action."
+          },
+          "formats": {
+            "$ref": "#/$defs/formats",
+            "description": "Formats of this collection's listing and articles, in place of the site's; [] offers none."
           },
           "areas": {
             "type": "array",
@@ -669,6 +692,11 @@
           }
         }
       }
+    },
+    "formats": {
+      "type": "array",
+      "items": { "enum": ["md", "json"] },
+      "uniqueItems": true
     },
     "fragment": {
       "type": "string",
