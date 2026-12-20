@@ -170,7 +170,7 @@
     "navigation": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/link"
+        "$ref": "#/$defs/menuLink"
       }
     },
     "header": {
@@ -792,6 +792,43 @@
           "type": "integer",
           "minimum": 1
         }
+      }
+    },
+    "menuLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "href"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "href": {
+          "$ref": "#/$defs/href"
+        },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "description": "Links shown in a drop-down under this one. One level only."
+        }
+      },
+      "description": "A main menu link. Omit label for an internal link to use the target's title.",
+      "if": {
+        "properties": {
+          "href": {
+            "pattern": "^(https?://|mailto:|tel:)|#"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "label"
+        ]
       }
     },
     "link": {

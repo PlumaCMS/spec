@@ -44,6 +44,7 @@ Emitted by the engine. Every theme styles these.
 | `site-header`, `site-main`, `site-footer` | Page regions; header variant `fixed` |
 | `container` | Width-limited wrapper |
 | `site-brand` | Home link: the site name or brand fragment |
+| `has-submenu`, `submenu-button`, `submenu` | A menu item with a drop-down, its button and its list |
 | `menu-button` | Button that opens the navigation on narrow screens |
 | `color-toggle` | Header button that switches between light and dark (THEME-SPEC.md, THM-14) |
 | `header-extra` | A site's addition after the navigation |
