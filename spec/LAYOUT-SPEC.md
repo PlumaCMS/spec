@@ -119,6 +119,12 @@ A collection shows a hero above each of its articles with `articleHero`:
 | LAY-12 | Each `nav` MUST have a name (`aria-label`): the main navigation, each footer group, a docs navigation, the pagination and the previous and next links. |
 | LAY-13 | A sidebar is an `aside`, or the `nav` of a docs collection. Articles and listing items are `article` elements. |
 
+## External links
+
+| ID | Rule |
+| -- | ---- |
+| LAY-18 | A link is external when its address is `http` or `https` on a host other than that of `site.url`, ignoring a leading `www.`. The engine MUST give each external link, in bodies and fragments too, `target="_blank"` and `rel="noopener"`. A link that already has a `target` keeps it. |
+
 ## Responsive behavior
 
 | ID | Rule |

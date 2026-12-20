@@ -67,6 +67,7 @@ shows one block for each term of the `groupBy` taxonomy instead:
 | ID | Rule |
 | -- | ---- |
 | COL-15 | Under its title an article has `p.meta` with, as known: `published`; the author (`span.author`), from the article or else the site; and `modified` (`span.updated`, worded by `labels.updated`) when it differs from `published`. |
+| COL-16 | An author with a `url` has their name linked to it. An article also links each of the author's `social` profiles, by platform name, in `span.profiles`; a listing does not. |
 
 A listing shows each article's title, `subtitle` (`p.subtitle`), byline in a blog, and `summary`.
 

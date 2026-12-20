@@ -132,27 +132,7 @@
       "description": "The content of the 404 page. It has no URL of its own."
     },
     "social": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "platform",
-          "url"
-        ],
-        "properties": {
-          "platform": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string",
-            "pattern": "^https://"
-          },
-          "handle": {
-            "type": "string"
-          }
-        }
-      }
+      "$ref": "#/$defs/social"
     },
     "navigation": {
       "type": "array",
@@ -671,6 +651,29 @@
       "type": "string",
       "pattern": "^(/($|[^/\\\\])|https?://|mailto:|tel:|#)"
     },
+    "social": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "platform",
+          "url"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "handle": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "person": {
       "type": "object",
       "additionalProperties": false,
@@ -683,6 +686,9 @@
         },
         "url": {
           "$ref": "#/$defs/href"
+        },
+        "social": {
+          "$ref": "#/$defs/social"
         }
       }
     },
