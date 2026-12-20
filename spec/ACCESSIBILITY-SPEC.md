@@ -10,7 +10,7 @@ theme owns how it looks, and authors own what they write. A conforming site need
 | ID | Rule |
 | -- | ---- |
 | ACC-1 | Pages MUST state their language, and have one `h1`, a skip link and the landmarks of LAY-11 to LAY-13. |
-| ACC-2 | The current page in a navigation MUST be marked with `aria-current="page"`, not by a class or color alone. |
+| ACC-2 | The current page in a navigation MUST be marked with `aria-current="page"`, not by a class or color alone. A main or footer navigation link to a parent of the current URL, such as `/blog/` on a post, MUST be marked `aria-current="true"`. The home link is never marked as a parent. |
 | ACC-3 | Controls MUST be native elements with a name, and work with a keyboard. A control that needs a script MUST be hidden until the script runs, leaving the content usable without it. |
 | ACC-4 | Every form field MUST have a label. An error MUST be tied to its field, and a result announced. |
 | ACC-5 | Icons the engine writes MUST be hidden from screen readers and their control named. |
