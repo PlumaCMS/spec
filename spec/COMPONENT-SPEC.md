@@ -12,7 +12,7 @@ area or a cart. The standard defines what it does. Each engine implements it in 
 | ---- | ----- |
 | Contract | This specification and its schemas |
 | Settings | `site.json` `components`, by component and instance name |
-| Placement | A `pluma-` element in a body or hero, written as `<pluma-form name="contact"></pluma-form>` |
+| Placement | A `pluma-` element in a body, hero or article fragment, written as `<pluma-form name="contact"></pluma-form>` |
 | Secrets and per-machine values | `.env` (ENV-SPEC.md) |
 | Code | The engine |
 

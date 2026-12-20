@@ -159,6 +159,14 @@
       "pattern": "^content/([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.html$",
       "description": "An HTML fragment shown as the page header, in place of the banner or article header."
     },
+    "beforeArticle": {
+      "$ref": "site.schema.json#/$defs/fragments",
+      "description": "Articles only. Fragments shown at the start, in place of the collection's."
+    },
+    "afterArticle": {
+      "$ref": "site.schema.json#/$defs/fragments",
+      "description": "Articles only. Fragments shown at the end, in place of the collection's; [] shows none."
+    },
     "sidebar": {
       "type": "string",
       "description": "Pages only. Widget area shown beside the page."

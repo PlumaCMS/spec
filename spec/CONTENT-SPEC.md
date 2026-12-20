@@ -95,7 +95,7 @@ written as HTML MUST NOT have one.
 | `<pluma-year></pluma-year>` | The current year in the site's time zone, such as for a copyright line |
 
 `pluma-year` MAY be used in bodies and fragments. It is written exactly so, empty and without attributes.
-A hero may also use `pluma-title`, `pluma-subtitle`, `pluma-summary` and `pluma-byline` (LAYOUT-SPEC.md, HERO-4).
+A hero may also use `pluma-title`, `pluma-subtitle`, `pluma-summary` and `pluma-byline` (LAYOUT-SPEC.md, HERO-4), and a fragment before or after an article may use `pluma-author` (LAY-20).
 
 ## Trust
 

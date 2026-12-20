@@ -108,8 +108,32 @@ A collection shows a hero above each of its articles with `articleHero`:
 
 | ID | Rule |
 | -- | ---- |
-| HERO-4 | The four elements are written empty and without attributes, and only in a hero. The engine MUST escape what it puts in them. One with no value leaves nothing; a theme SHOULD hide the empty paragraph around it. |
+| HERO-4 | The four elements are written empty and without attributes, and only in a hero (`pluma-author` is for article fragments, LAY-20). The engine MUST escape what it puts in them. One with no value leaves nothing; a theme SHOULD hide the empty paragraph around it. |
 | HERO-5 | An article's hero is its own `hero`, else its collection's `articleHero`. It replaces the article header, so the engine writes no other `h1`. An article MUST NOT repeat `articleHero`. |
+
+## Before and after articles
+
+A collection names fragments to show at the start or end of each of its articles, such as a notice,
+an author card or a call to action:
+
+```json
+"blog": { "path": "/blog/", "title": "Blog", "index": "content/blog/index.json",
+          "afterArticle": ["content/blocks/author.html", "content/blocks/cta.html"] }
+```
+
+An article's own entry in `index.json` may set the same keys, for that article alone.
+
+```html
+<aside class="card">
+  <p>Written by <pluma-author></pluma-author></p>
+</aside>
+```
+
+| ID | Rule |
+| -- | ---- |
+| LAY-19 | `beforeArticle` and `afterArticle` are each a fragment under `content/`, or a list of them shown in that order. An article shows its own, else its collection's: its own replaces the collection's, and `[]` shows none. An article MUST NOT repeat the collection's value. They go in `div.before-article`, ahead of `div.article-body`, and `div.after-article`, after the article's terms; with nothing to show there is no `div`. |
+| LAY-20 | They follow the body rules of CONTENT-SPEC.md and may hold a form. `<pluma-author></pluma-author>`, written empty and without attributes, is allowed only in them: the engine fills it with the author's name and profile links, as in the byline (COL-16). |
+| LAY-21 | Pages MUST NOT set either key. |
 
 ## Landmarks
 

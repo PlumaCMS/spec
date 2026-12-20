@@ -435,6 +435,14 @@
             "pattern": "^content/([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.html$",
             "description": "Hero template shown above each of the collection's articles (HERO-5)."
           },
+          "beforeArticle": {
+            "$ref": "#/$defs/fragments",
+            "description": "Fragments shown at the start of each article (LAY-19)."
+          },
+          "afterArticle": {
+            "$ref": "#/$defs/fragments",
+            "description": "Fragments shown at the end of each article, such as an author card or a call to action."
+          },
           "areas": {
             "type": "array",
             "description": "Widget areas the collection shows, and where.",
@@ -637,6 +645,16 @@
           }
         }
       }
+    },
+    "fragment": {
+      "type": "string",
+      "pattern": "^content/([^/\\\\:?#.][^/\\\\:?#]*/)*[^/\\\\:?#.][^/\\\\:?#]*\\.html$"
+    },
+    "fragments": {
+      "anyOf": [
+        { "$ref": "#/$defs/fragment" },
+        { "type": "array", "items": { "$ref": "#/$defs/fragment" }, "uniqueItems": true }
+      ]
     },
     "language": {
       "type": "string",
