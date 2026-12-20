@@ -48,6 +48,7 @@ The `--` that begins a CSS custom property is CSS syntax, not a class naming sty
 | THM-17 | A tool that updates the base theme MUST replace only files that are unchanged from an earlier release, unless told to replace edited ones, and then MUST keep a copy outside `public/`. |
 | THM-18 | An update MUST be able to report what it would change without changing it. |
 | THM-19 | A layout file written by migration MAY be given rules it lacks. Its existing rules MUST NOT be changed. |
+| THM-20 | A theme MUST show a table as a table, with rows filling its width. It SHOULD set `display: block` on one only on narrow screens, so it can scroll sideways, or where a special case needs it. |
 
 ## Color schemes
 
