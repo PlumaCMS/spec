@@ -87,7 +87,7 @@ A blog collection lists `pageSize` articles to a page (default 10), and so do it
 | PAG-6 | With more than one page, the listing ends with `nav.pagination` (`aria-label="Pagination"`) holding one `ul`. In order: a link to the previous page with `rel="prev"`, unless on page 1; the page numbers as links; a link to the next page with `rel="next"`, unless on the last page. The current number has `aria-current="page"`. |
 | PAG-7 | The numbers shown are the first, the last, the current page and its neighbors. A skipped run of two or more is `li > span.gap` ("…"); a skipped single number is shown instead. |
 | PAG-8 | The words come from `site.labels` (`previous`, `next`). |
-| PAG-9 | A listing's Markdown and JSON versions (AI-SPEC.md) MUST be paginated as the HTML is, with the same articles on each page. Page N is at `<listing>/page/N.md` and `.json`; other numbers are a 404. |
+| PAG-9 | A listing's Markdown and JSON versions (AI-SPEC.md) MUST be paginated, in docs collections too, with `formatPageSize` articles to a page (default 100, at most 500), whatever `pageSize` is. Page N is at `<listing>/page/N.md` and `.json`; other numbers are a 404. |
 
 Listings show a "read more" link on each article, and articles a link back to the listing. Both words come from `site.labels`:
 
