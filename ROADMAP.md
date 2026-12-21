@@ -194,6 +194,22 @@ Rules that are written but not fully checked.
 - [ ] Server features after v1 (membership, purchases, a cart): the spec says which features need a server, so
   each site's host and engine can be chosen to match
 
+## Desktop app
+
+A local app (Electron) for people who do not work in a code editor: manage sites, write, preview, publish.
+It runs on one machine with no accounts and no server, so it holds nobody else's information. It runs `pluma`
+and reads the results; it does not reimplement anything, so a script or an agent can do all the same things.
+
+- [x] `--json` on `create`, `docs sync`, `theme update`, `generate` and `build`: one result on standard output (ok, error, files, changes, notes, warnings, findings)
+- [x] `pluma info [--json]`: pages, collections, articles and their state (published, scheduled, draft), body files, navigation, taxonomies, `url` and the machine's `localUrl`
+- [x] `build --url` for a production build without editing the site
+- [ ] `pluma deploy` to publish a build: SFTP and rsync first, then Cloudflare Pages. Credentials only in `.env`, never printed or put in a result
+- [ ] Read and write one page or article through the CLI (`pluma get` and `pluma set`, or similar), saving only what passes the body rules, so an editor never writes files by hand
+- [ ] Events for slow commands (`build`, `deploy`, `docs sync`) as JSON lines, for a progress bar
+- [ ] Preview from the app with the registered engine, and a side by side view of local and production
+- [ ] Versions and undo for people who do not use Git
+- [ ] The app runs only registered engines and never code found in a site (the existing `pluma` rule)
+
 ## Project housekeeping
 
 - [x] Git remotes for all four repositories
