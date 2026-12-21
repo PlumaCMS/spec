@@ -175,8 +175,21 @@ Rules that are written but not fully checked.
 - [ ] More themes, and `pluma create theme`
 - [ ] Image dimensions and responsive images
 - [ ] Full-text search, if the docs title filter is not enough
-- [ ] Static export
-- [ ] Second engine, to prove the spec is language-agnostic
+- [ ] Static export: `pluma build --static` writes plain HTML for any static host, with the Markdown and JSON pages,
+  sitemap and robots, and a 404 page. It also writes redirect and header files for Cloudflare and Netlify.
+  - [ ] What it cannot do is declared: `pluma validate` names the features that need a server, such as contact
+    forms and query redirects (RED-4), and a static build refuses a site that uses one
+  - [ ] Scheduled posts: say that a static site needs a rebuild to publish one, and show how to rebuild on a timer
+  - [ ] Forms on a static site through an outside service (a `pluma-form` setting), as an option
+- [ ] Second engine, to prove the spec is language-agnostic. TypeScript on Node, with a Workers adapter that bundles
+  the site into the deploy (Workers have no filesystem). Sessions, mail and Markdown export need other choices there.
+  Build the conformance suite (section 4) first
+- [ ] `pluma convert --to <php|node|static>` switches a site's deployment layer and never its content (DST-5)
+  - [ ] Dry run by default, `--apply` makes the change; it lists the deployment files it adds and removes
+  - [ ] Runs the server-feature check first and refuses a target the site cannot use, such as static with a contact form
+  - [ ] `--to php` is `pluma create engine php`; `--to static` removes engine files only when asked, then runs the first build
+- [ ] Server features after v1 (membership, purchases, a cart): the spec says which features need a server, so
+  each site's host and engine can be chosen to match
 
 ## Project housekeeping
 
