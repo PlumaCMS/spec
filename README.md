@@ -79,6 +79,7 @@ To run it under your own web server, or to deploy it:
 ```bash
 pluma link my-site http://localhost/my-site/public/
 pluma build my-site my-deploy     # point the web server at my-deploy/public
+pluma build my-site my-static --static   # plain files for any static host
 ```
 
 ## Specification

@@ -35,8 +35,26 @@ An engine MAY plug into the `pluma` tool with a `pluma-engine.json` file in its 
 | ------- | --------- | ---- |
 | `serve` | `<site> [port]` | Previews a site locally |
 | `link` | `<site> <url>` | Lets a local web server run the site in place |
-| `build` | `<site> <output>` | Produces a deployable copy |
+| `build` | `<site> <output> [--static]` | Produces a deployable copy, or with `--static` the site as plain files (below) |
 
 - `pluma` MUST run only engines the user has registered, never one found inside a site.
 - `pluma` MUST validate a site before `build`.
 - A command MUST exit non-zero on failure.
+
+## Static export
+
+An engine MAY write a site as plain files for a static host, with `build <site> <output> --static`.
+The site and its content are the same; only the deployment changes (DST-5).
+
+| ID | Rule |
+| -- | ---- |
+| STA-1 | Each file MUST be what the engine answers to a plain GET of that address, so a static site and the live site show the same pages. |
+| STA-2 | The files are every public address as of the build: pages, collection listings and their numbered pages, articles, term pages and their numbered pages, each Markdown and JSON version and numbered page that is on (AIX-2, PAG-9), `sitemap.xml` and `robots.txt`. Drafts and posts dated after the build are left out. |
+| STA-3 | An engine MUST refuse a site that uses a feature that needs a server, naming the pages, and MUST leave an earlier build alone. Today that is `pluma-form`. |
+| STA-4 | An HTML page is written as `<path>/index.html`, and any other file at its own address. The files of `public/` are copied last, except code and hidden files, so a file there replaces a generated one. The engine writes `404.html`. |
+| STA-5 | Redirects (`site.redirects`) are written to `_redirects`, with and without a final slash, and security headers to `_headers`, as Cloudflare Pages and Netlify read them. A host's headers add up across rules, so the Content-Security-Policy is one that allows what any page needs. Markdown and JSON files get `X-Robots-Tag: noindex` (AIX-4). |
+| STA-6 | The engine MUST warn about what a static host cannot do and the site relies on, such as `redirectQuery` (RED-4), and about a local `site.url`. |
+| STA-7 | The output folder follows the same rules as a build: separate from the site and the engine, and only replaced if the engine made it. |
+
+A static site shows posts dated later only after a build on or after their date, so a site with
+scheduled posts needs a rebuild on a timer.
