@@ -45,6 +45,9 @@
       "default": "UTC",
       "description": "IANA time zone that decides the current date for publishing."
     },
+    "dateFormat": {
+      "$ref": "#/$defs/dateFormat"
+    },
     "author": {
       "$ref": "#/$defs/person"
     },
@@ -402,6 +405,9 @@
             "minimum": 1,
             "default": 10
           },
+          "dateFormat": {
+            "$ref": "#/$defs/dateFormat"
+          },
           "formatPageSize": {
             "type": "integer",
             "minimum": 1,
@@ -656,6 +662,10 @@
             "showCounts": {
               "type": "boolean",
               "description": "For terms. Show how many public articles each term has."
+            },
+            "dateFormat": {
+              "$ref": "#/$defs/dateFormat",
+              "description": "For recent. How its dates are written, such as MM/DD/YYYY. Default: the collection's, else the site's."
             }
           }
         }
@@ -793,6 +803,13 @@
           "minimum": 1
         }
       }
+    },
+    "dateFormat": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^(YYYY|YY|MMMM|MMM|MM|M|DD|D|\\[[^\\[\\]]+\\]|[^A-Za-z\\[\\]])+$",
+      "description": "How dates are written, from the tokens YYYY, YY, MMMM, MMM, MM, M, DD and D. Other letters go in [brackets]. Default: MMMM D, YYYY."
     },
     "menuLink": {
       "type": "object",

@@ -68,6 +68,7 @@ shows one block for each term of the `groupBy` taxonomy instead:
 | -- | ---- |
 | COL-15 | Under its title an article has `p.meta` with, as known: `published`; the author (`span.author`), from the article or else the site; and `modified` (`span.updated`, worded by `labels.updated`) when it differs from `published`. |
 | COL-16 | An author with a `url` has their name linked to it. An article also links each of the author's `social` profiles, by platform name, in `span.profiles`; a listing does not. |
+| COL-17 | `dateFormat`, in `site.json`, on a collection or on a `recent` widget, sets how the dates are written, from the tokens `YYYY` (2026), `YY` (26), `MMMM` (December), `MMM` (Dec), `MM` (03), `M` (3), `DD` (05) and `D` (5). Letters that are not tokens go in `[brackets]`; other characters are written as they are. The nearest wins: the widget, then its collection, then the site, then `MMMM D, YYYY`. A date is always also written as `YYYY-MM-DD` in the `datetime` attribute of its `time`. Month names are English until the words of the page can be set (ACC-6); numeric formats do not depend on language. |
 
 A listing shows each article's title, `subtitle` (`p.subtitle`), byline in a blog, and `summary`.
 
