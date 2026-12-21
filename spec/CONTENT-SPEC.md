@@ -25,6 +25,12 @@ content/
     └── 2026/12/first-post.html
 ```
 
+## File organization
+
+| ID | Rule |
+| -- | ---- |
+| ORG-1 | The body of a dated article, one with `published` in a collection that is not docs, SHOULD be at `content/<collection>/YYYY/MM/<slug>.html`, by the year and month of `published`, with its media in `public/assets/<collection>/YYYY/MM/` (AST-4). Docs articles are ordered, not dated, and may be in any folders. `pluma create post` does this, and `pluma validate` warns when a body is elsewhere. An author or agent that writes an article by hand MUST follow it. |
+
 ## Metadata
 
 | Content | Metadata lives in | Entry key | URL |
