@@ -37,4 +37,5 @@ The engine has a plain one. A site writes its own as `site.notFound`, an entry l
 | -- | ---- |
 | DIS-1 | An engine MUST serve `/sitemap.xml` (see SEO-SPEC.md) and `/robots.txt`. |
 | DIS-2 | A file of that name in `public/` takes precedence over the engine's version. |
+| DIS-4 | A `sitemap.xml` or `robots.txt` in `public/` that `pluma generate` wrote (it says so in its first lines) is output, not a source (SOT-6). `pluma validate` MUST warn when its addresses do not start with `site.url`, because it takes precedence over the engine's current one. A static export (STA-4) replaces such a file with a current one. |
 | DIS-3 | The default `robots.txt` allows all crawlers and names the sitemap with its absolute URL. |

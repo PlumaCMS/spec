@@ -180,7 +180,9 @@ Rules that are written but not fully checked.
   - [x] A static build refuses a site with a form, and warns about query redirects (RED-4) and a local `site.url`
   - [ ] `pluma validate` names the features that need a server, before any build
   - [x] Scheduled posts: documented, a static site needs a rebuild on or after the date
+  - [x] `.htaccess` for Apache on a VPS, tried under a local Apache
   - [ ] Try a real deploy on Cloudflare Pages, and a rebuild on a timer
+  - [ ] Config snippets for nginx
   - [ ] Forms on a static site through an outside service (a `pluma-form` setting), as an option
 - [ ] Second engine, to prove the spec is language-agnostic. TypeScript on Node, with a Workers adapter that bundles
   the site into the deploy (Workers have no filesystem). Sessions, mail and Markdown export need other choices there.

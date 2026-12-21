@@ -19,6 +19,7 @@ Safety is the engine's job, not each site's.
 | OUT-1 | Templates MUST escape all values by default, for the context they appear in (text, attribute, URL, JSON-LD). | Renderer, fixtures with hostile input |
 | OUT-2 | Unescaped HTML MUST be explicitly marked as trusted, and MUST NOT contain request data. | Type system, static check |
 | OUT-3 | URLs from content or input MUST be limited to allowed schemes (http, https, mailto, tel, relative). | Renderer, fixtures |
+| OUT-4 | On a site whose `url` is `https`, a resource a page loads, such as an image (`src`, `srcset`, `poster`), MUST use `https` or a relative address, so no visitor's browser reports mixed content. A site whose `url` is `http` follows its own protocol: its pages may load `http` resources, and the engine's policy allows them. A link (`href`) is not a resource. A namespace, such as `xmlns` in an SVG or the sitemap's, is a name, not an address: it MUST keep its published `http://` form, and changing it breaks the file. | `pluma validate`, CSP `img-src` |
 | REQ-1 | Every state-changing request from a browser form MUST pass CSRF verification. | Engine default, HTTP test |
 | REQ-2 | Session cookies MUST be HttpOnly, Secure over HTTPS, and SameSite=Lax or stricter. Session IDs MUST be regenerated on privilege change. | Engine default, HTTP test |
 | REQ-3 | Client IP MUST NOT be taken from forwarding headers unless the sending proxy is configured as trusted. | Request interface, HTTP test |
