@@ -23,6 +23,7 @@ production hosts already use: Composer for PHP, npm for TypeScript, Go modules f
 | DST-5 | The manifest is for deployment. The content of the site (`site.json`, `content/`, `public/assets/`) MUST stay free of engine code, so that it runs on any conforming engine. |
 | DST-6 | An engine that refuses a site written for another specification version MUST say so (ENV and SPEC versions). |
 | DST-7 | A site MAY be built into a self-contained copy for hosts without the package manager. `pluma build` does this; it is not the way to update an engine. |
+| DST-8 | `build --url <address>` sets `site.url` for that build alone, over `PLUMA_SITE_URL` and `site.json`, so a production build needs no edit to the site's files. The copy of `site.json` in the build, or the static files, carry the address and the site itself is not changed. The site's `.env` is never copied. A deployment's own `PLUMA_SITE_URL` still wins, and the engine MUST warn when it differs. |
 
 An engine's `pluma-engine.json` MUST be in the root of its package.
 
@@ -35,7 +36,7 @@ An engine MAY plug into the `pluma` tool with a `pluma-engine.json` file in its 
 | ------- | --------- | ---- |
 | `serve` | `<site> [port]` | Previews a site locally |
 | `link` | `<site> <url>` | Lets a local web server run the site in place |
-| `build` | `<site> <output> [--static]` | Produces a deployable copy, or with `--static` the site as plain files (below) |
+| `build` | `<site> <output> [--static] [--url <address>]` | Produces a deployable copy, or with `--static` the site as plain files (below) |
 
 - `pluma` MUST run only engines the user has registered, never one found inside a site.
 - `pluma` MUST validate a site before `build`.
