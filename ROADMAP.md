@@ -188,10 +188,11 @@ Rules that are written but not fully checked.
 - [ ] Second engine, to prove the spec is language-agnostic. TypeScript on Node, with a Workers adapter that bundles
   the site into the deploy (Workers have no filesystem). Sessions, mail and Markdown export need other choices there.
   Build the conformance suite (section 4) first
-- [ ] `pluma convert --to <php|node|static>` switches a site's deployment layer and never its content (DST-5)
-  - [ ] Dry run by default, `--apply` makes the change; it lists the deployment files it adds and removes
-  - [ ] Runs the server-feature check first and refuses a target the site cannot use, such as static with a contact form
-  - [ ] `--to php` is `pluma create engine php`; `--to static` removes engine files only when asked, then runs the first build
+- [x] `pluma convert --to <php|node|static>` switches a site's deployment layer and never its content (CNV-1 to CNV-5)
+  - [x] Dry run by default, `--apply` makes the change; it lists the deployment files it adds and removes
+  - [x] Runs the server-feature check first and refuses a target the site cannot use, such as static with a contact form
+  - [x] `--to php` is `pluma create engine php`; `--to static` removes engine files only when asked, then can run the first build
+  - [ ] `--to node`, once there is a node engine
 - [ ] Server features after v1 (membership, purchases, a cart): the spec says which features need a server, so
   each site's host and engine can be chosen to match
 

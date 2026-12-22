@@ -59,3 +59,16 @@ The site and its content are the same; only the deployment changes (DST-5).
 
 A static site shows posts dated later only after a build on or after their date, so a site with
 scheduled posts needs a rebuild on a timer.
+
+## Converting a site
+
+`pluma convert --to php|node|static` changes how a site is deployed, never what it says.
+
+| ID | Rule |
+| -- | ---- |
+| CNV-1 | A conversion MUST NOT change the content of the site: `site.json`, `content/` and `public/assets/` (DST-5). It adds or removes only the deployment files of an engine: its manifest and lock file, its entry point and its server rules. |
+| CNV-2 | Without `--apply` a conversion MUST only list what it would do. |
+| CNV-3 | A conversion MUST remove only a file that `pluma` wrote and that is unchanged, or that carries `pluma`'s marker. A manifest that lists other packages or settings, and an edited file, are kept and named. Installed packages (`vendor/`) are left alone. |
+| CNV-4 | Converting to a static site MUST first check for features that need a server (STA-3) and refuse, naming the files, whether or not `--apply` is given. Removing the engine's files is a separate choice, `--remove-engine`, because a static build needs none in the site. |
+| CNV-5 | Converting to an engine that is already in use changes nothing and says so. A target with no engine yet is an error. |
+
