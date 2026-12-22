@@ -205,7 +205,7 @@ and reads the results; it does not reimplement anything, so a script or an agent
 - [x] `--json` on `create`, `docs sync`, `theme update`, `generate` and `build`: one result on standard output (ok, error, files, changes, notes, warnings, findings)
 - [x] `pluma info [--json]`: pages, collections, articles and their state (published, scheduled, draft), body files, navigation, taxonomies, `url` and the machine's `localUrl`
 - [x] `build --url` for a production build without editing the site
-- [ ] `pluma deploy` to publish a build: SFTP and rsync first, then Cloudflare Pages. Credentials only in `.env`, never printed or put in a result
+- [ ] Publishing a build: undecided. Too many targets (SFTP, rsync, Cloudflare, Netlify, hosts' own tools) for one CLI command, so it may live in the app. The CLI's part is the build (`build`, `--static`, `--url`). Any credentials stay in `.env`, never printed or put in a result
 - [ ] Read and write one page or article through the CLI (`pluma get` and `pluma set`, or similar), saving only what passes the body rules, so an editor never writes files by hand
 - [ ] Events for slow commands (`build`, `deploy`, `docs sync`) as JSON lines, for a progress bar
 - [ ] Preview from the app with the registered engine, and a side by side view of local and production
