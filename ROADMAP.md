@@ -86,7 +86,7 @@ Taxonomies and collection layouts:
 - [x] Head metadata (META-1 to META-5): robots, author, locale, Twitter tags, image size, article dates and tags
   - [x] Structured data: `WebSite`, `Organization` and breadcrumbs (META-6 to META-8)
 - [x] Tag engine releases
-- [x] The site template asks for the engine as `^0.2`, from Packagist, with no `repositories` entry
+- [x] The site template asks for the engine as `^0.3`, from Packagist, with no `repositories` entry
 - [ ] Publish the engine to Packagist: make the repo public, submit it, keep the webhook. Do this before releasing a CLI with that template
 - [ ] Collapsible docs sidebar on narrow screens
 - [x] Page sections, hero fragments and banner headers, footer and sidebar widgets (LAYOUT-SPEC)
