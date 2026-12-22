@@ -43,19 +43,19 @@ A complete example is in [examples/basic](examples/basic).
 You need Git, Make, Go (see `go.mod` in PlumaCLI for the version) and, for the reference
 engine, PHP 8.3 or later with `mbstring`.
 
-Clone the three repositories side by side. The tool builds from a folder named `PlumaSpec`.
+Clone the three repositories side by side, with their full history. The tool builds from a folder named `PlumaSpec`.
 
 ```bash
-git clone git@github.com:PlumaCMS/spec.git PlumaSpec
-git clone git@github.com:PlumaCMS/cli.git PlumaCLI
-git clone git@github.com:PlumaCMS/PHP.git PlumaPHP
+git clone https://github.com/PlumaCMS/spec.git PlumaSpec
+git clone https://github.com/PlumaCMS/cli.git PlumaCLI
+git clone https://github.com/PlumaCMS/PHP.git PlumaPHP
 
 make -C PlumaCLI install          # installs pluma in your Go bin directory, which must be on PATH
 pluma engine add PlumaPHP        # once
 ```
 
 Then make a site. Add `--engine php` to deploy it with Composer: the site gets a `composer.json`
-naming the engine (a private git repository until it is on Packagist) and an entry point that loads `vendor/autoload.php`, so `composer install`
+naming the engine (`plumacms/engine-php`, from Packagist) and an entry point that loads `vendor/autoload.php`, so `composer install`
 and `composer update` work as on any PHP host (ENGINE-SPEC.md, DST-1..7).
 
 ```bash
