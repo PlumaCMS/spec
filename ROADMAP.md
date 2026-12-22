@@ -19,7 +19,7 @@ Last updated: 2026-12-19. Specification version: 0.1 (draft).
 - Sites are portable: JSON metadata, HTML bodies, CSS themes, no engine code.
 - Plain class names (`spec/CLASS-SPEC.md`).
 - Safety is enforced by the standard and the engine.
-- The VelocityPHP Meta and LockDown components are not used.
+- No code from earlier frameworks is reused.
 - Test on copies. Live sites migrate when ready, the most important last.
 
 ## Done
@@ -104,7 +104,7 @@ Everything else:
   - [ ] Send through a real mail service from a real host
   - [ ] Try Turnstile with real keys
 - [x] Whole-site migration into a new directory (`pluma migrate <old> -o <new>`), including PHP pages
-- [x] Rebuild the Umbra360 Knowledge Base as a new collection, as the test of the collection tooling
+- [x] Rebuild a client's knowledge base as a new collection, as the test of the collection tooling
 - [ ] From that rebuild:
   - [ ] Write the Knowledge Base articles; they are placeholders
   - [x] A topic-block listing as an option (`listing: "topics"`), and a title filter in the docs navigation
@@ -115,7 +115,7 @@ Everything else:
   - [ ] `pluma create post --summary`
 - [ ] Migration follow-ups: old forms are rewritten as `pluma-form` by hand; old header markup needs hand work
 - [x] Home pages for the migrated test copies
-- [x] Content fixes: all test copies pass `pluma validate` (warnings remain in `jeffbehnke.new` and `validwebs.new`)
+- [x] Content fixes: all test copies pass `pluma validate` (warnings remain in two of them)
 - [ ] Migrator, found by those fixes: a page's own `h1` block should become its hero; keep the class of an old
   `<main>` wrapper; replace event handler attributes; strip the document wrapper from a standalone page
 - [ ] Deployment on a real host with HTTPS, including hosts where the web root cannot be changed
@@ -216,8 +216,9 @@ and reads the results; it does not reimplement anything, so a script or an agent
 - [x] Git remotes for all four repositories
 - [x] Go module path matches the repository
 - [ ] Automated tests on push
-- [ ] Decide whether to open source. Before publishing: choose licenses, review each repository and
-  its Git history for private details, and remove references to private projects
+- [x] Licenses: MIT, in every repository
+- [ ] Before each repository goes public: review its files and Git history for private details. PlumaCLI and
+  PlumaSkills are clean; PlumaSpec's history still names private test sites in this roadmap
 - [ ] `pluma` releases for other platforms, with version numbers
 - [ ] Test the nginx example
 - [ ] Write a full getting-started guide (the README has a quick start)

@@ -107,4 +107,4 @@ documents are conformance requirements. Not every rule is checked automatically 
 
 ## License
 
-Private. All rights reserved. Open sourcing has not been decided.
+MIT. See [LICENSE](LICENSE).
