@@ -49,7 +49,7 @@ content/
 - The layout renders the page `h1` from `title`, unless the page has a hero (LAYOUT-SPEC.md). Bodies MUST start headings at `h2`.
 - Bodies MAY use any semantic HTML and their own classes. The `pluma-` prefix is reserved.
 - Markdown (`.md`) MAY be supported as an optional body format.
-- Links and sources beginning with `/` are relative to `site.url`. The engine MUST resolve them.
+- Links and sources beginning with `/` are relative to the site address. The engine MUST resolve them.
 - Bodies MUST NOT contain server code, `script` or `style` elements, or event handler attributes.
   CSS and JavaScript files are listed in `styles` and `scripts`, in `site.json` for every page or on
   one page.

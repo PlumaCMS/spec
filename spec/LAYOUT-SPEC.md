@@ -175,7 +175,7 @@ An article's own entry in `index.json` may set the same keys, for that article a
 
 | ID | Rule |
 | -- | ---- |
-| LAY-18 | A link is external when its address is `http` or `https` on a host other than that of `site.url`, ignoring a leading `www.`. The engine MUST give each external link, in bodies and fragments too, `target="_blank"` and `rel="noopener"`. A link that already has a `target` keeps it. |
+| LAY-18 | A link is external when its address is `http` or `https` on a host other than that of the site address, ignoring a leading `www.`. The engine MUST give each external link, in bodies and fragments too, `target="_blank"` and `rel="noopener"`. A link that already has a `target` keeps it. |
 
 ## Responsive behavior
 

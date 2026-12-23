@@ -7,7 +7,6 @@
   "required": [
     "specVersion",
     "name",
-    "url",
     "language",
     "description"
   ],
@@ -30,11 +29,6 @@
       "type": "string",
       "minLength": 1,
       "description": "Default page description."
-    },
-    "url": {
-      "type": "string",
-      "pattern": "^https?://[^?#]+/$",
-      "description": "Public base URL with trailing slash. Engines MUST allow it to be overridden per environment."
     },
     "language": {
       "$ref": "#/$defs/language"

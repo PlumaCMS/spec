@@ -19,6 +19,7 @@ Secrets, and values that differ between machines, are kept in `.env`. Everything
 | ENV-2 | `.env` MUST NOT be served, be in the public directory or be in version control. New sites MUST ignore it. |
 | ENV-3 | Building MUST NOT copy a site's `.env` into a deployment, or remove the deployment's own. |
 | ENV-4 | A variable set in the real environment takes precedence over the file. A missing file is not an error. |
+| ENV-12 | The address of the site is `PLUMA_SITE_URL`, and `site.json` MUST NOT have a `url`. An address in `site.json` would differ between a machine and the server, so `site.json` would have to stay out of version control and could not be shared or edited by a tool. An engine MUST NOT start without an address, and its error MUST name `PLUMA_SITE_URL`. `pluma validate` MUST report a `url` in `site.json` as an error, and a missing address as a warning, because a copy of the repository has none until its owner sets one. |
 
 ## Format
 
@@ -49,7 +50,7 @@ The `PLUMA_` prefix is reserved.
 
 | Name | Meaning |
 | ---- | ------- |
-| `PLUMA_SITE_URL` | Overrides `site.url` |
+| `PLUMA_SITE_URL` | The address of the site: `http` or `https`, with a trailing slash. Required (ENV-12) |
 | `PLUMA_MAIL_PROVIDER` | `smtp` (recommended) or `server`, the platform's mail function |
 | `PLUMA_MAIL_FROM` | Sender: `address` or `Name <address>` |
 | `PLUMA_MAIL_HOST` | SMTP server |

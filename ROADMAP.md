@@ -178,7 +178,7 @@ Rules that are written but not fully checked.
 - [ ] Full-text search, if the docs title filter is not enough
 - [x] Static export (STA-1 to STA-7): `pluma build --static` writes plain HTML for any static host, with the Markdown and
   JSON pages, sitemap and robots, a 404 page, and redirect and header files for Cloudflare and Netlify
-  - [x] A static build refuses a site with a form, and warns about query redirects (RED-4) and a local `site.url`
+  - [x] A static build refuses a site with a form, and warns about query redirects (RED-4) and a local site address
   - [ ] `pluma validate` names the features that need a server, before any build
   - [x] Scheduled posts: documented, a static site needs a rebuild on or after the date
   - [x] `.htaccess` for Apache on a VPS, tried under a local Apache
@@ -205,6 +205,7 @@ and reads the results; it does not reimplement anything, so a script or an agent
 - [x] `--json` on `create`, `docs sync`, `theme update`, `generate` and `build`: one result on standard output (ok, error, files, changes, notes, warnings, findings)
 - [x] `pluma info [--json]`: pages, collections, articles and their state (published, scheduled, draft), body files, navigation, taxonomies, `url` and the machine's `localUrl`
 - [x] `build --url` for a production build without editing the site
+- [x] The site address lives only in `.env` as `PLUMA_SITE_URL` (ENV-12), so `site.json` is fully tracked in Git and an app can edit and push it. A `url` in `site.json` is an error; a missing address is a warning in `validate` and an error in the engine
 - [ ] Publishing a build: undecided. Too many targets (SFTP, rsync, Cloudflare, Netlify, hosts' own tools) for one CLI command, so it may live in the app. The CLI's part is the build (`build`, `--static`, `--url`). Any credentials stay in `.env`, never printed or put in a result
 - [ ] Read and write one page or article through the CLI (`pluma get` and `pluma set`, or similar), saving only what passes the body rules, so an editor never writes files by hand
 - [ ] Events for slow commands (`build`, `deploy`, `docs sync`) as JSON lines, for a progress bar

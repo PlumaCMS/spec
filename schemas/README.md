@@ -14,7 +14,7 @@ Patterns MUST NOT use lookaround or backreferences, so that any language can app
 | ------ | ------ |
 | Document title | `page.title`, then ` — `, then `site.name`. The site name alone on `/`. |
 | Description | `page.description`, else `page.summary`, else `site.description` |
-| Canonical URL | `page.canonical`, else `site.url` joined with the page's URL path (see CONTENT-SPEC.md) |
+| Canonical URL | `page.canonical`, else the site address joined with the page's URL path (see CONTENT-SPEC.md) |
 | Social image | `page.image`, else `site.image` |
 | Author, language | Page value, else site value |
 | Type | Entry value, else the collection's type, else its layout's default (see COLLECTION-SPEC.md), else `WebPage` |
@@ -28,4 +28,4 @@ The current date is the date in `site.timezone`, or UTC if it is absent. Tools a
 MUST NOT use the time zone of the machine they run on.
 Pages that are not public MUST return 404 and MUST NOT appear in listings, sitemaps or feeds.
 
-Paths beginning with `/` are relative to `site.url`, including any subdirectory in it.
+Paths beginning with `/` are relative to the site address (`PLUMA_SITE_URL`), including any subdirectory in it.

@@ -23,7 +23,7 @@ production hosts already use: Composer for PHP, npm for TypeScript, Go modules f
 | DST-5 | The manifest is for deployment. The content of the site (`site.json`, `content/`, `public/assets/`) MUST stay free of engine code, so that it runs on any conforming engine. |
 | DST-6 | An engine that refuses a site written for another specification version MUST say so (ENV and SPEC versions). |
 | DST-7 | A site MAY be built into a self-contained copy for hosts without the package manager. `pluma build` does this; it is not the way to update an engine. |
-| DST-8 | `build --url <address>` sets `site.url` for that build alone, over `PLUMA_SITE_URL` and `site.json`, so a production build needs no edit to the site's files. The copy of `site.json` in the build, or the static files, carry the address and the site itself is not changed. The site's `.env` is never copied. A deployment's own `PLUMA_SITE_URL` still wins, and the engine MUST warn when it differs. |
+| DST-8 | `build --url <address>` sets the site address for that build alone, over `PLUMA_SITE_URL` in the site's `.env`, so a production build needs no edit to the site's files. A static build carries the address in its files. A build for an engine writes it to the deployment's own `.env`, if that has none, and the site itself is not changed. The site's `.env` is never copied. A deployment's own `PLUMA_SITE_URL` still wins, and the engine MUST warn when it differs. |
 
 An engine's `pluma-engine.json` MUST be in the root of its package.
 
@@ -54,7 +54,7 @@ The site and its content are the same; only the deployment changes (DST-5).
 | STA-3 | An engine MUST refuse a site that uses a feature that needs a server, naming the pages, and MUST leave an earlier build alone. Today that is `pluma-form`. |
 | STA-4 | An HTML page is written as `<path>/index.html`, and any other file at its own address. The files of `public/` are copied last, except code and hidden files, so a file there replaces a generated one, apart from a `sitemap.xml` or `robots.txt` that `pluma generate` wrote (DIS-4). The engine writes `404.html`. |
 | STA-5 | Redirects (`site.redirects`) are written to `_redirects`, with and without a final slash, and security headers to `_headers`, as Cloudflare Pages and Netlify read them. The same redirects, headers and 404 page are written to `.htaccess` for Apache, which also lists `index.html` as the index, switches off folder listings, denies hidden files and compresses text. A host's headers add up across rules, so the Content-Security-Policy is one that allows what any page needs. Markdown and JSON files get `X-Robots-Tag: noindex` (AIX-4). |
-| STA-6 | The engine MUST warn about what a static host cannot do and the site relies on, such as `redirectQuery` (RED-4), and about a local `site.url`. |
+| STA-6 | The engine MUST warn about what a static host cannot do and the site relies on, such as `redirectQuery` (RED-4), and about a local site address. |
 | STA-7 | The output folder follows the same rules as a build: separate from the site and the engine, and only replaced if the engine made it. |
 
 A static site shows posts dated later only after a build on or after their date, so a site with
